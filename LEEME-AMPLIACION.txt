@@ -1,0 +1,37 @@
+VIVAR — AMPLIACIÓN DE INTERFAZ (ZIP COMPLEMENTARIO)
+
+CONTENIDO
+- index.html: versión ampliada de la interfaz de Vivar.
+- manifest.webmanifest e iconos/logo: conservados del ZIP original.
+
+CAMBIOS INCLUIDOS
+1. Filtros de selección múltiple con las categorías solicitadas.
+2. Ficha emergente al pulsar una chincheta: año, época, estilo y estado de visita cuando esos datos están disponibles en las etiquetas de origen. Los datos no disponibles se muestran como no documentados/sin verificar; no se inventan.
+3. Indicador de visita: verde solo cuando OSM indica fee=no; rojo cuando access=no; naranja/sin verificar en los demás casos. Es una interpretación orientativa de etiquetas cartográficas, no una confirmación oficial de acceso.
+4. Favoritos y pendientes guardados localmente en el navegador (localStorage).
+5. Barra inferior Mapa / Favoritos / Pendientes / Perfil.
+6. Burbuja de ayuda en la esquina inferior derecha.
+
+LIMITACIONES IMPORTANTES (NO SON SERVICIOS ACTIVADOS)
+- La burbuja contiene respuestas de ayuda predefinidas. NO es todavía un modelo de IA ni consulta datos en tiempo real.
+- Las pantallas de registro, inicio de sesión y planes siguen siendo demostrativas. No se crean cuentas, no hay suscripciones reales y no se procesan pagos.
+- La selección Plus/Premium no está protegida por un sistema de permisos de servidor. No debe usarse para cobrar ni prometer acceso exclusivo todavía.
+- Las reseñas y comentarios compartidos no están implementados: requieren autenticación y base de datos.
+- Los horarios, historias y datos históricos ampliados no se han inventado ni completado automáticamente. Requieren fuentes fiables y un backend/catálogo enriquecido.
+- «Rutas (Plus)» aparece como filtro visual, pero el catálogo de rutas y su planificación no están implementados en este paquete.
+- La app sigue descargando datos de MonumentosES y OpenStreetMap como en la versión original. El filtro geográfico del catálogo conserva España peninsular, Baleares y Canarias.
+
+INSTALACIÓN
+1. Descarga una copia de seguridad del repositorio.
+2. Descomprime este ZIP.
+3. Sustituye en la raíz de tu repositorio los archivos incluidos (especialmente index.html) y conserva el resto de archivos que ya tengas.
+4. Haz commit y push a la rama publicada por GitHub Pages.
+5. Abre la web y recarga sin caché. Los favoritos/pendientes se guardan en el navegador y no se sincronizan entre dispositivos.
+
+PARA COMPLETAR PLUS/PREMIUM DE VERDAD
+Se necesita un backend (por ejemplo, Supabase/Firebase o servidor propio) para autenticación, roles/planes, reseñas, moderación y almacenamiento. La IA debe llamarse desde el servidor para no exponer claves secretas en el JavaScript público. Los pagos requieren un proveedor de pagos y verificación de suscripciones en servidor.
+
+FUENTES DE DATOS ORIGINALES
+MonumentosES: https://monumentoses.xyzbim.eu/explorer/
+OpenStreetMap: https://www.openstreetmap.org/
+Overpass API: https://wiki.openstreetmap.org/wiki/Overpass_API
