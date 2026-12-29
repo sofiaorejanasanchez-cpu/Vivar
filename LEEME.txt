@@ -1,0 +1,28 @@
+VIVAR — ZIP DE SUSTITUCIÓN
+
+CAMBIOS
+- Logo de Vivar actualizado con el archivo vivar-logo.webp que has enviado.
+- Iconos de la aplicación actualizados con icon-192.webp e icon-512.webp.
+- Mapa Leaflet, búsqueda, geolocalización, filtros por tipo de patrimonio y pantalla prototipo de planes.
+- Catálogo ampliado: combina los registros BIC de MonumentosES con elementos patrimoniales de OpenStreetMap, aunque no estén declarados BIC.
+- Filtros nuevos: castillos, patrimonio religioso, museos y otros.
+
+FUENTES Y DISTINCIÓN
+1. BIC: catálogo de MonumentosES (prc=bic).
+2. Otros elementos: OpenStreetMap, consultando etiquetas historic, heritage, tourism=museum y tourism=attraction en España peninsular, Baleares y Canarias.
+Los elementos de OpenStreetMap NO se presentan como BIC: pueden no tener protección legal. La información depende de la cartografía colaborativa y puede contener omisiones, duplicados, errores de nombre o coordenadas. No existe una cifra garantizada de “todos los monumentos de España”.
+
+La app descarga los datos al abrirse; no incorpora un catálogo estático dentro del ZIP. Para consultar OpenStreetMap se usa Overpass API, por lo que la primera carga puede tardar o fallar temporalmente si los servidores están saturados. Si una fuente no responde, se muestra el error en el estado de carga.
+
+FUENTES:
+- MonumentosES: https://monumentoses.xyzbim.eu/explorer/ y https://monumentoses.xyzbim.eu/en/api/
+- OpenStreetMap: https://www.openstreetmap.org/
+- Etiquetas históricas de OSM: https://wiki.openstreetmap.org/wiki/Key:historic
+- Overpass API: https://wiki.openstreetmap.org/wiki/Overpass_API
+
+IMPORTANTE
+Sube el contenido de este ZIP a la raíz del repositorio GitHub Pages y confirma los cambios. La pantalla de planes sigue siendo un prototipo: no crea cuentas ni procesa pagos.
+
+
+ACTUALIZACIÓN DEL ICONO ANDROID
+Los iconos 192 y 512 ahora tienen fondo blanco opaco de borde a borde y declaran purpose='any maskable' en el manifest. Esto permite que Android aplique su máscara circular/adaptativa sin encoger el círculo blanco dentro del icono. Sustituye también manifest.webmanifest y ambos iconos en GitHub Pages; después elimina la instalación anterior y vuelve a instalar desde Chrome.
