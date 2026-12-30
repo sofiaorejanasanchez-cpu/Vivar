@@ -28,3 +28,13 @@ RENDIMIENTO Y DATOS
 - Se mantiene la caché local del catálogo para mostrar datos guardados al abrir.
 - La primera descarga depende de MonumentosES, Overpass API y la conexión. La caché acelera aperturas posteriores.
 - Los lugares de OpenStreetMap no se presentan como BIC salvo que consten en el catálogo BIC.
+
+
+ACTUALIZACIÓN DE INTERFAZ
+- Barra inferior: Mapa, Perfil, Buscar (centrado), Favoritos y Pendientes.
+- El logotipo Vivar devuelve al mapa.
+- Fichas compactas con año, época, estilo, disponibilidad, acceso a horarios e historia/curiosidades, acciones de favorito/pendiente y reseñas.
+- Se amplía el catálogo inicial con lugares patrimoniales de distintas comunidades autónomas de España. Los catálogos externos BIC y OpenStreetMap siguen ampliando los resultados cuando responden.
+- Los favoritos y reseñas continúan guardándose localmente en este prototipo; para cuentas y reseñas compartidas hace falta backend.
+
+Titulares de derechos: Sofía Orejana Sánchez, Sabina Gutiérrez Reviriego, Bárbara Pardos Alvarado y Sofía Pérez de Domingo.

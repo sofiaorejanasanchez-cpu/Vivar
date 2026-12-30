@@ -17,7 +17,7 @@ main{max-width:1450px;margin:auto;padding:16px}h1{font-size:clamp(20px,3vw,28px)
 #map{height:65vh;min-height:390px;border-radius:14px;border:1px solid #d5ded6}.status{font-size:13px;color:#526258;padding:9px 2px;line-height:1.5}
 .results{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:9px}.item{background:white;border:1px solid #dce4dc;border-radius:11px;padding:11px;cursor:pointer}.item b{color:var(--green)}.item small{display:block;color:#69756d;margin-top:4px;line-height:1.4}
 .tag{display:inline-block;font-size:11px;background:#edf3ed;color:#315b40;border-radius:20px;padding:3px 7px;margin-top:7px}.tag.bic{background:#fbe9e9;color:#9e252a}
-.note{font-size:12px;color:#68746c;line-height:1.5;background:#f1f4f1;padding:11px;border-radius:9px;margin-top:15px}.note a{color:var(--green)}
+.copyright{padding:18px 10px 95px;text-align:center;color:#68746c;font-size:11px;line-height:1.5}.note{font-size:12px;color:#68746c;line-height:1.5;background:#f1f4f1;padding:11px;border-radius:9px;margin-top:15px}.note a{color:var(--green)}
 .filters .chip{font-size:13px;padding:8px 11px}
 .bottom-nav{position:sticky;bottom:0;z-index:1200;background:#fff;border-top:1px solid #dce4dc;display:grid;grid-template-columns:repeat(5,1fr);padding:7px 8px;box-shadow:0 -4px 16px #173a2414}
 .bottom-nav button{background:transparent;color:#536258;border-radius:8px;padding:7px 3px;font-size:12px}.bottom-nav button.active{color:var(--green);background:#edf4ee}.bottom-nav button[data-tab=buscar]{font-size:0}.bottom-nav button[data-tab=buscar] span{font-size:21px;width:42px;height:42px;display:grid;place-items:center;margin:0 auto 2px;background:#edf4ee;border-radius:50%}.bottom-nav span{display:block;font-size:19px;margin-bottom:2px}
@@ -29,28 +29,38 @@ main{max-width:1450px;margin:auto;padding:16px}h1{font-size:clamp(20px,3vw,28px)
 @media(min-width:700px){.bottom-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;width:min(520px,90vw);border:1px solid #dce4dc;border-radius:16px}.chat-launch{bottom:95px}}body{padding-bottom:72px}
 .overlay{display:none;position:fixed;inset:0;background:#00180dbb;z-index:3000;align-items:center;justify-content:center;padding:14px}.overlay.open{display:flex}.modal{background:white;border-radius:17px;padding:20px;width:min(720px,100%);max-height:92vh;overflow:auto}
 .mh{display:flex;justify-content:space-between;align-items:center}.mh h2{color:var(--green);margin:0}.x{border-radius:50%;background:#eef2ee;font-size:20px;padding:5px 11px}
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}.plan{border:2px solid #dce4dc;background:white;text-align:left;color:#1b281f}.plan.selected{border-color:var(--green);background:#f1f6f1}.plan h3{margin:0;color:var(--green)}.price{font-size:24px;font-weight:800;margin:8px 0}.plan p,.note{font-size:12px;line-height:1.45}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}.plan{border:2px solid #dce4dc;background:white;text-align:left;color:#1b281f}.plan.selected{border-color:var(--green);background:#f1f6f1}.plan h3{margin:0;color:var(--green)}.price{font-size:24px;font-weight:800;margin:8px 0}.plan p,.copyright{padding:18px 10px 95px;text-align:center;color:#68746c;font-size:11px;line-height:1.5}.note{font-size:12px;line-height:1.45}
 .form input{width:100%;padding:11px;border:1px solid #d5ded6;border-radius:9px;margin:6px 0 10px;font:inherit}.detail{display:grid;gap:10px}.stars{display:flex;gap:5px}.stars button{font-size:25px;padding:3px 6px;background:#f2f4f2;color:#8b928d}.stars button.chosen{color:#d49b20}.detail textarea{width:100%;min-height:75px;border:1px solid #d5ded6;border-radius:9px;padding:10px;font:inherit}.muted{color:#657269;font-size:13px}
 @media(max-width:620px){.header-actions{gap:8px}#searchToggle{min-width:38px}.plans{grid-template-columns:1fr}#map{height:58vh}header{padding:7px 10px}.brand{font-size:20px}.brand img{height:45px;width:45px}}
+
+.place-card{max-width:560px}.place-rating-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:2px 0 14px}.place-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}.place-facts>div{background:#f3f6f3;border:1px solid #e0e8e1;border-radius:10px;padding:10px;display:grid;gap:4px}.place-facts small{color:#68746c;font-size:11px}.place-facts b{font-size:13px;color:#243b2b}.feature-button{width:100%;text-align:left;margin:2px 0 10px}.place-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.place-actions button{font-size:12px;padding:10px 5px}.review-area{border-top:1px solid #e1e7e1;margin-top:14px;padding-top:12px}.review-area textarea{margin-top:8px}.review-send-row{display:flex;align-items:center;justify-content:space-between;gap:12px}.send-review-icon{border-radius:50%;width:43px;height:43px;font-size:22px;flex:0 0 43px}.bottom-nav button[data-tab=buscar]{font-size:0}.bottom-nav button[data-tab=buscar] span{font-size:23px;width:46px;height:46px;display:grid;place-items:center;margin:0 auto 2px;background:#edf4ee;border-radius:50%}
+@media(max-width:420px){.place-actions{grid-template-columns:1fr 1fr}.place-actions #historyPlus{grid-column:1/-1}.place-facts{gap:7px}.place-facts>div{padding:8px}}
 </style></head><body>
-<header><div class="brand"><img src="vivar-logo.webp" alt="Logo Vivar"><span>Vivar</span></div><div class="header-actions"><button class="light" id="login">Iniciar sesión</button> <button class="red" id="register">Registrarse</button></div></header>
+<header><button class="brand" id="homeLogo" type="button" aria-label="Volver al mapa"><img src="vivar-logo.webp" alt="Logo Vivar"><span>Vivar</span></button><div class="header-actions"><button class="light" id="login">Iniciar sesión</button> <button class="red" id="register">Registrarse</button></div></header>
 <main><div class="top"><div><h1>Explora y descubre el patrimonio de España</h1><p class="sub">Monumentos, lugares históricos y patrimonio cultural, estén o no declarados BIC.</p></div><button class="red" id="locate">Mi ubicación</button></div>
 <div class="filters" id="filters"><button class="chip active" data-kind="Todo el patrimonio">Todo el patrimonio</button><button class="chip" data-kind="Conjuntos históricos">Conjuntos históricos</button><button class="chip" data-kind="Monumentos">Monumentos</button><button class="chip" data-kind="Exteriores">Exteriores</button><button class="chip" data-kind="Monumentos cotidianos">Monumentos cotidianos</button><button class="chip" data-kind="Yacimientos">Yacimientos</button><button class="chip" data-kind="Patrimonio religioso">Patrimonio religioso</button><button class="chip locked" data-kind="Rutas" aria-label="Rutas, función Plus">Rutas</button><button class="chip" data-kind="Museos">Museos</button><button class="chip" data-kind="Otros">Otros</button></div><p class="sub" style="font-size:12px">Puedes activar varias categorías a la vez. «Todo el patrimonio» desactiva las demás.</p><div id="map"></div><div class="status" id="status">Preparando el mapa y descargando catálogos…</div>
 <div class="search" id="searchBar" hidden><input id="q" placeholder="Buscar monumentos, municipios o provincias…" aria-label="Buscar patrimonio"><button class="red" id="search">Buscar</button></div>
 <h2 style="color:var(--green)">Resultados</h2><p class="sub" style="font-size:12px">En «Monumentos cotidianos» encontrarás también casas tradicionales, cocinas, bodegas, tabernas, molinos, lavaderos y otros espacios de la vida diaria que forman parte de la intrahistoria.</p><div class="results" id="results"></div>
 <section id="savedView" hidden><h2 style="color:var(--green)" id="savedTitle"></h2><div class="results" id="savedResults"></div></section><p class="note"><b>Sobre los datos:</b> Vivar combina el catálogo BIC de MonumentosES con elementos patrimoniales cartografiados en OpenStreetMap. Los BIC se identifican por separado; los demás son lugares etiquetados por la comunidad y no implican protección legal. La cobertura, precisión, nombres y coordenadas pueden variar y puede haber duplicados u omisiones. Los elementos sin coordenadas no aparecen en el mapa. Comprueba siempre la ficha y el registro oficial antes de usar la información como dato administrativo.<br>
 Fuentes: <a href="https://monumentoses.xyzbim.eu/explorer/" target="_blank" rel="noopener">MonumentosES</a> · <a href="https://www.openstreetmap.org/" target="_blank" rel="noopener">OpenStreetMap</a> · <a href="https://wiki.openstreetmap.org/wiki/Key:historic" target="_blank" rel="noopener">etiquetado historic de OSM</a>. Datos OSM © colaboradores de OpenStreetMap, licencia ODbL.</p>
+<footer class="copyright">© Todos los derechos reservados. Sofía Orejana Sánchez, Sabina Gutiérrez Reviriego, Bárbara Pardos Alvarado y Sofía Pérez de Domingo.</footer>
 </main>
-<div class="overlay" id="detailModal"><section class="modal"><div class="mh"><h2 id="detailTitle">Ficha del lugar</h2><button class="x" id="detailClose">×</button></div><div class="detail"><p id="detailMeta" class="muted"></p><p id="detailAvailability"></p><button class="light" id="hoursPlus">Consultar horarios · Plus</button><button class="light" id="historyPlus">Historia y curiosidades · Plus</button><div><b>Tu valoración</b><div class="stars" id="ratingStars" aria-label="Valorar con estrellas"></div></div><textarea id="reviewText" placeholder="Escribe una reseña (se guardará en este dispositivo)"></textarea><button class="red" id="sendReview">Enviar reseña</button><p class="muted" id="reviewStatus">Las reseñas de esta versión se guardan localmente y no se comparten entre usuarios.</p></div></section></div>
+<div class="overlay" id="detailModal"><section class="modal place-card"><div class="mh"><h2 id="detailTitle">Ficha del lugar</h2><button class="x" id="detailClose" aria-label="Cerrar">×</button></div><div class="detail">
+<div class="place-rating-head"><div class="stars" id="ratingStars" aria-label="Valoración de una a cinco estrellas"></div><span class="muted" id="ratingSummary">Sin valoraciones todavía</span></div>
+<div class="place-facts"><div><small>Año de origen</small><b id="detailYear">No documentado</b></div><div><small>Época</small><b id="detailEra">No documentada</b></div><div><small>Estilo</small><b id="detailStyle">No documentado</b></div><div><small>Disponibilidad</small><b id="detailAvailability">Sin verificar</b></div></div>
+<button class="light feature-button" id="hoursPlus">Horario</button>
+<div class="place-actions"><button class="light" id="detailFavorite">♡ Favorito</button><button class="light" id="detailPending">▣ Pendiente</button><button class="light" id="historyPlus">Historia y curiosidades</button></div>
+<div class="review-area"><b>Deja tu reseña</b><textarea id="reviewText" placeholder="Escribe una reseña…"></textarea><div class="review-send-row"><p class="muted" id="reviewStatus">Las reseñas se guardan en este dispositivo.</p><button class="red send-review-icon" id="sendReview" aria-label="Enviar reseña" title="Enviar reseña">➦</button></div></div>
+</div></section></div>
 <div class="overlay" id="modal"><section class="modal"><div class="mh"><h2>Planes de Vivar</h2><button class="x" id="close">×</button></div><p>Elige el plan que quieres conocer:</p>
 <div class="plans"><button class="plan selected" data-plan="Gratis"><h3>Gratis</h3><div class="price">0 € / mes</div><p>Mapa, búsqueda e información básica.</p></button><button class="plan" data-plan="Plus"><h3>Vivar Plus</h3><div class="price">3 € / mes</div><p>Historias, contexto y curiosidades.</p></button><button class="plan" data-plan="Premium"><h3>Vivar Premium</h3><div class="price">5 € / mes</div><p>Planificación de viajes y rutas con IA.</p></button></div>
 <form id="demo"><label>Correo electrónico</label><input type="email" placeholder="tu@email.com" required><button class="red" id="continue">Continuar con Gratis</button></form><p class="note">Esta pantalla todavía no crea cuentas reales ni procesa pagos. No se solicitan datos bancarios. Para habilitar usuarios reales hay que conectar autenticación y base de datos.</p></section></div>
 <nav class="bottom-nav" aria-label="Navegación principal">
  <button class="active" data-tab="mapa" type="button"><span>⌖</span>Mapa</button>
+ <button data-tab="perfil" type="button"><span>♙</span>Perfil</button>
  <button data-tab="buscar" type="button" aria-label="Buscar"><span>⌕</span>Buscar</button>
  <button data-tab="favoritos" type="button"><span>♡</span>Favoritos</button>
  <button data-tab="pendientes" type="button"><span>▣</span>Pendientes</button>
- <button data-tab="perfil" type="button"><span>♙</span>Perfil</button>
 </nav>
 <div class="chat-panel" id="chatPanel" role="dialog" aria-label="Ayuda de Vivar">
  <div class="chat-head"><span>Asistente de Vivar</span><button class="light" id="chatClose" aria-label="Cerrar chat">×</button></div>
@@ -89,7 +99,7 @@ function render(){
   cluster.addLayer(marker);
  }
  $('status').textContent=arr.length.toLocaleString('es-ES')+' resultados · '+arr.filter(r=>Number.isFinite(+r.la)&&Number.isFinite(+r.lo)).length.toLocaleString('es-ES')+' con coordenadas visibles en el mapa. BIC: '+arr.filter(r=>r.source==='BIC').length.toLocaleString('es-ES')+' · Otros: '+arr.filter(r=>r.source!=='BIC').length.toLocaleString('es-ES')+'.';
- $('results').innerHTML=arr.slice(0,100).map((r,i)=>'<article class="item" data-index="'+i+'"><b>'+safe(r.n)+'</b><small>'+safe([r.m,r.d,category(r)].filter(Boolean).join(' · '))+'</small><span class="tag '+(r.source==='BIC'?'bic':'')+'">'+(r.source==='BIC'?'BIC':'No necesariamente BIC')+'</span></article>').join('');
+ $('results').innerHTML=arr.slice(0,100).map((r,i)=>'<article class="item" data-index="'+i+'"><b>'+safe(r.n)+'</b><small>'+safe([r.m,r.d,category(r)].filter(Boolean).join(' · '))+'</small><span class="tag '+(r.source==='BIC'?'bic':'')+'">'+category(r)+'</span></article>').join('');
  document.querySelectorAll('#results .item').forEach(el=>el.onclick=()=>{const r=arr[+el.dataset.index];openDetail(r);if(Number.isFinite(+r.la)&&Number.isFinite(+r.lo))map.setView([+r.la,+r.lo],16);});
 }
 function dedupe(list){const seen=new Set();return list.filter(r=>{const key=(String(r.n||'').trim().toLowerCase()+'|'+(+r.la).toFixed(4)+'|'+(+r.lo).toFixed(4));if(seen.has(key))return false;seen.add(key);return true;});}
@@ -130,7 +140,43 @@ const curatedPlaces=[
  {n:'Real Jardín Botánico de Madrid',m:'Madrid',d:'Madrid',t1:'garden',t2:'botanical garden',tourism:'attraction',leisure:'garden',year:'1755',era:'Ilustración',style:'Jardín botánico',visit:'entrada',la:40.4117,lo:-3.6919,source:'Vivar'},
  {n:'Parque del Buen Retiro',m:'Madrid',d:'Madrid',t1:'park',t2:'historic park',historic:'park',leisure:'park',year:'1630',era:'Siglo XVII',style:'Jardín histórico',visit:'libre',la:40.4153,lo:-3.6844,source:'Vivar'},
  {n:'Jardines del Campo del Moro',m:'Madrid',d:'Madrid',t1:'garden',t2:'historic garden',historic:'garden',leisure:'garden',year:'1844',era:'Siglo XIX',style:'Jardín paisajista',visit:'libre',la:40.4197,lo:-3.7192,source:'Vivar'},
- {n:'Casa de Campo',m:'Madrid',d:'Madrid',t1:'park',t2:'historic park',historic:'park',leisure:'park',year:'1562',era:'Siglo XVI',style:'Parque histórico',visit:'libre',la:40.4300,lo:-3.7470,source:'Vivar'}
+ {n:'Casa de Campo',m:'Madrid',d:'Madrid',t1:'park',t2:'historic park',historic:'park',leisure:'park',year:'1562',era:'Siglo XVI',style:'Parque histórico',visit:'libre',la:40.4300,lo:-3.7470,source:'Vivar'},
+ {n:"Palacio Real de Madrid",m:"Madrid",d:"Madrid",t1:"palace",t2:"building",historic:"palace",year:"1738",era:"Siglo XVIII",style:"Barroco clasicista",visit:"entrada",la:40.4179,lo:-3.7143,source:'Vivar'},
+ {n:"Museo del Prado",m:"Madrid",d:"Madrid",t1:"museum",t2:"museum",historic:"museum",year:"1819",era:"Siglo XIX",style:"Neoclásico",visit:"entrada",la:40.4138,lo:-3.6921,source:'Vivar'},
+ {n:"Puerta de Alcalá",m:"Madrid",d:"Madrid",t1:"monument",t2:"monument",historic:"monument",year:"1778",era:"Siglo XVIII",style:"Neoclásico",visit:"libre",la:40.4199,lo:-3.6887,source:'Vivar'},
+ {n:"Templo de Debod",m:"Madrid",d:"Madrid",t1:"monument",t2:"temple",historic:"monument",year:"Siglo II a. C.",era:"Antigüedad",style:"Egipcio",visit:"libre",la:40.424,lo:-3.7178,source:'Vivar'},
+ {n:"Alhambra",m:"Granada",d:"Granada",t1:"castle",t2:"palace",historic:"castle",year:"Siglo XIII",era:"Edad Media",style:"Nazarí",visit:"entrada",la:37.1761,lo:-3.5881,source:'Vivar'},
+ {n:"Catedral de Granada",m:"Granada",d:"Granada",t1:"cathedral",t2:"church",historic:"cathedral",year:"1561",era:"Siglo XVI",style:"Renacentista",visit:"entrada",la:37.1765,lo:-3.5986,source:'Vivar'},
+ {n:"Mezquita-Catedral de Córdoba",m:"Córdoba",d:"Córdoba",t1:"monument",t2:"religious",historic:"monument",year:"Siglo VIII",era:"Edad Media",style:"Hispanomusulmán",visit:"entrada",la:37.8789,lo:-4.7794,source:'Vivar'},
+ {n:"Alcázar de los Reyes Cristianos",m:"Córdoba",d:"Córdoba",t1:"castle",t2:"palace",historic:"castle",year:"1328",era:"Siglo XIV",style:"Mudéjar y gótico",visit:"entrada",la:37.8754,lo:-4.7831,source:'Vivar'},
+ {n:"Real Alcázar de Sevilla",m:"Sevilla",d:"Sevilla",t1:"castle",t2:"palace",historic:"castle",year:"Siglo X",era:"Edad Media",style:"Mudéjar",visit:"entrada",la:37.3831,lo:-5.9903,source:'Vivar'},
+ {n:"Catedral de Sevilla",m:"Sevilla",d:"Sevilla",t1:"cathedral",t2:"church",historic:"cathedral",year:"1507",era:"Siglo XVI",style:"Gótico",visit:"entrada",la:37.3861,lo:-5.9926,source:'Vivar'},
+ {n:"Plaza de España",m:"Sevilla",d:"Sevilla",t1:"monument",t2:"monument",historic:"monument",year:"1929",era:"Siglo XX",style:"Regionalista",visit:"libre",la:37.3772,lo:-5.9869,source:'Vivar'},
+ {n:"Sagrada Familia",m:"Barcelona",d:"Barcelona",t1:"church",t2:"basilica",historic:"church",year:"1882",era:"Siglos XIX-XXI",style:"Modernismo",visit:"entrada",la:41.4036,lo:2.1744,source:'Vivar'},
+ {n:"Park Güell",m:"Barcelona",d:"Barcelona",t1:"park",t2:"garden",historic:"park",year:"1914",era:"Siglo XX",style:"Modernismo",visit:"entrada",la:41.4145,lo:2.1527,source:'Vivar'},
+ {n:"Casa Batlló",m:"Barcelona",d:"Barcelona",t1:"monument",t2:"building",historic:"monument",year:"1906",era:"Siglo XX",style:"Modernismo",visit:"entrada",la:41.3917,lo:2.1649,source:'Vivar'},
+ {n:"Catedral de Santiago de Compostela",m:"Santiago de Compostela",d:"A Coruña",t1:"cathedral",t2:"church",historic:"cathedral",year:"1211",era:"Edad Media",style:"Románico",visit:"libre",la:42.8806,lo:-8.5446,source:'Vivar'},
+ {n:"Torre de Hércules",m:"A Coruña",d:"A Coruña",t1:"monument",t2:"tower",historic:"monument",year:"Siglo I",era:"Antigüedad romana",style:"Romano",visit:"entrada",la:43.3858,lo:-8.4065,source:'Vivar'},
+ {n:"Muralla romana de Lugo",m:"Lugo",d:"Lugo",t1:"monument",t2:"fortification",historic:"monument",year:"Siglo III",era:"Antigüedad tardía",style:"Romano",visit:"libre",la:43.0097,lo:-7.5567,source:'Vivar'},
+ {n:"Catedral de Burgos",m:"Burgos",d:"Burgos",t1:"cathedral",t2:"church",historic:"cathedral",year:"1221",era:"Edad Media",style:"Gótico",visit:"entrada",la:42.3409,lo:-3.7043,source:'Vivar'},
+ {n:"Acueducto de Segovia",m:"Segovia",d:"Segovia",t1:"monument",t2:"aqueduct",historic:"monument",year:"Siglo II",era:"Antigüedad romana",style:"Romano",visit:"libre",la:40.948,lo:-4.1184,source:'Vivar'},
+ {n:"Alcázar de Segovia",m:"Segovia",d:"Segovia",t1:"castle",t2:"castle",historic:"castle",year:"Siglo XII",era:"Edad Media",style:"Románico y gótico",visit:"entrada",la:40.9526,lo:-4.1326,source:'Vivar'},
+ {n:"Catedral de León",m:"León",d:"León",t1:"cathedral",t2:"church",historic:"cathedral",year:"Siglo XIII",era:"Edad Media",style:"Gótico",visit:"entrada",la:42.5999,lo:-5.5671,source:'Vivar'},
+ {n:"Monasterio de San Lorenzo de El Escorial",m:"San Lorenzo de El Escorial",d:"Madrid",t1:"monastery",t2:"monastery",historic:"monastery",year:"1584",era:"Siglo XVI",style:"Herreriano",visit:"entrada",la:40.5894,lo:-4.1477,source:'Vivar'},
+ {n:"Catedral de Palma",m:"Palma",d:"Illes Balears",t1:"cathedral",t2:"church",historic:"cathedral",year:"1601",era:"Edad Media y Moderna",style:"Gótico",visit:"entrada",la:39.5675,lo:2.6482,source:'Vivar'},
+ {n:"La Lonja de la Seda",m:"Valencia",d:"Valencia",t1:"monument",t2:"building",historic:"monument",year:"1498",era:"Siglo XV",style:"Gótico valenciano",visit:"libre",la:39.4745,lo:-0.3789,source:'Vivar'},
+ {n:"Catedral de Valencia",m:"Valencia",d:"Valencia",t1:"cathedral",t2:"church",historic:"cathedral",year:"1238",era:"Edad Media",style:"Gótico y barroco",visit:"entrada",la:39.4754,lo:-0.3758,source:'Vivar'},
+ {n:"Monasterio de Poblet",m:"Vimbodí i Poblet",d:"Tarragona",t1:"monastery",t2:"monastery",historic:"monastery",year:"1151",era:"Edad Media",style:"Cisterciense",visit:"entrada",la:41.3796,lo:1.0828,source:'Vivar'},
+ {n:"Teatro romano de Cartagena",m:"Cartagena",d:"Murcia",t1:"archaeological",t2:"theatre",historic:"archaeological",year:"Siglo I a. C.",era:"Antigüedad romana",style:"Romano",visit:"entrada",la:37.6008,lo:-0.9842,source:'Vivar'},
+ {n:"Palacio de la Magdalena",m:"Santander",d:"Cantabria",t1:"palace",t2:"palace",historic:"palace",year:"1912",era:"Siglo XX",style:"Ecléctico",visit:"entrada",la:43.4711,lo:-3.7722,source:'Vivar'},
+ {n:"Catedral de Oviedo",m:"Oviedo",d:"Asturias",t1:"cathedral",t2:"church",historic:"cathedral",year:"Siglo XIV",era:"Edad Media",style:"Gótico",visit:"entrada",la:43.3626,lo:-5.8437,source:'Vivar'},
+ {n:"Basílica del Pilar",m:"Zaragoza",d:"Zaragoza",t1:"church",t2:"basilica",historic:"church",year:"Siglo XVIII",era:"Edad Moderna",style:"Barroco",visit:"libre",la:41.6566,lo:-0.8783,source:'Vivar'},
+ {n:"Castillo de Loarre",m:"Loarre",d:"Huesca",t1:"castle",t2:"castle",historic:"castle",year:"Siglo XI",era:"Edad Media",style:"Románico",visit:"entrada",la:42.326,lo:-0.666,source:'Vivar'},
+ {n:"Catedral de Cádiz",m:"Cádiz",d:"Cádiz",t1:"cathedral",t2:"church",historic:"cathedral",year:"1838",era:"Siglos XVIII-XIX",style:"Barroco y neoclásico",visit:"entrada",la:36.5297,lo:-6.2946,source:'Vivar'},
+ {n:"Catedral de Málaga",m:"Málaga",d:"Málaga",t1:"cathedral",t2:"church",historic:"cathedral",year:"Siglo XVIII",era:"Edad Moderna",style:"Renacentista y barroco",visit:"entrada",la:36.7213,lo:-4.4203,source:'Vivar'},
+ {n:"Jardín de Monforte",m:"Valencia",d:"Valencia",t1:"garden",t2:"garden",historic:"garden",year:"Siglo XIX",era:"Siglo XIX",style:"Neoclásico",visit:"libre",la:39.4791,lo:-0.3691,source:'Vivar'},
+ {n:"Parque de María Luisa",m:"Sevilla",d:"Sevilla",t1:"park",t2:"park",historic:"park",year:"1914",era:"Siglo XX",style:"Jardín paisajista",visit:"libre",la:37.3715,lo:-5.9877,source:'Vivar'},
+ {n:"Parque de la Ciudadela",m:"Barcelona",d:"Barcelona",t1:"park",t2:"park",historic:"park",year:"1888",era:"Siglo XIX",style:"Jardín histórico",visit:"libre",la:41.388,lo:2.187,source:'Vivar'}
 ];
 
 async function load(){
@@ -161,16 +207,22 @@ let currentDetail=null,currentRating=0;
 function openDetail(r){
  currentDetail=r;currentRating=0;
  $('detailTitle').textContent=r.n;
- $('detailMeta').textContent=[r.m,r.d,category(r),r.source==='BIC'?'BIC':'Cartografía colaborativa'].filter(Boolean).join(' · ');
- $('detailAvailability').textContent='Disponibilidad: '+(r.visit==='libre'?'Entrada libre':r.visit==='entrada'?'Se necesita entrada':r.visit==='no'?'No se puede visitar':'Sin verificar');
+ $('detailMeta').textContent=[r.m,r.d,category(r)].filter(Boolean).join(' · ');
+ $('detailYear').textContent=r.year||'No documentado';
+ $('detailEra').textContent=r.era||'No documentada';
+ $('detailStyle').textContent=r.style||'No documentado';
+ $('detailAvailability').textContent=r.visit==='libre'?'Entrada libre':r.visit==='entrada'?'Se necesita entrada':r.visit==='no'?'No se puede visitar':'Sin verificar';
  $('ratingStars').innerHTML='';
  for(let i=1;i<=5;i++){const b=document.createElement('button');b.type='button';b.textContent='☆';b.setAttribute('aria-label',i+' estrellas');b.onclick=()=>{currentRating=i;[...$('ratingStars').children].forEach((x,j)=>{x.textContent=j<i?'★':'☆';x.classList.toggle('chosen',j<i)})};$('ratingStars').appendChild(b)}
- $('reviewText').value='';$('reviewStatus').textContent='Las reseñas de esta versión se guardan localmente y no se comparten entre usuarios.';
+ $('ratingSummary').textContent='Tu valoración';
+ $('reviewText').value='';$('reviewStatus').textContent='Las reseñas se guardan en este dispositivo.';
+ $('detailFavorite').onclick=()=>savePlace(r.n,'favoritos');
+ $('detailPending').onclick=()=>savePlace(r.n,'pendientes');
  $('detailModal').classList.add('open');
 }
 $('detailClose').onclick=()=>$('detailModal').classList.remove('open');
 $('detailModal').onclick=e=>{if(e.target===$('detailModal'))$('detailModal').classList.remove('open')};
-$('hoursPlus').onclick=showPlus;$('historyPlus').onclick=showPlus;
+$('hoursPlus').onclick=()=>showLockedFeature();$('historyPlus').onclick=()=>showPlus();
 $('sendReview').onclick=()=>{
  if(!currentDetail)return;
  if(!currentRating){$('reviewStatus').textContent='Selecciona una valoración de una a cinco estrellas.';return;}
@@ -204,6 +256,7 @@ function tab(t){
  if(t==='mapa')setTimeout(()=>map.invalidateSize(),100);
 }
 document.querySelectorAll('.bottom-nav button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+$('homeLogo').onclick=()=>{tab('mapa');map.setView([40.2,-3.6],5.7);};
 $('chatLaunch').onclick=()=>$('chatPanel').classList.toggle('open');$('chatClose').onclick=()=>$('chatPanel').classList.remove('open');
 $('chatForm').onsubmit=e=>{e.preventDefault();let q=$('chatInput').value.trim();if(!q)return;chatMsg(q,true);$('chatInput').value='';setTimeout(()=>chatMsg(help(q),false),200)};
 function chatMsg(t,u){let d=document.createElement('div');d.className='chat-msg'+(u?' user':'');d.textContent=t;$('chatBody').appendChild(d);$('chatBody').scrollTop=$('chatBody').scrollHeight}
