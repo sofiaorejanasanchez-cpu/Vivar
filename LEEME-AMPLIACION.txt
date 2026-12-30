@@ -1,34 +1,15 @@
-VIVAR — ACTUALIZACIÓN DE INTERFAZ
+VIVAR · AMPLIACIÓN
 
-CAMBIOS INCLUIDOS
-- Navegación inferior: Mapa, Perfil, Buscar, Favoritos y Pendientes.
-- El logotipo Vivar vuelve al mapa al pulsarlo y no lleva un recuadro blanco.
-- Búsqueda con la ubicación en una línea y la categoría en una etiqueta independiente.
-- Categoría «Exteriores» para parques, jardines y espacios verdes.
-- Fichas compactas con año, época, estilo, disponibilidad y botón «Horario».
-- El horario se muestra si la fuente de datos lo proporciona; si no, se indica que no está verificado.
-- «Historia y Curiosidades» abre la pantalla de planes y selecciona Vivar Plus.
-- Valoración visible de una a cinco estrellas y flecha para enviar reseñas.
-- Plus: 2,99 €/mes. Premium: 4,99 €/mes.
-- Favoritos y Pendientes muestran un estado vacío hasta que se guarda un lugar; los lugares guardados se pueden consultar y quitar. Se guardan localmente en este prototipo.
-- Perfil muestra únicamente «Iniciar sesión» y «Registrarse». Ambos botones siguen siendo demostrativos: no crean cuentas ni autentican usuarios.
+Cambios incluidos:
+- El mapa ya no muestra un listado de monumentos debajo.
+- La pestaña Buscar solo muestra resultados después de escribir una búsqueda; no muestra el catálogo completo al entrar.
+- Perfil muestra únicamente los botones Iniciar sesión y Registrarse.
+- Favoritos y Pendientes muestran mensajes vacíos específicos hasta que se guarde patrimonio.
+- Se ha ajustado la clasificación de categorías, incluyendo Alhambra como conjunto histórico y los museos como Museos.
+- Se mantienen las consultas al catálogo BIC y a OpenStreetMap para ampliar la cobertura.
 
-CATÁLOGO Y LIMITACIONES
-- Se consultan el catálogo BIC de MonumentosES y elementos patrimoniales etiquetados en OpenStreetMap para España.
-- La carga depende de la conexión y de la disponibilidad de las fuentes externas; se conserva una caché local para aperturas posteriores. Este ZIP no incluye un archivo de datos BIC descargado: el catálogo se solicita en tiempo de ejecución a la URL indicada en index.html.
-- No se puede garantizar que el catálogo incluya literalmente todos los monumentos, edificios y bienes patrimoniales de España. No existe un inventario único y completo que cubra todas las categorías y localidades.
-- Los lugares de OpenStreetMap no se presentan como BIC salvo que consten en el catálogo BIC.
+IMPORTANTE SOBRE LA COBERTURA:
+No hay un catálogo público único que contenga todos los monumentos y lugares con historia de España. MonumentosES y OpenStreetMap tienen coberturas distintas y pueden contener omisiones, duplicados o datos incompletos. Por tanto, Vivar amplía la búsqueda con esas fuentes, pero no puede garantizar exhaustividad absoluta. Los elementos de OpenStreetMap no son necesariamente bienes protegidos legalmente.
 
-FUNCIONES QUE REQUIEREN SERVIDOR
-- Registro e inicio de sesión reales y perfiles sincronizados.
-- Favoritos y reseñas compartidos entre dispositivos.
-- IA generativa conectada a un backend que proteja la clave API.
-- Suscripciones Plus/Premium con gestión de usuarios y proveedor de pagos. La pantalla de planes es informativa y no procesa pagos.
-
-INSTALACIÓN
-1. Descomprime el ZIP.
-2. Sustituye los archivos del repositorio GitHub Pages por los incluidos.
-3. Publica los cambios y prueba la web desde móvil y ordenador.
-4. Si el navegador conserva la versión anterior, fuerza la actualización o borra la caché del sitio.
-
-Titulares de derechos: Sofía Orejana Sánchez, Sabina Gutiérrez Reviriego, Bárbara Pardos Alvarado y Sofía Pérez de Domingo.
+PUBLICACIÓN:
+Sube el contenido de esta carpeta al repositorio GitHub Pages de Vivar, sustituyendo los archivos anteriores. Después espera a que termine el despliegue y recarga la web en el móvil.
