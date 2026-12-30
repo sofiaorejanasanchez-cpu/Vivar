@@ -40,7 +40,7 @@ main{max-width:1450px;margin:auto;padding:16px}h1{font-size:clamp(20px,3vw,28px)
 <main><div class="top"><div><h1>Explora y descubre el patrimonio de España</h1><p class="sub">Monumentos, lugares históricos y patrimonio cultural, estén o no declarados BIC.</p></div><button class="red" id="locate">Mi ubicación</button></div>
 <div class="filters" id="filters"><button class="chip active" data-kind="Todo el patrimonio">Todo el patrimonio</button><button class="chip" data-kind="Conjuntos históricos">Conjuntos históricos</button><button class="chip" data-kind="Monumentos">Monumentos</button><button class="chip" data-kind="Exteriores">Exteriores</button><button class="chip" data-kind="Monumentos cotidianos">Monumentos cotidianos</button><button class="chip" data-kind="Yacimientos">Yacimientos</button><button class="chip" data-kind="Patrimonio religioso">Patrimonio religioso</button><button class="chip locked" data-kind="Rutas" aria-label="Rutas, función Plus">Rutas</button><button class="chip" data-kind="Museos">Museos</button><button class="chip" data-kind="Otros">Otros</button></div><p class="sub" style="font-size:12px">Puedes activar varias categorías a la vez. «Todo el patrimonio» desactiva las demás.</p><div id="map"></div><div class="status" id="status">Preparando el mapa y descargando catálogos…</div>
 <div class="search" id="searchBar" hidden><input id="q" placeholder="Buscar monumentos, municipios o provincias…" aria-label="Buscar patrimonio"><button class="red" id="search">Buscar</button></div>
-<h2 style="color:var(--green)">Resultados</h2><p class="sub" style="font-size:12px">En «Monumentos cotidianos» encontrarás también casas tradicionales, cocinas, bodegas, tabernas, molinos, lavaderos y otros espacios de la vida diaria que forman parte de la intrahistoria.</p><div class="results" id="results"></div>
+<h2 style="color:var(--green)">Resultados</h2><p class="sub" style="font-size:12px">En «Monumentos cotidianos» solo aparecen espacios de la vida diaria con interés histórico documentado, como antiguas tabernas, posadas, bodegas, molinos y lavaderos. No se incluyen establecimientos modernos sin valor patrimonial.</p><div class="results" id="results"></div>
 <section id="savedView" hidden><h2 style="color:var(--green)" id="savedTitle"></h2><div class="results" id="savedResults"></div></section><p class="note"><b>Sobre los datos:</b> Vivar combina el catálogo BIC de MonumentosES con elementos patrimoniales cartografiados en OpenStreetMap. Los BIC se identifican por separado; los demás son lugares etiquetados por la comunidad y no implican protección legal. La cobertura, precisión, nombres y coordenadas pueden variar y puede haber duplicados u omisiones. Los elementos sin coordenadas no aparecen en el mapa. Comprueba siempre la ficha y el registro oficial antes de usar la información como dato administrativo.<br>
 Fuentes: <a href="https://monumentoses.xyzbim.eu/explorer/" target="_blank" rel="noopener">MonumentosES</a> · <a href="https://www.openstreetmap.org/" target="_blank" rel="noopener">OpenStreetMap</a> · <a href="https://wiki.openstreetmap.org/wiki/Key:historic" target="_blank" rel="noopener">etiquetado historic de OSM</a>. Datos OSM © colaboradores de OpenStreetMap, licencia ODbL.</p>
 <footer class="copyright">© Todos los derechos reservados. Sofía Orejana Sánchez, Sabina Gutiérrez Reviriego, Bárbara Pardos Alvarado y Sofía Pérez de Domingo.</footer>
@@ -74,6 +74,22 @@ const map=L.map('map').setView([40.2,-3.6],5.7);L.tileLayer('https://{s}.tile.op
 const $=id=>document.getElementById(id);let records=[],cluster=L.markerClusterGroup({chunkedLoading:true}),selected='Gratis'; const activeKinds=new Set(); const saved=JSON.parse(localStorage.getItem('vivarSaved')||'{"favoritos":[],"pendientes":[]}');
 map.addLayer(cluster);
 const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function hasHistoricalInterest(r){
+ // Los registros BIC y los lugares seleccionados manualmente ya tienen interés patrimonial.
+ if(r.source==='BIC'||r.source==='Vivar')return true;
+ const historic=String(r.historic||'').trim();
+ const heritage=String(r.heritage||'').trim();
+ const period=String(r.era||r.historic_period||'').trim();
+ if(historic||heritage||period)return true;
+ // Un establecimiento cotidiano solo entra si consta una fecha antigua verificable.
+ const everyday=[r.amenity,r.tourism,r.building,r.craft].filter(Boolean).join(' ').toLowerCase();
+ const isEveryday=/(pub|bar|restaurant|cafe|taberna|tavern|posada|inn|house|farm|barn|mill|winery|cellar|washhouse|lavadero)/.test(everyday+' '+String(r.n||'').toLowerCase());
+ const rawDate=String(r.year||r.start_date||'').trim();
+ const match=rawDate.match(/(?:^|\D)(1[0-8]\d{2}|19\d{2})(?:\D|$)/);
+ const year=match?Number(match[1]):NaN;
+ if(isEveryday&&Number.isFinite(year)&&year<=1900)return true;
+ return false;
+}
 function category(r){
  const s=((r.t1||'')+' '+(r.t2||'')+' '+(r.n||'')+' '+(r.historic||'')+' '+(r.amenity||'')+' '+(r.building||'')+' '+(r.tourism||'')+' '+(r.craft||'')+' '+(r.man_made||'')).toLowerCase();
  if(/park|garden|parque|jard[ií]n|botanical/.test(s)||r.leisure==='park'||r.leisure==='garden')return'Exteriores';
@@ -92,7 +108,7 @@ function normalizeBic(r){return {n:r.n||'Bien patrimonial',m:r.m||'',d:r.d||'',r
 function locationLabel(r){const region=(r.r||'').trim(),province=(r.d||'').trim(),municipality=(r.m||'').trim();if(region&&province)return region+', '+province;if(province&&municipality&&province!==municipality)return province+', '+municipality;if(province)return province+', '+province;if(municipality)return municipality;return '';}
 function render(){
  const q=$('q').value.trim().toLocaleLowerCase('es');
- const arr=records.filter(r=>(activeKinds.size===0||activeKinds.has(category(r)))&&[r.n,r.m,r.d,r.r,r.t1,r.t2,r.historic,r.tourism].join(' ').toLocaleLowerCase('es').includes(q));
+ const arr=records.filter(r=>hasHistoricalInterest(r)&&(activeKinds.size===0||activeKinds.has(category(r)))&&[r.n,r.m,r.d,r.r,r.t1,r.t2,r.historic,r.tourism].join(' ').toLocaleLowerCase('es').includes(q));
  cluster.clearLayers();
  for(const r of arr){if(!Number.isFinite(+r.la)||!Number.isFinite(+r.lo))continue;
   const marker=L.marker([+r.la,+r.lo]);const source=r.source==='BIC'?'BIC · registro agregado':'OpenStreetMap · cartografía colaborativa';
@@ -107,12 +123,12 @@ function dedupe(list){const seen=new Set();return list.filter(r=>{const key=(Str
 async function loadBic(){
  const res=await fetch('https://monumentoses.xyzbim.eu/explorer/bic_data.json');if(!res.ok)throw Error('HTTP '+res.status);
  const data=await res.json();const all=Array.isArray(data)?data:(data.records||data.data||data.items||[]);
- return all.filter(r=>String(r.prc||'').toLowerCase()==='bic').map(normalizeBic);
+ return all.filter(r=>String(r.prc||'').toLowerCase()==='bic').map(normalizeBic).filter(hasHistoricalInterest);
 }
 async function loadOsm(){
  // España peninsular, Baleares y Canarias. Cada zona se consulta en paralelo.
  const boxes=['35.7,-9.6,43.9,3.4','38.6,1.0,40.2,4.6','27.5,-18.5,29.5,-13.3'];
- const queryFor=b=>`[out:json][timeout:35];(nwr[historic](${b});nwr[heritage](${b});nwr[tourism~"^(museum|attraction|viewpoint)$"](${b});nwr[leisure~"^(park|garden)$"](${b});nwr[building~"^(house|farm|farm_auxiliary|barn|stable|traditional)$"](${b});nwr[amenity~"^(pub|bar|restaurant)$"](${b});nwr[craft=winery](${b});nwr[man_made~"^(watermill|windmill)$"](${b}););out center tags;`;
+ const queryFor=b=>`[out:json][timeout:35];(nwr[historic](${b});nwr[heritage](${b});nwr[tourism~"^(museum|attraction|viewpoint)$"](${b});nwr[leisure~"^(park|garden)$"](${b});nwr[building~"^(house|farm|farm_auxiliary|barn|stable|traditional)$"](${b});nwr[craft=winery](${b});nwr[man_made~"^(watermill|windmill)$"](${b}););out center tags;`;
  const endpoints=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://overpass.nchc.org.tw/api/interpreter'];
  const chunks=await Promise.all(boxes.map(async b=>{
   let last;
@@ -126,14 +142,14 @@ async function loadOsm(){
      if(!Number.isFinite(+lat)||!Number.isFinite(+lon))continue;
      const name=t.name||t['name:es']||t.official_name||t.alt_name;
      if(!name)continue;
-     out.push({n:name,m:t['addr:city']||t['addr:town']||t['addr:village']||'',d:t['addr:province']||'',r:t['addr:state']||'',t1:t.historic||t.tourism||t.amenity||t.leisure||'',t2:t.building||t.heritage||'',historic:t.historic||'',tourism:t.tourism||'',amenity:t.amenity||'',building:t.building||'',leisure:t.leisure||'',craft:t.craft||'',man_made:t.man_made||'',year:t.start_date||'',era:t.historic_period||'',style:t.architecture||'',opening_hours:t.opening_hours||'',visit:t.access==='no'?'no':(t.fee==='no'?'libre':(t.fee==='yes'?'entrada':'unknown')),la:+lat,lo:+lon,source:'OSM',url:'https://www.openstreetmap.org/'+el.type+'/'+el.id});
+     out.push({n:name,m:t['addr:city']||t['addr:town']||t['addr:village']||'',d:t['addr:province']||'',r:t['addr:state']||'',t1:t.historic||t.tourism||t.amenity||t.leisure||'',t2:t.building||t.heritage||'',historic:t.historic||'',heritage:t.heritage||'',tourism:t.tourism||'',amenity:t.amenity||'',building:t.building||'',leisure:t.leisure||'',craft:t.craft||'',man_made:t.man_made||'',year:t.start_date||'',start_date:t.start_date||'',era:t.historic_period||'',style:t.architecture||'',opening_hours:t.opening_hours||'',visit:t.access==='no'?'no':(t.fee==='no'?'libre':(t.fee==='yes'?'entrada':'unknown')),la:+lat,lo:+lon,source:'OSM',url:'https://www.openstreetmap.org/'+el.type+'/'+el.id});
     }
     return out;
    }catch(e){last=e;}
   }
   throw Error('Overpass no disponible: '+(last?.message||'error de red'));
  }));
- return chunks.flat();
+ return chunks.flat().filter(hasHistoricalInterest);
 }
 
 const curatedPlaces=[
@@ -182,7 +198,7 @@ const curatedPlaces=[
 
 async function load(){
  const cacheKey='vivarCatalogCacheV3';
- try{records=dedupe([...curatedPlaces,...JSON.parse(localStorage.getItem(cacheKey)||'[]')]);}catch(e){records=dedupe(curatedPlaces);}
+ try{records=dedupe([...curatedPlaces,...JSON.parse(localStorage.getItem(cacheKey)||'[]').filter(hasHistoricalInterest)]);}catch(e){records=dedupe(curatedPlaces);}
  render();
  $('status').textContent='Mostrando lugares guardados y espacios públicos destacados mientras se actualizan los catálogos…';
  const jobs=[
