@@ -9,7 +9,7 @@
 <style>
 :root{--green:#073b24;--red:#c92d32;--paper:#f7f6f0}*{box-sizing:border-box}body{margin:0;background:var(--paper);font:15px system-ui,Arial;color:#1b281f}
 header{min-height:72px;background:var(--green);color:white;display:flex;align-items:center;justify-content:space-between;padding:8px 18px;gap:12px}
-.brand{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:800}.header-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}#searchToggle{font-size:23px;line-height:1;min-width:42px;padding:8px 11px}.search[hidden]{display:none}.brand img{height:54px;width:54px;object-fit:contain}
+.brand{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:800;background:transparent!important;color:#fff;padding:0;border:0;border-radius:0;box-shadow:none;appearance:none}.header-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}#searchToggle{font-size:23px;line-height:1;min-width:42px;padding:8px 11px}.search[hidden]{display:none}.brand img{height:54px;width:54px;object-fit:contain}
 button{border:0;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer}.red{background:var(--red);color:white}.light{background:white;color:var(--green)}
 main{max-width:1450px;margin:auto;padding:16px}h1{font-size:clamp(20px,3vw,28px);color:var(--green);margin:0}.sub{color:#667269;margin:5px 0 12px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.search{display:flex;gap:8px;margin:16px 0 12px}.search input{flex:1;min-width:0;padding:12px;border:1px solid #d5ded6;border-radius:10px;font:inherit}
@@ -30,7 +30,7 @@ main{max-width:1450px;margin:auto;padding:16px}h1{font-size:clamp(20px,3vw,28px)
 .overlay{display:none;position:fixed;inset:0;background:#00180dbb;z-index:3000;align-items:center;justify-content:center;padding:14px}.overlay.open{display:flex}.modal{background:white;border-radius:17px;padding:20px;width:min(720px,100%);max-height:92vh;overflow:auto}
 .mh{display:flex;justify-content:space-between;align-items:center}.mh h2{color:var(--green);margin:0}.x{border-radius:50%;background:#eef2ee;font-size:20px;padding:5px 11px}
 .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}.plan{border:2px solid #dce4dc;background:white;text-align:left;color:#1b281f}.plan.selected{border-color:var(--green);background:#f1f6f1}.plan h3{margin:0;color:var(--green)}.price{font-size:24px;font-weight:800;margin:8px 0}.plan p,.copyright{padding:18px 10px 95px;text-align:center;color:#68746c;font-size:11px;line-height:1.5}.note{font-size:12px;line-height:1.45}
-.form input{width:100%;padding:11px;border:1px solid #d5ded6;border-radius:9px;margin:6px 0 10px;font:inherit}.detail{display:grid;gap:10px}.stars{display:flex;gap:5px}.stars button{font-size:25px;padding:3px 6px;background:#f2f4f2;color:#8b928d}.stars button.chosen{color:#d49b20}.detail textarea{width:100%;min-height:75px;border:1px solid #d5ded6;border-radius:9px;padding:10px;font:inherit}.muted{color:#657269;font-size:13px}
+.form input{width:100%;padding:11px;border:1px solid #d5ded6;border-radius:9px;margin:6px 0 10px;font:inherit}.detail{display:grid;gap:10px}.stars{display:flex;gap:7px;min-height:40px;align-items:center}.stars button{font-size:29px;line-height:1;min-width:38px;min-height:38px;padding:2px 5px;background:#fff;color:#9a761d;border:1px solid #e5d7a8;border-radius:8px;display:grid;place-items:center}.stars button.chosen{color:#d49b20;background:#fff8df;border-color:#d49b20}.stars button{font-size:25px;padding:3px 6px;background:#f2f4f2;color:#8b928d}.stars button.chosen{color:#d49b20}.send-review-icon{display:grid;place-items:center;flex:0 0 46px;width:46px;height:46px;font-size:26px;line-height:1;padding:0;border-radius:50%;box-shadow:0 2px 5px #0002}.review-send-row{display:flex;align-items:center;gap:10px}.review-send-row p{flex:1}.detail textarea{width:100%;min-height:75px;border:1px solid #d5ded6;border-radius:9px;padding:10px;font:inherit}.muted{color:#657269;font-size:13px}
 @media(max-width:620px){.header-actions{gap:8px}#searchToggle{min-width:38px}.plans{grid-template-columns:1fr}#map{height:58vh}header{padding:7px 10px}.brand{font-size:20px}.brand img{height:45px;width:45px}}
 
 .place-card{max-width:560px}.place-rating-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:2px 0 14px}.place-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}.place-facts>div{background:#f3f6f3;border:1px solid #e0e8e1;border-radius:10px;padding:10px;display:grid;gap:4px}.place-facts small{color:#68746c;font-size:11px}.place-facts b{font-size:13px;color:#243b2b}.feature-button{width:100%;text-align:left;margin:2px 0 10px}.place-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.place-actions button{font-size:12px;padding:10px 5px}.review-area{border-top:1px solid #e1e7e1;margin-top:14px;padding-top:12px}.review-area textarea{margin-top:8px}.review-send-row{display:flex;align-items:center;justify-content:space-between;gap:12px}.send-review-icon{border-radius:50%;width:43px;height:43px;font-size:22px;flex:0 0 43px}.bottom-nav button[data-tab=buscar]{font-size:0}.bottom-nav button[data-tab=buscar] span{font-size:23px;width:46px;height:46px;display:grid;place-items:center;margin:0 auto 2px;background:#edf4ee;border-radius:50%}
@@ -48,12 +48,12 @@ Fuentes: <a href="https://monumentoses.xyzbim.eu/explorer/" target="_blank" rel=
 <div class="overlay" id="detailModal"><section class="modal place-card"><div class="mh"><h2 id="detailTitle">Ficha del lugar</h2><button class="x" id="detailClose" aria-label="Cerrar">×</button></div><div class="detail">
 <div class="place-rating-head"><div class="stars" id="ratingStars" aria-label="Valoración de una a cinco estrellas"></div><span class="muted" id="ratingSummary">Sin valoraciones todavía</span></div>
 <div class="place-facts"><div><small>Año de origen</small><b id="detailYear">No documentado</b></div><div><small>Época</small><b id="detailEra">No documentada</b></div><div><small>Estilo</small><b id="detailStyle">No documentado</b></div><div><small>Disponibilidad</small><b id="detailAvailability">Sin verificar</b></div></div>
-<button class="light feature-button" id="hoursPlus">Horario</button>
-<div class="place-actions"><button class="light" id="detailFavorite">♡ Favorito</button><button class="light" id="detailPending">▣ Pendiente</button><button class="light" id="historyPlus">Historia y curiosidades</button></div>
-<div class="review-area"><b>Deja tu reseña</b><textarea id="reviewText" placeholder="Escribe una reseña…"></textarea><div class="review-send-row"><p class="muted" id="reviewStatus">Las reseñas se guardan en este dispositivo.</p><button class="red send-review-icon" id="sendReview" aria-label="Enviar reseña" title="Enviar reseña">➦</button></div></div>
+<button class="light feature-button" id="hoursPlus">Horario</button><p class="muted" id="hoursStatus">Consulta aquí los horarios disponibles del lugar.</p>
+<div class="place-actions"><button class="light" id="detailFavorite">♡ Favorito</button><button class="light" id="detailPending">▣ Pendiente</button><button class="light" id="historyPlus">Historia y Curiosidades</button></div>
+<div class="review-area"><b>Deja tu reseña</b><textarea id="reviewText" placeholder="Escribe una reseña…"></textarea><div class="review-send-row"><p class="muted" id="reviewStatus">Las reseñas se guardan en este dispositivo.</p><button class="red send-review-icon" id="sendReview" aria-label="Enviar reseña" title="Enviar reseña">➤</button></div></div>
 </div></section></div>
 <div class="overlay" id="modal"><section class="modal"><div class="mh"><h2>Planes de Vivar</h2><button class="x" id="close">×</button></div><p>Elige el plan que quieres conocer:</p>
-<div class="plans"><button class="plan selected" data-plan="Gratis"><h3>Gratis</h3><div class="price">0 € / mes</div><p>Mapa, búsqueda e información básica.</p></button><button class="plan" data-plan="Plus"><h3>Vivar Plus</h3><div class="price">3 € / mes</div><p>Historias, contexto y curiosidades.</p></button><button class="plan" data-plan="Premium"><h3>Vivar Premium</h3><div class="price">5 € / mes</div><p>Planificación de viajes y rutas con IA.</p></button></div>
+<div class="plans"><button class="plan selected" data-plan="Gratis"><h3>Gratis</h3><div class="price">0 € / mes</div><p>Mapa, búsqueda e información básica.</p></button><button class="plan" data-plan="Plus"><h3>Vivar Plus</h3><div class="price">2,99 € / mes</div><p>Historias, contexto y curiosidades.</p></button><button class="plan" data-plan="Premium"><h3>Vivar Premium</h3><div class="price">4,99 € / mes</div><p>Planificación de viajes y rutas con IA.</p></button></div>
 <form id="demo"><label>Correo electrónico</label><input type="email" placeholder="tu@email.com" required><button class="red" id="continue">Continuar con Gratis</button></form><p class="note">Esta pantalla todavía no crea cuentas reales ni procesa pagos. No se solicitan datos bancarios. Para habilitar usuarios reales hay que conectar autenticación y base de datos.</p></section></div>
 <nav class="bottom-nav" aria-label="Navegación principal">
  <button class="active" data-tab="mapa" type="button"><span>⌖</span>Mapa</button>
@@ -89,17 +89,18 @@ function category(r){
  return'Otros';
 }
 function normalizeBic(r){return {n:r.n||'Bien patrimonial',m:r.m||'',d:r.d||'',r:r.r||'',t1:r.t1||'',t2:r.t2||'',la:+r.la,lo:+r.lo,source:'BIC',year:r.year||r.start_date||'',era:r.era||r.period||'',style:r.style||r.architecture||'',visit:'unknown',prc:'bic',url:r.url||r.u||''};}
+function locationLabel(r){const region=(r.r||'').trim(),province=(r.d||'').trim(),municipality=(r.m||'').trim();if(region&&province)return region+', '+province;if(province&&municipality&&province!==municipality)return province+', '+municipality;if(province)return province+', '+province;if(municipality)return municipality;return '';}
 function render(){
  const q=$('q').value.trim().toLocaleLowerCase('es');
  const arr=records.filter(r=>(activeKinds.size===0||activeKinds.has(category(r)))&&[r.n,r.m,r.d,r.r,r.t1,r.t2,r.historic,r.tourism].join(' ').toLocaleLowerCase('es').includes(q));
  cluster.clearLayers();
  for(const r of arr){if(!Number.isFinite(+r.la)||!Number.isFinite(+r.lo))continue;
   const marker=L.marker([+r.la,+r.lo]);const source=r.source==='BIC'?'BIC · registro agregado':'OpenStreetMap · cartografía colaborativa';
-  marker.bindPopup('<div style="min-width:220px"><b>'+safe(r.n)+'</b><p><b>Año de origen:</b> '+safe(r.year||'No documentado')+'<br><b>Época:</b> '+safe(r.era||'No documentada')+'<br><b>Estilo:</b> '+safe(r.style||'No documentado')+'</p><p><b>Disponibilidad:</b> <span class="status-dot" style="background:'+(r.visit==='libre'?'#24934b':r.visit==='no'?'#c92d32':'#e89a22')+'"></span>'+(r.visit==='libre'?'Entrada libre':r.visit==='no'?'No se puede visitar':r.visit==='entrada'?'Se necesita entrada':'Sin verificar')+'</p><button class="mini-action" onclick="savePlace(decodeURIComponent(\''+encodeURIComponent(r.n)+'\'),\'favoritos\')">♡ Favorito</button><button class="mini-action" onclick="savePlace(decodeURIComponent(\''+encodeURIComponent(r.n)+'\'),\'pendientes\')">▣ Pendiente</button><button class="mini-action" onclick="showPlus()">Historia y curiosidades · Plus</button></div>');
+  marker.bindPopup('<div style="min-width:220px"><b>'+safe(r.n)+'</b><p><b>Año de origen:</b> '+safe(r.year||'No documentado')+'<br><b>Época:</b> '+safe(r.era||'No documentada')+'<br><b>Estilo:</b> '+safe(r.style||'No documentado')+'</p><p><b>Disponibilidad:</b> <span class="status-dot" style="background:'+(r.visit==='libre'?'#24934b':r.visit==='no'?'#c92d32':'#e89a22')+'"></span>'+(r.visit==='libre'?'Entrada libre':r.visit==='no'?'No se puede visitar':r.visit==='entrada'?'Se necesita entrada':'Sin verificar')+'</p><button class="mini-action" onclick="savePlace(decodeURIComponent(\''+encodeURIComponent(r.n)+'\'),\'favoritos\')">♡ Favorito</button><button class="mini-action" onclick="savePlace(decodeURIComponent(\''+encodeURIComponent(r.n)+'\'),\'pendientes\')">▣ Pendiente</button><button class="mini-action" onclick="showPlus()">Historia y Curiosidades</button></div>');
   cluster.addLayer(marker);
  }
  $('status').textContent=arr.length.toLocaleString('es-ES')+' resultados · '+arr.filter(r=>Number.isFinite(+r.la)&&Number.isFinite(+r.lo)).length.toLocaleString('es-ES')+' con coordenadas visibles en el mapa. BIC: '+arr.filter(r=>r.source==='BIC').length.toLocaleString('es-ES')+' · Otros: '+arr.filter(r=>r.source!=='BIC').length.toLocaleString('es-ES')+'.';
- $('results').innerHTML=arr.slice(0,100).map((r,i)=>'<article class="item" data-index="'+i+'"><b>'+safe(r.n)+'</b><small>'+safe([r.m,r.d,category(r)].filter(Boolean).join(' · '))+'</small><span class="tag '+(r.source==='BIC'?'bic':'')+'">'+category(r)+'</span></article>').join('');
+ $('results').innerHTML=arr.slice(0,100).map((r,i)=>'<article class="item" data-index="'+i+'"><b>'+safe(r.n)+'</b><small>'+safe(locationLabel(r))+'</small><span class="tag '+(r.source==='BIC'?'bic':'')+'">'+category(r)+'</span></article>').join('');
  document.querySelectorAll('#results .item').forEach(el=>el.onclick=()=>{const r=arr[+el.dataset.index];openDetail(r);if(Number.isFinite(+r.la)&&Number.isFinite(+r.lo))map.setView([+r.la,+r.lo],16);});
 }
 function dedupe(list){const seen=new Set();return list.filter(r=>{const key=(String(r.n||'').trim().toLowerCase()+'|'+(+r.la).toFixed(4)+'|'+(+r.lo).toFixed(4));if(seen.has(key))return false;seen.add(key);return true;});}
@@ -125,7 +126,7 @@ async function loadOsm(){
      if(!Number.isFinite(+lat)||!Number.isFinite(+lon))continue;
      const name=t.name||t['name:es']||t.official_name||t.alt_name;
      if(!name)continue;
-     out.push({n:name,m:t['addr:city']||t['addr:town']||t['addr:village']||'',d:t['addr:province']||'',r:t['addr:state']||'',t1:t.historic||t.tourism||t.amenity||t.leisure||'',t2:t.building||t.heritage||'',historic:t.historic||'',tourism:t.tourism||'',amenity:t.amenity||'',building:t.building||'',leisure:t.leisure||'',craft:t.craft||'',man_made:t.man_made||'',year:t.start_date||'',era:t.historic_period||'',style:t.architecture||'',visit:t.access==='no'?'no':(t.fee==='no'?'libre':(t.fee==='yes'?'entrada':'unknown')),la:+lat,lo:+lon,source:'OSM',url:'https://www.openstreetmap.org/'+el.type+'/'+el.id});
+     out.push({n:name,m:t['addr:city']||t['addr:town']||t['addr:village']||'',d:t['addr:province']||'',r:t['addr:state']||'',t1:t.historic||t.tourism||t.amenity||t.leisure||'',t2:t.building||t.heritage||'',historic:t.historic||'',tourism:t.tourism||'',amenity:t.amenity||'',building:t.building||'',leisure:t.leisure||'',craft:t.craft||'',man_made:t.man_made||'',year:t.start_date||'',era:t.historic_period||'',style:t.architecture||'',opening_hours:t.opening_hours||'',visit:t.access==='no'?'no':(t.fee==='no'?'libre':(t.fee==='yes'?'entrada':'unknown')),la:+lat,lo:+lon,source:'OSM',url:'https://www.openstreetmap.org/'+el.type+'/'+el.id});
     }
     return out;
    }catch(e){last=e;}
@@ -207,14 +208,15 @@ let currentDetail=null,currentRating=0;
 function openDetail(r){
  currentDetail=r;currentRating=0;
  $('detailTitle').textContent=r.n;
- $('detailMeta').textContent=[r.m,r.d,category(r)].filter(Boolean).join(' · ');
+ $('detailMeta').textContent=[locationLabel(r),category(r)].filter(Boolean).join(' · ');
  $('detailYear').textContent=r.year||'No documentado';
  $('detailEra').textContent=r.era||'No documentada';
  $('detailStyle').textContent=r.style||'No documentado';
  $('detailAvailability').textContent=r.visit==='libre'?'Entrada libre':r.visit==='entrada'?'Se necesita entrada':r.visit==='no'?'No se puede visitar':'Sin verificar';
+ $('hoursStatus').textContent=r.opening_hours||'No hay un horario verificado disponible para este lugar.';
  $('ratingStars').innerHTML='';
  for(let i=1;i<=5;i++){const b=document.createElement('button');b.type='button';b.textContent='☆';b.setAttribute('aria-label',i+' estrellas');b.onclick=()=>{currentRating=i;[...$('ratingStars').children].forEach((x,j)=>{x.textContent=j<i?'★':'☆';x.classList.toggle('chosen',j<i)})};$('ratingStars').appendChild(b)}
- $('ratingSummary').textContent='Tu valoración';
+ $('ratingSummary').textContent='Selecciona de 1 a 5 estrellas';
  $('reviewText').value='';$('reviewStatus').textContent='Las reseñas se guardan en este dispositivo.';
  $('detailFavorite').onclick=()=>savePlace(r.n,'favoritos');
  $('detailPending').onclick=()=>savePlace(r.n,'pendientes');
@@ -222,7 +224,7 @@ function openDetail(r){
 }
 $('detailClose').onclick=()=>$('detailModal').classList.remove('open');
 $('detailModal').onclick=e=>{if(e.target===$('detailModal'))$('detailModal').classList.remove('open')};
-$('hoursPlus').onclick=()=>showLockedFeature();$('historyPlus').onclick=()=>showPlus();
+$('hoursPlus').onclick=()=>{const info=currentDetail?.opening_hours||'';$('hoursStatus').textContent=info?'Horario: '+info:'No hay un horario verificado disponible para este lugar.';};$('historyPlus').onclick=()=>showPlus();
 $('sendReview').onclick=()=>{
  if(!currentDetail)return;
  if(!currentRating){$('reviewStatus').textContent='Selecciona una valoración de una a cinco estrellas.';return;}
