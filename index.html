@@ -40,10 +40,10 @@ main{max-width:1450px;margin:auto;padding:16px}h1{font-size:clamp(20px,3vw,28px)
 <main><div class="top"><div><h1>Explora y descubre el patrimonio de España</h1><p class="sub">Monumentos, lugares históricos y patrimonio cultural, estén o no declarados BIC.</p></div><button class="red" id="locate">Mi ubicación</button></div>
 <div class="filters" id="filters"><button class="chip active" data-kind="Todo el patrimonio">Todo el patrimonio</button><button class="chip" data-kind="Conjuntos históricos">Conjuntos históricos</button><button class="chip" data-kind="Monumentos">Monumentos</button><button class="chip" data-kind="Exteriores">Exteriores</button><button class="chip" data-kind="Monumentos cotidianos">Monumentos cotidianos</button><button class="chip" data-kind="Yacimientos">Yacimientos</button><button class="chip" data-kind="Patrimonio religioso">Patrimonio religioso</button><button class="chip locked" data-kind="Rutas" aria-label="Rutas, función Plus">Rutas</button><button class="chip" data-kind="Museos">Museos</button><button class="chip" data-kind="Otros">Otros</button></div><p class="sub" style="font-size:12px">Puedes activar varias categorías a la vez. «Todo el patrimonio» desactiva las demás.</p><div id="map"></div><div class="status" id="status">Preparando el mapa y descargando catálogos…</div>
 <div class="search" id="searchBar" hidden><input id="q" placeholder="Buscar monumentos, municipios o provincias…" aria-label="Buscar patrimonio"><button class="red" id="search">Buscar</button></div>
-<h2 style="color:var(--green)">Resultados</h2><p class="sub" style="font-size:12px">En «Monumentos cotidianos» solo aparecen espacios de la vida diaria con interés histórico documentado, como antiguas tabernas, posadas, bodegas, molinos y lavaderos. No se incluyen establecimientos modernos sin valor patrimonial.</p><div class="results" id="results"></div>
-<section id="savedView" hidden><h2 style="color:var(--green)" id="savedTitle"></h2><div class="results" id="savedResults"></div></section><p class="note"><b>Sobre los datos:</b> Vivar combina el catálogo BIC de MonumentosES con elementos patrimoniales cartografiados en OpenStreetMap. Los BIC se identifican por separado; los demás son lugares etiquetados por la comunidad y no implican protección legal. La cobertura, precisión, nombres y coordenadas pueden variar y puede haber duplicados u omisiones. Los elementos sin coordenadas no aparecen en el mapa. Comprueba siempre la ficha y el registro oficial antes de usar la información como dato administrativo.<br>
+<div class="results" id="results" hidden></div>
+<section id="savedView" hidden><h2 style="color:var(--green)" id="savedTitle"></h2><div class="results" id="savedResults"></div></section><p class="note"><b>Sobre los datos:</b> Vivar combina el catálogo BIC de MonumentosES con consultas ampliadas a elementos patrimoniales cartografiados en OpenStreetMap. El catálogo se carga desde fuentes externas y su número puede variar; no se garantiza una cifra fija de 35.000 ni que incluya absolutamente todos los bienes patrimoniales de España. Los BIC se identifican por separado; los demás son lugares etiquetados por la comunidad y no implican protección legal. La cobertura, precisión, nombres y coordenadas pueden variar y puede haber duplicados u omisiones. Los elementos sin coordenadas no aparecen en el mapa. Comprueba siempre la ficha y el registro oficial antes de usar la información como dato administrativo.<br>
 Fuentes: <a href="https://monumentoses.xyzbim.eu/explorer/" target="_blank" rel="noopener">MonumentosES</a> · <a href="https://www.openstreetmap.org/" target="_blank" rel="noopener">OpenStreetMap</a> · <a href="https://wiki.openstreetmap.org/wiki/Key:historic" target="_blank" rel="noopener">etiquetado historic de OSM</a>. Datos OSM © colaboradores de OpenStreetMap, licencia ODbL.</p>
-<footer class="copyright">© Todos los derechos reservados. Sofía Orejana Sánchez, Sabina Gutiérrez Reviriego, Bárbara Pardos Alvarado y Sofía Pérez de Domingo.</footer>
+<footer class="copyright">© Todos los derechos reservados. Sofía Orejana Sánchez, Sabina Gutiérrez Reviriego, Bárbara Pardos Alvarado y Sofía Pérez de Domingo. · 2026.</footer>
 </main>
 <div class="overlay" id="detailModal"><section class="modal place-card"><div class="mh"><h2 id="detailTitle">Ficha del lugar</h2><button class="x" id="detailClose" aria-label="Cerrar">×</button></div><div class="detail">
 <div class="place-rating-head"><div class="stars" id="ratingStars" aria-label="Valoración de una a cinco estrellas"></div><span class="muted" id="ratingSummary">Sin valoraciones todavía</span></div>
@@ -126,9 +126,24 @@ async function loadBic(){
  return all.filter(r=>String(r.prc||'').toLowerCase()==='bic').map(normalizeBic).filter(hasHistoricalInterest);
 }
 async function loadOsm(){
- // España peninsular, Baleares y Canarias. Cada zona se consulta en paralelo.
- const boxes=['35.7,-9.6,43.9,3.4','38.6,1.0,40.2,4.6','27.5,-18.5,29.5,-13.3'];
- const queryFor=b=>`[out:json][timeout:35];(nwr[historic](${b});nwr[heritage](${b});nwr[tourism~"^(museum|attraction|viewpoint)$"](${b});nwr[leisure~"^(park|garden)$"](${b});nwr[building~"^(house|farm|farm_auxiliary|barn|stable|traditional)$"](${b});nwr[craft=winery](${b});nwr[man_made~"^(watermill|windmill)$"](${b}););out center tags;`;
+ // Cobertura ampliada: consultas regionales más pequeñas para reducir fallos por timeout.
+ // OSM es colaborativo; no equivale a un inventario oficial exhaustivo.
+ const boxes=[
+  '36.0,-9.6,40.5,-1.0','40.5,-9.6,43.9,-1.0',
+  '36.0,-1.0,40.5,3.4','40.5,-1.0,43.9,3.4',
+  '38.6,1.0,40.2,4.6','27.5,-18.5,29.5,-13.3'
+ ];
+ const queryFor=b=>`[out:json][timeout:120];(
+  nwr[historic](${b});
+  nwr[heritage](${b});
+  nwr[archaeological_site](${b});
+  nwr[man_made~"^(watermill|windmill|lighthouse|bridge|pier|tower|obelisk|cross)$"](${b});
+  nwr[building~"^(castle|palace|church|cathedral|chapel|monastery|convent|fort|fortress|tower|historic|ruins|civic|government|train_station|bridge)$"](${b});
+  nwr[tourism~"^(museum|attraction)$"](${b});
+  nwr[amenity=place_of_worship](${b});
+  nwr[leisure~"^(park|garden)$"][historic](${b});
+  nwr[site_type](${b});
+ );out center tags;`;
  const endpoints=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://overpass.nchc.org.tw/api/interpreter'];
  const chunks=await Promise.all(boxes.map(async b=>{
   let last;
@@ -142,14 +157,14 @@ async function loadOsm(){
      if(!Number.isFinite(+lat)||!Number.isFinite(+lon))continue;
      const name=t.name||t['name:es']||t.official_name||t.alt_name;
      if(!name)continue;
-     out.push({n:name,m:t['addr:city']||t['addr:town']||t['addr:village']||'',d:t['addr:province']||'',r:t['addr:state']||'',t1:t.historic||t.tourism||t.amenity||t.leisure||'',t2:t.building||t.heritage||'',historic:t.historic||'',heritage:t.heritage||'',tourism:t.tourism||'',amenity:t.amenity||'',building:t.building||'',leisure:t.leisure||'',craft:t.craft||'',man_made:t.man_made||'',year:t.start_date||'',start_date:t.start_date||'',era:t.historic_period||'',style:t.architecture||'',opening_hours:t.opening_hours||'',visit:t.access==='no'?'no':(t.fee==='no'?'libre':(t.fee==='yes'?'entrada':'unknown')),la:+lat,lo:+lon,source:'OSM',url:'https://www.openstreetmap.org/'+el.type+'/'+el.id});
+     out.push({n:name,m:t['addr:city']||t['addr:town']||t['addr:village']||'',d:t['addr:province']||'',r:t['addr:state']||'',t1:t.historic||t.tourism||t.amenity||t.leisure||t.man_made||'',t2:t.building||t.heritage||t.site_type||'',historic:t.historic||'',heritage:t.heritage||'',tourism:t.tourism||'',amenity:t.amenity||'',building:t.building||'',leisure:t.leisure||'',craft:t.craft||'',man_made:t.man_made||'',year:t.start_date||t['building:start_date']||'',start_date:t.start_date||t['building:start_date']||'',era:t.historic_period||'',style:t.architecture||'',opening_hours:t.opening_hours||'',visit:t.access==='no'?'no':(t.fee==='no'?'libre':(t.fee==='yes'?'entrada':'unknown')),la:+lat,lo:+lon,source:'OSM',url:'https://www.openstreetmap.org/'+el.type+'/'+el.id});
     }
     return out;
    }catch(e){last=e;}
   }
   throw Error('Overpass no disponible: '+(last?.message||'error de red'));
  }));
- return chunks.flat().filter(hasHistoricalInterest);
+ return dedupe(chunks.flat()).filter(hasHistoricalInterest);
 }
 
 const curatedPlaces=[
@@ -265,12 +280,20 @@ function tab(t){
  document.querySelector('main>.sub[style]').style.display=t==='mapa'?'':'none';
  document.querySelector('.note').style.display=t==='mapa'?'':'none';
  if(isSaved){
-  $('savedTitle').textContent=t==='favoritos'?'Mis favoritos':'Lugares pendientes';
-  $('savedResults').innerHTML=saved[t].length?saved[t].map(n=>'<article class="item" data-name="'+safe(n)+'"><b>'+safe(n)+'</b></article>').join(''):'<p class="sub">Todavía no has guardado ningún lugar.</p>';
-  $('savedResults').querySelectorAll('.item').forEach(el=>el.onclick=()=>{const r=records.find(x=>x.n===el.dataset.name);if(r)openDetail(r)});
+  $('savedTitle').textContent=t==='favoritos'?'Favoritos':'Pendientes';
+  $('savedResults').innerHTML='';
  }
  if(t==='buscar'){$('savedView').hidden=true;$('q').focus();}
- if(t==='perfil'){ $('savedView').hidden=true; $('savedTitle').textContent='Perfil'; $('savedView').hidden=false; $('savedResults').innerHTML='<article class="item"><b>Tu cuenta de Vivar</b><small>El registro real requiere conectar un servicio de autenticación. Tus favoritos actuales se guardan en este dispositivo.</small></article><button class="red" id="profileRegister">Crear cuenta / Iniciar sesión</button>'; $('profileRegister').onclick=openModal; }
+ if(t==='perfil'){
+  $('savedView').hidden=false;
+  $('savedTitle').textContent='Perfil';
+  $('savedResults').innerHTML='';
+  const profileButton=document.createElement('button');
+  profileButton.className='red';
+  profileButton.textContent='Crear cuenta / Iniciar sesión';
+  profileButton.onclick=openModal;
+  $('savedView').appendChild(profileButton);
+ }
  if(t==='mapa')setTimeout(()=>map.invalidateSize(),100);
 }
 document.querySelectorAll('.bottom-nav button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
