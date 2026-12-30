@@ -9,7 +9,7 @@
 <style>
 :root{--green:#073b24;--red:#c92d32;--paper:#f7f6f0}*{box-sizing:border-box}body{margin:0;background:var(--paper);font:15px system-ui,Arial;color:#1b281f}
 header{min-height:72px;background:var(--green);color:white;display:flex;align-items:center;justify-content:space-between;padding:8px 18px;gap:12px}
-.brand{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:800}.header-actions{display:flex;align-items:center;gap:6px}#searchToggle{font-size:23px;line-height:1;min-width:42px;padding:8px 11px}.search[hidden]{display:none}.brand img{height:54px;width:54px;object-fit:contain}
+.brand{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:800}.header-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}#searchToggle{font-size:23px;line-height:1;min-width:42px;padding:8px 11px}.search[hidden]{display:none}.brand img{height:54px;width:54px;object-fit:contain}
 button{border:0;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer}.red{background:var(--red);color:white}.light{background:white;color:var(--green)}
 main{max-width:1450px;margin:auto;padding:16px}h1{font-size:clamp(20px,3vw,28px);color:var(--green);margin:0}.sub{color:#667269;margin:5px 0 12px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.search{display:flex;gap:8px;margin:16px 0 12px}.search input{flex:1;min-width:0;padding:12px;border:1px solid #d5ded6;border-radius:10px;font:inherit}
@@ -19,8 +19,8 @@ main{max-width:1450px;margin:auto;padding:16px}h1{font-size:clamp(20px,3vw,28px)
 .tag{display:inline-block;font-size:11px;background:#edf3ed;color:#315b40;border-radius:20px;padding:3px 7px;margin-top:7px}.tag.bic{background:#fbe9e9;color:#9e252a}
 .note{font-size:12px;color:#68746c;line-height:1.5;background:#f1f4f1;padding:11px;border-radius:9px;margin-top:15px}.note a{color:var(--green)}
 .filters .chip{font-size:13px;padding:8px 11px}
-.bottom-nav{position:sticky;bottom:0;z-index:1200;background:#fff;border-top:1px solid #dce4dc;display:grid;grid-template-columns:repeat(4,1fr);padding:7px 8px;box-shadow:0 -4px 16px #173a2414}
-.bottom-nav button{background:transparent;color:#536258;border-radius:8px;padding:7px 3px;font-size:12px}.bottom-nav button.active{color:var(--green);background:#edf4ee}.bottom-nav span{display:block;font-size:19px;margin-bottom:2px}
+.bottom-nav{position:sticky;bottom:0;z-index:1200;background:#fff;border-top:1px solid #dce4dc;display:grid;grid-template-columns:repeat(5,1fr);padding:7px 8px;box-shadow:0 -4px 16px #173a2414}
+.bottom-nav button{background:transparent;color:#536258;border-radius:8px;padding:7px 3px;font-size:12px}.bottom-nav button.active{color:var(--green);background:#edf4ee}.bottom-nav button[data-tab=buscar]{font-size:0}.bottom-nav button[data-tab=buscar] span{font-size:21px;width:42px;height:42px;display:grid;place-items:center;margin:0 auto 2px;background:#edf4ee;border-radius:50%}.bottom-nav span{display:block;font-size:19px;margin-bottom:2px}
 .chat-launch{position:fixed;right:17px;bottom:88px;z-index:1600;border-radius:50%;width:58px;height:58px;background:var(--green);color:white;font-size:23px;box-shadow:0 4px 18px #0004}
 .chat-panel{display:none;position:fixed;right:16px;bottom:155px;width:min(350px,calc(100vw - 32px));height:420px;max-height:65vh;background:white;border:1px solid #d5ded6;border-radius:16px;z-index:1601;box-shadow:0 8px 30px #0003;overflow:hidden}.chat-panel.open{display:flex;flex-direction:column}
 .chat-head{background:var(--green);color:white;padding:13px;font-weight:700;display:flex;justify-content:space-between}.chat-body{padding:12px;overflow:auto;flex:1;font-size:14px}.chat-msg{padding:9px 11px;border-radius:12px;background:#eef4ee;margin:7px 0;max-width:90%;line-height:1.4}.chat-msg.user{margin-left:auto;background:#e8eef8}
@@ -30,29 +30,31 @@ main{max-width:1450px;margin:auto;padding:16px}h1{font-size:clamp(20px,3vw,28px)
 .overlay{display:none;position:fixed;inset:0;background:#00180dbb;z-index:3000;align-items:center;justify-content:center;padding:14px}.overlay.open{display:flex}.modal{background:white;border-radius:17px;padding:20px;width:min(720px,100%);max-height:92vh;overflow:auto}
 .mh{display:flex;justify-content:space-between;align-items:center}.mh h2{color:var(--green);margin:0}.x{border-radius:50%;background:#eef2ee;font-size:20px;padding:5px 11px}
 .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}.plan{border:2px solid #dce4dc;background:white;text-align:left;color:#1b281f}.plan.selected{border-color:var(--green);background:#f1f6f1}.plan h3{margin:0;color:var(--green)}.price{font-size:24px;font-weight:800;margin:8px 0}.plan p,.note{font-size:12px;line-height:1.45}
-.form input{width:100%;padding:11px;border:1px solid #d5ded6;border-radius:9px;margin:6px 0 10px;font:inherit}
-@media(max-width:620px){.header-actions{gap:4px}#searchToggle{min-width:38px}.plans{grid-template-columns:1fr}#map{height:58vh}header{padding:7px 10px}.brand{font-size:20px}.brand img{height:45px;width:45px}}
+.form input{width:100%;padding:11px;border:1px solid #d5ded6;border-radius:9px;margin:6px 0 10px;font:inherit}.detail{display:grid;gap:10px}.stars{display:flex;gap:5px}.stars button{font-size:25px;padding:3px 6px;background:#f2f4f2;color:#8b928d}.stars button.chosen{color:#d49b20}.detail textarea{width:100%;min-height:75px;border:1px solid #d5ded6;border-radius:9px;padding:10px;font:inherit}.muted{color:#657269;font-size:13px}
+@media(max-width:620px){.header-actions{gap:8px}#searchToggle{min-width:38px}.plans{grid-template-columns:1fr}#map{height:58vh}header{padding:7px 10px}.brand{font-size:20px}.brand img{height:45px;width:45px}}
 </style></head><body>
-<header><div class="brand"><img src="vivar-logo.webp" alt="Logo Vivar"><span>Vivar</span></div><div class="header-actions"><button class="light" id="searchToggle" aria-label="Abrir búsqueda" title="Buscar">⌕</button> <button class="light" id="login">Iniciar sesión</button> <button class="red" id="register">Registrarse</button></div></header>
+<header><div class="brand"><img src="vivar-logo.webp" alt="Logo Vivar"><span>Vivar</span></div><div class="header-actions"><button class="light" id="login">Iniciar sesión</button> <button class="red" id="register">Registrarse</button></div></header>
 <main><div class="top"><div><h1>Explora y descubre el patrimonio de España</h1><p class="sub">Monumentos, lugares históricos y patrimonio cultural, estén o no declarados BIC.</p></div><button class="red" id="locate">Mi ubicación</button></div>
-<div class="filters" id="filters"><button class="chip active" data-kind="Todo el patrimonio">Todo el patrimonio</button><button class="chip" data-kind="Conjuntos históricos">Conjuntos históricos</button><button class="chip" data-kind="Monumentos">Monumentos</button><button class="chip" data-kind="Monumentos cotidianos">Monumentos cotidianos</button><button class="chip" data-kind="Yacimientos">Yacimientos</button><button class="chip" data-kind="Patrimonio religioso">Patrimonio religioso</button><button class="chip locked" data-kind="Rutas" aria-label="Rutas, función Plus">Rutas</button><button class="chip" data-kind="Museos">Museos</button><button class="chip" data-kind="Otros">Otros</button></div><p class="sub" style="font-size:12px">Puedes activar varias categorías a la vez. «Todo el patrimonio» desactiva las demás.</p><div id="map"></div><div class="status" id="status">Preparando el mapa y descargando catálogos…</div>
+<div class="filters" id="filters"><button class="chip active" data-kind="Todo el patrimonio">Todo el patrimonio</button><button class="chip" data-kind="Conjuntos históricos">Conjuntos históricos</button><button class="chip" data-kind="Monumentos">Monumentos</button><button class="chip" data-kind="Exteriores">Exteriores</button><button class="chip" data-kind="Monumentos cotidianos">Monumentos cotidianos</button><button class="chip" data-kind="Yacimientos">Yacimientos</button><button class="chip" data-kind="Patrimonio religioso">Patrimonio religioso</button><button class="chip locked" data-kind="Rutas" aria-label="Rutas, función Plus">Rutas</button><button class="chip" data-kind="Museos">Museos</button><button class="chip" data-kind="Otros">Otros</button></div><p class="sub" style="font-size:12px">Puedes activar varias categorías a la vez. «Todo el patrimonio» desactiva las demás.</p><div id="map"></div><div class="status" id="status">Preparando el mapa y descargando catálogos…</div>
 <div class="search" id="searchBar" hidden><input id="q" placeholder="Buscar monumentos, municipios o provincias…" aria-label="Buscar patrimonio"><button class="red" id="search">Buscar</button></div>
 <h2 style="color:var(--green)">Resultados</h2><p class="sub" style="font-size:12px">En «Monumentos cotidianos» encontrarás también casas tradicionales, cocinas, bodegas, tabernas, molinos, lavaderos y otros espacios de la vida diaria que forman parte de la intrahistoria.</p><div class="results" id="results"></div>
 <section id="savedView" hidden><h2 style="color:var(--green)" id="savedTitle"></h2><div class="results" id="savedResults"></div></section><p class="note"><b>Sobre los datos:</b> Vivar combina el catálogo BIC de MonumentosES con elementos patrimoniales cartografiados en OpenStreetMap. Los BIC se identifican por separado; los demás son lugares etiquetados por la comunidad y no implican protección legal. La cobertura, precisión, nombres y coordenadas pueden variar y puede haber duplicados u omisiones. Los elementos sin coordenadas no aparecen en el mapa. Comprueba siempre la ficha y el registro oficial antes de usar la información como dato administrativo.<br>
 Fuentes: <a href="https://monumentoses.xyzbim.eu/explorer/" target="_blank" rel="noopener">MonumentosES</a> · <a href="https://www.openstreetmap.org/" target="_blank" rel="noopener">OpenStreetMap</a> · <a href="https://wiki.openstreetmap.org/wiki/Key:historic" target="_blank" rel="noopener">etiquetado historic de OSM</a>. Datos OSM © colaboradores de OpenStreetMap, licencia ODbL.</p>
 </main>
+<div class="overlay" id="detailModal"><section class="modal"><div class="mh"><h2 id="detailTitle">Ficha del lugar</h2><button class="x" id="detailClose">×</button></div><div class="detail"><p id="detailMeta" class="muted"></p><p id="detailAvailability"></p><button class="light" id="hoursPlus">Consultar horarios · Plus</button><button class="light" id="historyPlus">Historia y curiosidades · Plus</button><div><b>Tu valoración</b><div class="stars" id="ratingStars" aria-label="Valorar con estrellas"></div></div><textarea id="reviewText" placeholder="Escribe una reseña (se guardará en este dispositivo)"></textarea><button class="red" id="sendReview">Enviar reseña</button><p class="muted" id="reviewStatus">Las reseñas de esta versión se guardan localmente y no se comparten entre usuarios.</p></div></section></div>
 <div class="overlay" id="modal"><section class="modal"><div class="mh"><h2>Planes de Vivar</h2><button class="x" id="close">×</button></div><p>Elige el plan que quieres conocer:</p>
 <div class="plans"><button class="plan selected" data-plan="Gratis"><h3>Gratis</h3><div class="price">0 € / mes</div><p>Mapa, búsqueda e información básica.</p></button><button class="plan" data-plan="Plus"><h3>Vivar Plus</h3><div class="price">3 € / mes</div><p>Historias, contexto y curiosidades.</p></button><button class="plan" data-plan="Premium"><h3>Vivar Premium</h3><div class="price">5 € / mes</div><p>Planificación de viajes y rutas con IA.</p></button></div>
-<form id="demo"><label>Correo electrónico (prototipo)</label><input type="email" placeholder="tu@email.com" required><button class="red" id="continue">Continuar con Gratis</button></form><p class="note">Prototipo: no crea cuentas ni procesa pagos. No introduzcas datos bancarios.</p></section></div>
+<form id="demo"><label>Correo electrónico</label><input type="email" placeholder="tu@email.com" required><button class="red" id="continue">Continuar con Gratis</button></form><p class="note">Esta pantalla todavía no crea cuentas reales ni procesa pagos. No se solicitan datos bancarios. Para habilitar usuarios reales hay que conectar autenticación y base de datos.</p></section></div>
 <nav class="bottom-nav" aria-label="Navegación principal">
  <button class="active" data-tab="mapa" type="button"><span>⌖</span>Mapa</button>
+ <button data-tab="buscar" type="button" aria-label="Buscar"><span>⌕</span>Buscar</button>
  <button data-tab="favoritos" type="button"><span>♡</span>Favoritos</button>
  <button data-tab="pendientes" type="button"><span>▣</span>Pendientes</button>
  <button data-tab="perfil" type="button"><span>♙</span>Perfil</button>
 </nav>
 <div class="chat-panel" id="chatPanel" role="dialog" aria-label="Ayuda de Vivar">
  <div class="chat-head"><span>Asistente de Vivar</span><button class="light" id="chatClose" aria-label="Cerrar chat">×</button></div>
- <div class="chat-body" id="chatBody"><div class="chat-msg">¡Hola! Puedo ayudarte a utilizar Vivar, buscar patrimonio y entender sus filtros.</div></div>
+ <div class="chat-body" id="chatBody"><div class="chat-msg">¡Hola! Soy la ayuda de Vivar. Este chat todavía funciona con respuestas guiadas; la IA generativa necesita configurar un servidor.</div></div>
  <form class="chat-compose" id="chatForm"><input id="chatInput" placeholder="Escribe tu pregunta…" aria-label="Pregunta al asistente" autocomplete="off"><button class="red" type="submit">Enviar</button></form>
 </div>
 <button class="chat-launch" id="chatLaunch" aria-label="Abrir chat de ayuda" title="Ayuda de Vivar">✦</button>
@@ -64,6 +66,7 @@ map.addLayer(cluster);
 const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function category(r){
  const s=((r.t1||'')+' '+(r.t2||'')+' '+(r.n||'')+' '+(r.historic||'')+' '+(r.amenity||'')+' '+(r.building||'')+' '+(r.tourism||'')+' '+(r.craft||'')+' '+(r.man_made||'')).toLowerCase();
+ if(/park|garden|parque|jard[ií]n|botanical/.test(s)||r.leisure==='park'||r.leisure==='garden')return'Exteriores';
  // La intrahistoria y los espacios de vida cotidiana se agrupan aquí.
  if(/casa|vivienda|cocina|bodega|taberna|posada|mes[oó]n|cantina|lavadero|fuente|molino|almazara|horno|lagar|celler|tavern|wine cellar|cellar|kitchen|farmhouse|farm building|house|mill|winery|pub|traditional/.test(s)||r.craft==='winery'||r.amenity==='pub')return'Monumentos cotidianos';
  if(/archaeological|yacimient|necr[oó]polis|oppidum|castro|poblado|dolmen|menhir/.test(s))return'Yacimientos';
@@ -82,12 +85,12 @@ function render(){
  cluster.clearLayers();
  for(const r of arr){if(!Number.isFinite(+r.la)||!Number.isFinite(+r.lo))continue;
   const marker=L.marker([+r.la,+r.lo]);const source=r.source==='BIC'?'BIC · registro agregado':'OpenStreetMap · cartografía colaborativa';
-  marker.bindPopup('<div style="min-width:220px"><b>'+safe(r.n)+'</b><p><b>Año de origen:</b> '+safe(r.year||'No documentado')+'<br><b>Época:</b> '+safe(r.era||'No documentada')+'<br><b>Estilo:</b> '+safe(r.style||'No documentado')+'</p><p><b>Disponibilidad:</b> <span class="status-dot" style="background:'+(r.visit==='libre'?'#24934b':r.visit==='no'?'#c92d32':'#e89a22')+'"></span>'+(r.visit==='libre'?'Entrada libre':r.visit==='no'?'No se puede visitar':r.visit==='entrada'?'Se necesita entrada':'Sin verificar')+'</p><button class="mini-action" onclick="savePlace(decodeURIComponent(\''+encodeURIComponent(r.n)+'\'),\'favoritos\')">♡ Favorito</button><button class="mini-action" onclick="savePlace(decodeURIComponent(\''+encodeURIComponent(r.n)+'\'),\'pendientes\')">▣ Pendiente</button><button class="mini-action" onclick="showPlus()">Horarios e historia · Plus</button></div>');
+  marker.bindPopup('<div style="min-width:220px"><b>'+safe(r.n)+'</b><p><b>Año de origen:</b> '+safe(r.year||'No documentado')+'<br><b>Época:</b> '+safe(r.era||'No documentada')+'<br><b>Estilo:</b> '+safe(r.style||'No documentado')+'</p><p><b>Disponibilidad:</b> <span class="status-dot" style="background:'+(r.visit==='libre'?'#24934b':r.visit==='no'?'#c92d32':'#e89a22')+'"></span>'+(r.visit==='libre'?'Entrada libre':r.visit==='no'?'No se puede visitar':r.visit==='entrada'?'Se necesita entrada':'Sin verificar')+'</p><button class="mini-action" onclick="savePlace(decodeURIComponent(\''+encodeURIComponent(r.n)+'\'),\'favoritos\')">♡ Favorito</button><button class="mini-action" onclick="savePlace(decodeURIComponent(\''+encodeURIComponent(r.n)+'\'),\'pendientes\')">▣ Pendiente</button><button class="mini-action" onclick="showPlus()">Historia y curiosidades · Plus</button></div>');
   cluster.addLayer(marker);
  }
  $('status').textContent=arr.length.toLocaleString('es-ES')+' resultados · '+arr.filter(r=>Number.isFinite(+r.la)&&Number.isFinite(+r.lo)).length.toLocaleString('es-ES')+' con coordenadas visibles en el mapa. BIC: '+arr.filter(r=>r.source==='BIC').length.toLocaleString('es-ES')+' · Otros: '+arr.filter(r=>r.source!=='BIC').length.toLocaleString('es-ES')+'.';
  $('results').innerHTML=arr.slice(0,100).map((r,i)=>'<article class="item" data-index="'+i+'"><b>'+safe(r.n)+'</b><small>'+safe([r.m,r.d,category(r)].filter(Boolean).join(' · '))+'</small><span class="tag '+(r.source==='BIC'?'bic':'')+'">'+(r.source==='BIC'?'BIC':'No necesariamente BIC')+'</span></article>').join('');
- document.querySelectorAll('.item').forEach(el=>el.onclick=()=>{const r=arr[+el.dataset.index];if(Number.isFinite(+r.la)&&Number.isFinite(+r.lo))map.setView([+r.la,+r.lo],16);});
+ document.querySelectorAll('#results .item').forEach(el=>el.onclick=()=>{const r=arr[+el.dataset.index];openDetail(r);if(Number.isFinite(+r.la)&&Number.isFinite(+r.lo))map.setView([+r.la,+r.lo],16);});
 }
 function dedupe(list){const seen=new Set();return list.filter(r=>{const key=(String(r.n||'').trim().toLowerCase()+'|'+(+r.la).toFixed(4)+'|'+(+r.lo).toFixed(4));if(seen.has(key))return false;seen.add(key);return true;});}
 async function loadBic(){
@@ -131,7 +134,7 @@ const curatedPlaces=[
 ];
 
 async function load(){
- const cacheKey='vivarCatalogCacheV2';
+ const cacheKey='vivarCatalogCacheV3';
  try{records=dedupe([...curatedPlaces,...JSON.parse(localStorage.getItem(cacheKey)||'[]')]);}catch(e){records=dedupe(curatedPlaces);}
  render();
  $('status').textContent='Mostrando lugares guardados y espacios públicos destacados mientras se actualizan los catálogos…';
@@ -144,7 +147,7 @@ async function load(){
  $('status').textContent=records.length.toLocaleString('es-ES')+' lugares disponibles. Los resultados guardados aparecen al abrir y se actualizan en segundo plano.'+(failed?' Una fuente externa no ha respondido; se conservan los datos disponibles.':'');
  if(!records.length)$('results').innerHTML='<article class="item"><b>No se han podido cargar los catálogos</b><small>Comprueba la conexión e inténtalo de nuevo más tarde.</small></article>';
 }
-$('search').onclick=()=>{render();$('searchBar').hidden=false};$('q').addEventListener('keydown',e=>{if(e.key==='Enter')render()});$('searchToggle').onclick=()=>{const bar=$('searchBar');bar.hidden=!bar.hidden;if(!bar.hidden){$('q').focus();bar.scrollIntoView({behavior:'smooth',block:'nearest'});}};
+$('search').onclick=()=>render();$('q').addEventListener('input',()=>render());$('q').addEventListener('keydown',e=>{if(e.key==='Enter')render()});
 document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const k=b.dataset.kind;if(k==='Rutas'){showLockedFeature();return;}if(k==='Todo el patrimonio')activeKinds.clear();else activeKinds.has(k)?activeKinds.delete(k):activeKinds.add(k);document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('active',x.dataset.kind==='Todo el patrimonio'?activeKinds.size===0:activeKinds.has(x.dataset.kind)));render()});
 $('locate').onclick=()=>navigator.geolocation?.getCurrentPosition(p=>{const ll=[p.coords.latitude,p.coords.longitude];map.setView(ll,13);L.marker(ll).addTo(map).bindPopup('Tu ubicación').openPopup()},()=>{$('status').textContent='No se pudo obtener la ubicación. Revisa los permisos del navegador.'});
 function openModal(){$('modal').classList.add('open')}$('register').onclick=openModal;$('login').onclick=openModal;$('close').onclick=()=>$('modal').classList.remove('open');$('modal').onclick=e=>{if(e.target===$('modal'))$('modal').classList.remove('open')};
@@ -153,11 +156,56 @@ $('demo').onsubmit=e=>{e.preventDefault();$('continue').textContent='Plan '+sele
 
 function savePlace(n,t){if(!saved[t].includes(n))saved[t].push(n);localStorage.setItem('vivarSaved',JSON.stringify(saved));alert('Guardado en '+t)}
 function showPlus(){openModal();document.querySelector('[data-plan="Plus"]').click()}
-function showLockedFeature(){alert('Para utilizar esta función, pásate al plan Vivar Plus.');}window.savePlace=savePlace;window.showPlus=showPlus;window.showLockedFeature=showLockedFeature;
-function tab(t){document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));$('savedView').hidden=!(t==='favoritos'||t==='pendientes');$('results').hidden=t==='favoritos'||t==='pendientes';$('map').style.display=t==='favoritos'||t==='pendientes'||t==='perfil'?'none':'block';$('filters').style.display=t==='mapa'?'flex':'none';$('searchBar').hidden=t!=='mapa';if(t==='favoritos'||t==='pendientes'){$('savedTitle').textContent=t==='favoritos'?'Mis favoritos':'Lugares pendientes';$('savedResults').innerHTML=saved[t].length?saved[t].map(n=>'<article class="item"><b>'+safe(n)+'</b></article>').join(''):'<p class="sub">Todavía no has guardado ningún lugar.</p>'}if(t==='perfil')openModal();if(t==='mapa')setTimeout(()=>map.invalidateSize(),100)}
+function showLockedFeature(){showPlus()}
+let currentDetail=null,currentRating=0;
+function openDetail(r){
+ currentDetail=r;currentRating=0;
+ $('detailTitle').textContent=r.n;
+ $('detailMeta').textContent=[r.m,r.d,category(r),r.source==='BIC'?'BIC':'Cartografía colaborativa'].filter(Boolean).join(' · ');
+ $('detailAvailability').textContent='Disponibilidad: '+(r.visit==='libre'?'Entrada libre':r.visit==='entrada'?'Se necesita entrada':r.visit==='no'?'No se puede visitar':'Sin verificar');
+ $('ratingStars').innerHTML='';
+ for(let i=1;i<=5;i++){const b=document.createElement('button');b.type='button';b.textContent='☆';b.setAttribute('aria-label',i+' estrellas');b.onclick=()=>{currentRating=i;[...$('ratingStars').children].forEach((x,j)=>{x.textContent=j<i?'★':'☆';x.classList.toggle('chosen',j<i)})};$('ratingStars').appendChild(b)}
+ $('reviewText').value='';$('reviewStatus').textContent='Las reseñas de esta versión se guardan localmente y no se comparten entre usuarios.';
+ $('detailModal').classList.add('open');
+}
+$('detailClose').onclick=()=>$('detailModal').classList.remove('open');
+$('detailModal').onclick=e=>{if(e.target===$('detailModal'))$('detailModal').classList.remove('open')};
+$('hoursPlus').onclick=showPlus;$('historyPlus').onclick=showPlus;
+$('sendReview').onclick=()=>{
+ if(!currentDetail)return;
+ if(!currentRating){$('reviewStatus').textContent='Selecciona una valoración de una a cinco estrellas.';return;}
+ const text=$('reviewText').value.trim();if(!text){$('reviewStatus').textContent='Escribe un comentario antes de enviar.';return;}
+ const key='vivarReviewsLocalV1';let list=[];try{list=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}
+ list.push({place:currentDetail.n,rating:currentRating,text,created:new Date().toISOString()});localStorage.setItem(key,JSON.stringify(list));
+ $('reviewStatus').textContent='Reseña guardada en este dispositivo. Para publicarla para todos los usuarios hace falta una cuenta y un servidor.';
+ $('reviewText').value='';
+};
+window.savePlace=savePlace;window.showPlus=showPlus;window.showLockedFeature=showLockedFeature;window.openPlace=n=>{const r=records.find(x=>x.n===n);if(r)openDetail(r)};
+function tab(t){
+ document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));
+ const isSaved=t==='favoritos'||t==='pendientes';
+ $('savedView').hidden=!isSaved;
+ $('results').hidden=isSaved||t==='perfil'||t==='buscar';
+ $('map').style.display=(t==='favoritos'||t==='pendientes'||t==='perfil'||t==='buscar')?'none':'block';
+ $('filters').style.display=t==='mapa'?'flex':'none';
+ $('searchBar').hidden=t!=='buscar';
+ $('status').hidden=t!=='mapa';
+ document.querySelector('.top').style.display=t==='mapa'?'flex':'none';
+ document.querySelector('main>h2').style.display=t==='mapa'?'':'none';
+ document.querySelector('main>.sub[style]').style.display=t==='mapa'?'':'none';
+ document.querySelector('.note').style.display=t==='mapa'?'':'none';
+ if(isSaved){
+  $('savedTitle').textContent=t==='favoritos'?'Mis favoritos':'Lugares pendientes';
+  $('savedResults').innerHTML=saved[t].length?saved[t].map(n=>'<article class="item" data-name="'+safe(n)+'"><b>'+safe(n)+'</b></article>').join(''):'<p class="sub">Todavía no has guardado ningún lugar.</p>';
+  $('savedResults').querySelectorAll('.item').forEach(el=>el.onclick=()=>{const r=records.find(x=>x.n===el.dataset.name);if(r)openDetail(r)});
+ }
+ if(t==='buscar'){$('savedView').hidden=true;$('q').focus();}
+ if(t==='perfil'){ $('savedView').hidden=true; $('savedTitle').textContent='Perfil'; $('savedView').hidden=false; $('savedResults').innerHTML='<article class="item"><b>Tu cuenta de Vivar</b><small>El registro real requiere conectar un servicio de autenticación. Tus favoritos actuales se guardan en este dispositivo.</small></article><button class="red" id="profileRegister">Crear cuenta / Iniciar sesión</button>'; $('profileRegister').onclick=openModal; }
+ if(t==='mapa')setTimeout(()=>map.invalidateSize(),100);
+}
 document.querySelectorAll('.bottom-nav button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
 $('chatLaunch').onclick=()=>$('chatPanel').classList.toggle('open');$('chatClose').onclick=()=>$('chatPanel').classList.remove('open');
 $('chatForm').onsubmit=e=>{e.preventDefault();let q=$('chatInput').value.trim();if(!q)return;chatMsg(q,true);$('chatInput').value='';setTimeout(()=>chatMsg(help(q),false),200)};
 function chatMsg(t,u){let d=document.createElement('div');d.className='chat-msg'+(u?' user':'');d.textContent=t;$('chatBody').appendChild(d);$('chatBody').scrollTop=$('chatBody').scrollHeight}
-function help(q){let x=q.toLowerCase();if(/favorit|pendient|guardar/.test(x))return'Pulsa una chincheta y elige Favorito o Pendiente. Después lo verás en la barra inferior.';if(/filtro|categor/.test(x))return'Activa varias categorías para combinarlas. «Todo el patrimonio» limpia la selección.';if(/mapa|buscar|monumento/.test(x))return'Usa el buscador y pulsa una chincheta para abrir la ficha del lugar.';if(/plus|premium|pago|cuenta|registro|reseñ/.test(x))return'Los planes son demostrativos en esta versión. Cuentas, pagos y reseñas reales necesitan un servidor y base de datos.';return'Puedo ayudarte con el mapa, búsqueda, filtros, favoritos y pendientes.'}
+function help(q){let x=q.toLowerCase();if(/favorit|pendient|guardar/.test(x))return'Pulsa una chincheta y elige Favorito o Pendiente. Después lo verás en la barra inferior.';if(/filtro|categor/.test(x))return'Activa varias categorías para combinarlas. «Todo el patrimonio» limpia la selección.';if(/mapa|buscar|monumento/.test(x))return'Usa el buscador y pulsa una chincheta para abrir la ficha del lugar.';if(/plus|premium|pago|cuenta|registro|reseñ/.test(x))return'El registro, la IA generativa y las reseñas compartidas necesitan conectar un backend. En esta versión, los favoritos y reseñas se guardan solo en este dispositivo.';return'Puedo ayudarte con el mapa, búsqueda, filtros, favoritos y pendientes.'}
 </script></body></html>

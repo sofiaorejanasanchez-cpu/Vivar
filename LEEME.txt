@@ -1,28 +1,30 @@
-VIVAR — ZIP DE SUSTITUCIÓN
+VIVAR — ACTUALIZACIÓN DE INTERFAZ
 
-CAMBIOS
-- Logo de Vivar actualizado con el archivo vivar-logo.webp que has enviado.
-- Iconos de la aplicación actualizados con icon-192.webp e icon-512.webp.
-- Mapa Leaflet, búsqueda, geolocalización, filtros por tipo de patrimonio y pantalla prototipo de planes.
-- Catálogo ampliado: combina los registros BIC de MonumentosES con elementos patrimoniales de OpenStreetMap, aunque no estén declarados BIC.
-- Filtros nuevos: castillos, patrimonio religioso, museos y otros.
+CAMBIOS INCLUIDOS
+- Navegación inferior separada: Mapa, Buscar (lupa circular), Favoritos, Pendientes y Perfil.
+- El buscador ya no está en la cabecera: aparece únicamente dentro de su pestaña.
+- Favoritos y Pendientes muestran exclusivamente sus elementos guardados; no mezclan los resultados del mapa.
+- Mejor separación y espaciado de los controles de la cabecera en móvil.
+- Nueva categoría «Exteriores» para parques, jardines y espacios verdes. Incluye los espacios ya presentes y los que carguen las fuentes.
+- Fichas compactas con disponibilidad, accesos a «Horarios» y «Historia y curiosidades» protegidos por Vivar Plus.
+- Cinco estrellas vacías para valorar y formulario de reseña. En esta versión, las reseñas se guardan localmente en el dispositivo.
+- Rutas abre la pantalla de planes Vivar y selecciona Plus. No se muestra ningún dominio web al pulsar Rutas.
+- Se conserva el catálogo BIC y la carga de elementos de OpenStreetMap para España.
 
-FUENTES Y DISTINCIÓN
-1. BIC: catálogo de MonumentosES (prc=bic).
-2. Otros elementos: OpenStreetMap, consultando etiquetas historic, heritage, tourism=museum y tourism=attraction en España peninsular, Baleares y Canarias.
-Los elementos de OpenStreetMap NO se presentan como BIC: pueden no tener protección legal. La información depende de la cartografía colaborativa y puede contener omisiones, duplicados, errores de nombre o coordenadas. No existe una cifra garantizada de “todos los monumentos de España”.
+INSTALACIÓN
+1. Descomprime el ZIP.
+2. Sustituye los archivos del repositorio GitHub Pages por los incluidos.
+3. Publica los cambios y prueba la web desde móvil y ordenador.
+4. Si el navegador conserva la versión anterior, fuerza la actualización o borra la caché del sitio.
 
-La app descarga los datos al abrirse; no incorpora un catálogo estático dentro del ZIP. Para consultar OpenStreetMap se usa Overpass API, por lo que la primera carga puede tardar o fallar temporalmente si los servidores están saturados. Si una fuente no responde, se muestra el error en el estado de carga.
+IMPORTANTE: FUNCIONES QUE AÚN NECESITAN SERVIDOR
+- Registro e inicio de sesión reales: conectar un proveedor de autenticación y una base de datos. No es seguro simular cuentas reales únicamente con JavaScript/localStorage.
+- Favoritos y reseñas sincronizados entre dispositivos: requieren base de datos y reglas de acceso por usuario. Actualmente se guardan localmente.
+- IA generativa: el chat actual es una ayuda guiada. Para activar un modelo de IA hay que desplegar un endpoint backend que proteja la clave API y conectarlo al chat. No se debe poner una clave secreta en index.html ni en GitHub.
+- Suscripciones Plus/Premium: requieren backend de usuarios y un proveedor de pagos. La pantalla de planes no procesa pagos ni concede permisos reales.
+- Catálogo completo: la aplicación consulta MonumentosES y OpenStreetMap. No existe una garantía de que incluya absolutamente todos los edificios y lugares de España. La cobertura depende de las fuentes y de su disponibilidad.
 
-FUENTES:
-- MonumentosES: https://monumentoses.xyzbim.eu/explorer/ y https://monumentoses.xyzbim.eu/en/api/
-- OpenStreetMap: https://www.openstreetmap.org/
-- Etiquetas históricas de OSM: https://wiki.openstreetmap.org/wiki/Key:historic
-- Overpass API: https://wiki.openstreetmap.org/wiki/Overpass_API
-
-IMPORTANTE
-Sube el contenido de este ZIP a la raíz del repositorio GitHub Pages y confirma los cambios. La pantalla de planes sigue siendo un prototipo: no crea cuentas ni procesa pagos.
-
-
-ACTUALIZACIÓN DEL ICONO ANDROID
-Los iconos 192 y 512 ahora tienen fondo blanco opaco de borde a borde y declaran purpose='any maskable' en el manifest. Esto permite que Android aplique su máscara circular/adaptativa sin encoger el círculo blanco dentro del icono. Sustituye también manifest.webmanifest y ambos iconos en GitHub Pages; después elimina la instalación anterior y vuelve a instalar desde Chrome.
+RENDIMIENTO Y DATOS
+- Se mantiene la caché local del catálogo para mostrar datos guardados al abrir.
+- La primera descarga depende de MonumentosES, Overpass API y la conexión. La caché acelera aperturas posteriores.
+- Los lugares de OpenStreetMap no se presentan como BIC salvo que consten en el catálogo BIC.
