@@ -232,7 +232,7 @@ function openModal(){$('modal').classList.add('open')}$('register').onclick=open
 document.querySelectorAll('.plan').forEach(b=>b.onclick=()=>{document.querySelectorAll('.plan').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');selected=b.dataset.plan;$('continue').textContent='Continuar con '+selected});
 $('demo').onsubmit=e=>{e.preventDefault();$('continue').textContent='Plan '+selected+' seleccionado (prototipo)'};load();setTimeout(()=>map.invalidateSize(),250);window.addEventListener('load',()=>setTimeout(()=>map.invalidateSize(),250));
 
-function savePlace(n,t){if(!saved[t].includes(n))saved[t].push(n);localStorage.setItem('vivarSaved',JSON.stringify(saved));alert('Guardado en '+t)}
+function savePlace(n,t){if(!saved[t].includes(n))saved[t].push(n);localStorage.setItem('vivarSaved',JSON.stringify(saved));if(document.querySelector('.bottom-nav button.active')?.dataset.tab===t)renderSaved(t);alert('Guardado en '+t)}
 function showPlus(){openModal();document.querySelector('[data-plan="Plus"]').click()}
 function showLockedFeature(){showPlus()}
 let currentDetail=null,currentRating=0;
@@ -266,12 +266,31 @@ $('sendReview').onclick=()=>{
  $('reviewText').value='';
 };
 window.savePlace=savePlace;window.showPlus=showPlus;window.showLockedFeature=showLockedFeature;window.openPlace=n=>{const r=records.find(x=>x.n===n);if(r)openDetail(r)};
+function renderSaved(kind){
+ const names=saved[kind]||[];
+ $('savedResults').innerHTML='';
+ if(!names.length){
+  $('savedResults').innerHTML='<p class="note">Todavía no has guardado ningún lugar aquí.</p>';
+  return;
+ }
+ names.forEach(name=>{
+  const r=records.find(x=>x.n===name);
+  const item=document.createElement('article');
+  item.className='item';
+  const title=document.createElement('b');title.textContent=name;item.appendChild(title);
+  const meta=document.createElement('small');meta.textContent=r?[locationLabel(r),category(r)].filter(Boolean).join(' · '):'Lugar guardado';item.appendChild(meta);
+  if(r){item.onclick=()=>openDetail(r);}
+  const remove=document.createElement('button');remove.className='mini-action';remove.type='button';remove.textContent='Quitar';
+  remove.onclick=e=>{e.stopPropagation();saved[kind]=saved[kind].filter(x=>x!==name);localStorage.setItem('vivarSaved',JSON.stringify(saved));renderSaved(kind);};
+  item.appendChild(remove);$('savedResults').appendChild(item);
+ });
+}
 function tab(t){
  document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));
  const isSaved=t==='favoritos'||t==='pendientes';
- $('savedView').hidden=!isSaved;
+ $('savedView').hidden=!(isSaved||t==='perfil');
  $('results').hidden=isSaved||t==='perfil'||t==='buscar';
- $('map').style.display=(t==='favoritos'||t==='pendientes'||t==='perfil'||t==='buscar')?'none':'block';
+ $('map').style.display=(isSaved||t==='perfil'||t==='buscar')?'none':'block';
  $('filters').style.display=t==='mapa'?'flex':'none';
  $('searchBar').hidden=t!=='buscar';
  $('status').hidden=t!=='mapa';
@@ -281,18 +300,14 @@ function tab(t){
  document.querySelector('.note').style.display=t==='mapa'?'':'none';
  if(isSaved){
   $('savedTitle').textContent=t==='favoritos'?'Favoritos':'Pendientes';
-  $('savedResults').innerHTML='';
+  renderSaved(t);
  }
  if(t==='buscar'){$('savedView').hidden=true;$('q').focus();}
  if(t==='perfil'){
-  $('savedView').hidden=false;
   $('savedTitle').textContent='Perfil';
-  $('savedResults').innerHTML='';
-  const profileButton=document.createElement('button');
-  profileButton.className='red';
-  profileButton.textContent='Crear cuenta / Iniciar sesión';
-  profileButton.onclick=openModal;
-  $('savedView').appendChild(profileButton);
+  $('savedResults').innerHTML='<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="red" id="loginBtn" type="button">Iniciar sesión</button><button class="red" id="registerBtn" type="button">Registrarse</button></div>';
+  $('loginBtn').onclick=openModal;
+  $('registerBtn').onclick=openModal;
  }
  if(t==='mapa')setTimeout(()=>map.invalidateSize(),100);
 }

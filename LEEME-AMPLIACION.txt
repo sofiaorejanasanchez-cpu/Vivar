@@ -10,11 +10,12 @@ CAMBIOS INCLUIDOS
 - «Historia y Curiosidades» abre la pantalla de planes y selecciona Vivar Plus.
 - Valoración visible de una a cinco estrellas y flecha para enviar reseñas.
 - Plus: 2,99 €/mes. Premium: 4,99 €/mes.
-- Favoritos y reseñas se guardan localmente en este prototipo.
+- Favoritos y Pendientes muestran un estado vacío hasta que se guarda un lugar; los lugares guardados se pueden consultar y quitar. Se guardan localmente en este prototipo.
+- Perfil muestra únicamente «Iniciar sesión» y «Registrarse». Ambos botones siguen siendo demostrativos: no crean cuentas ni autentican usuarios.
 
 CATÁLOGO Y LIMITACIONES
 - Se consultan el catálogo BIC de MonumentosES y elementos patrimoniales etiquetados en OpenStreetMap para España.
-- La carga depende de la conexión y de la disponibilidad de las fuentes externas; se conserva una caché local para aperturas posteriores.
+- La carga depende de la conexión y de la disponibilidad de las fuentes externas; se conserva una caché local para aperturas posteriores. Este ZIP no incluye un archivo de datos BIC descargado: el catálogo se solicita en tiempo de ejecución a la URL indicada en index.html.
 - No se puede garantizar que el catálogo incluya literalmente todos los monumentos, edificios y bienes patrimoniales de España. No existe un inventario único y completo que cubra todas las categorías y localidades.
 - Los lugares de OpenStreetMap no se presentan como BIC salvo que consten en el catálogo BIC.
 
