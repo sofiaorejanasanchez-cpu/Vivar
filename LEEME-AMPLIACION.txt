@@ -1,15 +1,15 @@
-VIVAR · AMPLIACIÓN
+VIVAR — ACTUALIZACIÓN
 
-Cambios incluidos:
-- El mapa ya no muestra un listado de monumentos debajo.
-- La pestaña Buscar solo muestra resultados después de escribir una búsqueda; no muestra el catálogo completo al entrar.
-- Perfil muestra únicamente los botones Iniciar sesión y Registrarse.
-- Favoritos y Pendientes muestran mensajes vacíos específicos hasta que se guarde patrimonio.
-- Se ha ajustado la clasificación de categorías, incluyendo Alhambra como conjunto histórico y los museos como Museos.
-- Se mantienen las consultas al catálogo BIC y a OpenStreetMap para ampliar la cobertura.
+Esta versión modifica el index.html de la aplicación.
 
-IMPORTANTE SOBRE LA COBERTURA:
-No hay un catálogo público único que contenga todos los monumentos y lugares con historia de España. MonumentosES y OpenStreetMap tienen coberturas distintas y pueden contener omisiones, duplicados o datos incompletos. Por tanto, Vivar amplía la búsqueda con esas fuentes, pero no puede garantizar exhaustividad absoluta. Los elementos de OpenStreetMap no son necesariamente bienes protegidos legalmente.
+Cambios:
+- El mapa muestra chinchetas y no un listado de monumentos debajo.
+- La pestaña Buscar solo muestra resultados cuando se introduce una búsqueda.
+- Perfil contiene únicamente Iniciar sesión y Registrarse.
+- Favoritos y Pendientes muestran mensajes vacíos específicos hasta que se guarden bienes.
+- La clasificación incluye categorías como Conjuntos históricos y Museos; Alhambra y Museo del Prado tienen asignación explícita.
+- El catálogo carga el inventario BIC y consultas de OpenStreetMap en varias zonas de España.
 
-PUBLICACIÓN:
-Sube el contenido de esta carpeta al repositorio GitHub Pages de Vivar, sustituyendo los archivos anteriores. Después espera a que termine el despliegue y recarga la web en el móvil.
+IMPORTANTE: no existe una fuente única que garantice absolutamente todos los monumentos históricos de España. OpenStreetMap es colaborativo y puede contener omisiones, duplicados o datos incompletos. El número cargado depende de la disponibilidad de los servicios externos.
+
+Para publicar: descomprime el ZIP y sube los archivos de la carpeta Vivar-main a la raíz del repositorio GitHub Pages, sustituyendo los anteriores.

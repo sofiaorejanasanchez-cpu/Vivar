@@ -41,7 +41,7 @@ main{max-width:1450px;margin:auto;padding:16px}h1{font-size:clamp(20px,3vw,28px)
 <div class="filters" id="filters"><button class="chip active" data-kind="Todo el patrimonio">Todo el patrimonio</button><button class="chip" data-kind="Conjuntos históricos">Conjuntos históricos</button><button class="chip" data-kind="Monumentos">Monumentos</button><button class="chip" data-kind="Monumentos cotidianos">Monumentos cotidianos</button><button class="chip" data-kind="Yacimientos">Yacimientos</button><button class="chip" data-kind="Patrimonio religioso">Patrimonio religioso</button><button class="chip locked" data-kind="Rutas" aria-label="Rutas, función Plus">Rutas</button><button class="chip" data-kind="Museos">Museos</button><button class="chip" data-kind="Otros">Otros</button></div><p class="sub" style="font-size:12px">Puedes activar varias categorías a la vez. «Todo el patrimonio» desactiva las demás.</p><div id="map"></div><div class="status" id="status">Preparando el mapa y descargando catálogos…</div>
 <div class="search" id="searchBar" hidden><input id="q" placeholder="Buscar monumentos, municipios o provincias…" aria-label="Buscar patrimonio"><button class="red" id="search">Buscar</button></div>
 <div class="results" id="results" hidden></div>
-<section id="savedView" hidden><h2 style="color:var(--green)" id="savedTitle"></h2><div class="results" id="savedResults"></div></section><p class="note"><b>Sobre los datos:</b> Vivar combina el catálogo BIC de MonumentosES con consultas ampliadas a lugares históricos, monumentos, museos, yacimientos y otros elementos patrimoniales cartografiados en OpenStreetMap. El catálogo se carga desde fuentes externas y su número puede variar; no existe una cifra fija ni una fuente única que garantice incluir absolutamente todos los bienes patrimoniales de España. Los BIC se identifican por separado; los demás son lugares etiquetados por la comunidad y no implican protección legal. La cobertura, precisión, nombres y coordenadas pueden variar y puede haber duplicados u omisiones. Los elementos sin coordenadas no aparecen en el mapa. Comprueba siempre la ficha y el registro oficial antes de usar la información como dato administrativo.<br>
+<section id="savedView" hidden><h2 style="color:var(--green)" id="savedTitle"></h2><div class="results" id="savedResults"></div></section><p class="note"><b>Sobre los datos:</b> Vivar combina el catálogo BIC de MonumentosES con consultas ampliadas a elementos históricos, arqueológicos, culturales y arquitectónicos cartografiados en OpenStreetMap. El catálogo se carga desde fuentes externas y su número puede variar; no se garantiza una cifra fija de 35.000 ni que incluya absolutamente todos los bienes patrimoniales de España. Los BIC se identifican por separado; los demás son lugares etiquetados por la comunidad y no implican protección legal. La cobertura, precisión, nombres y coordenadas pueden variar y puede haber duplicados u omisiones. Los elementos sin coordenadas no aparecen en el mapa. Comprueba siempre la ficha y el registro oficial antes de usar la información como dato administrativo.<br>
 Fuentes: <a href="https://monumentoses.xyzbim.eu/explorer/" target="_blank" rel="noopener">MonumentosES</a> · <a href="https://www.openstreetmap.org/" target="_blank" rel="noopener">OpenStreetMap</a> · <a href="https://wiki.openstreetmap.org/wiki/Key:historic" target="_blank" rel="noopener">etiquetado historic de OSM</a>. Datos OSM © colaboradores de OpenStreetMap, licencia ODbL.</p>
 <footer class="copyright">© Todos los derechos reservados. Sofía Orejana Sánchez, Sabina Gutiérrez Reviriego, Bárbara Pardos Alvarado y Sofía Pérez de Domingo. · 2026.</footer>
 </main>
@@ -91,14 +91,15 @@ function hasHistoricalInterest(r){
  return false;
 }
 function category(r){
- const name=String(r.n||'').toLowerCase();
- const s=((r.t1||'')+' '+(r.t2||'')+' '+name+' '+(r.historic||'')+' '+(r.amenity||'')+' '+(r.building||'')+' '+(r.tourism||'')+' '+(r.craft||'')+' '+(r.man_made||'')).toLowerCase();
- // Clasificaciones conocidas que no siempre vienen bien etiquetadas en las fuentes.
- if(/alhambra|albaic[ií]n|toledo hist[oó]rico|c[oó]rdoba hist[oó]rica|conjunto monumental/.test(name))return'Conjuntos históricos';
- if(/museum|museo/.test(s)||r.tourism==='museum')return'Museos';
- if(/archaeological|yacimient|necr[oó]polis|oppidum|castro|poblado|dolmen|menhir/.test(s))return'Yacimientos';
- if(/church|cathedral|chapel|monastery|convent|basilica|ermita|iglesia|catedral|monasterio|religious/.test(s))return'Patrimonio religioso';
+ if(r.kind)return r.kind;
+ const s=((r.t1||'')+' '+(r.t2||'')+' '+(r.n||'')+' '+(r.historic||'')+' '+(r.amenity||'')+' '+(r.building||'')+' '+(r.tourism||'')+' '+(r.craft||'')+' '+(r.man_made||'')).toLowerCase();
+ if(/park|garden|parque|jard[ií]n|botanical/.test(s)||r.leisure==='park'||r.leisure==='garden')return'Exteriores';
+ // La intrahistoria y los espacios de vida cotidiana se agrupan aquí.
  if(/casa|vivienda|cocina|bodega|taberna|posada|mes[oó]n|cantina|lavadero|fuente|molino|almazara|horno|lagar|celler|tavern|wine cellar|cellar|kitchen|farmhouse|farm building|house|mill|winery|pub|traditional/.test(s)||r.craft==='winery'||r.amenity==='pub')return'Monumentos cotidianos';
+ if(/archaeological|yacimient|necr[oó]polis|oppidum|castro|poblado|dolmen|menhir/.test(s))return'Yacimientos';
+ if(/conjunto hist[oó]rico|conjunto urbano|historic=complex/.test(s))return'Conjuntos históricos';
+ if(/church|cathedral|chapel|monastery|convent|basilica|ermita|iglesia|catedral|monasterio|religious/.test(s))return'Patrimonio religioso';
+ if(/museum|museo/.test(s)||r.tourism==='museum')return'Museos';
  if(/park|garden|parque|jard[ií]n|botanical/.test(s)||r.leisure==='park'||r.leisure==='garden')return'Monumentos cotidianos';
  if(/castle|castillo|fortress|fortaleza|fortification|monument|memorial|statue|sculpture|obelisk|monumento|estatua|escultura|cruz|palace|palacio|tower|torre|aqueduct|acueducto|bridge|puente/.test(s))return'Monumentos';
  if(/historic/.test(s))return'Monumentos';
@@ -108,19 +109,22 @@ function normalizeBic(r){return {n:r.n||'Bien patrimonial',m:r.m||'',d:r.d||'',r
 function locationLabel(r){const region=(r.r||'').trim(),province=(r.d||'').trim(),municipality=(r.m||'').trim();if(region&&province)return region+', '+province;if(province&&municipality&&province!==municipality)return province+', '+municipality;if(province)return province+', '+province;if(municipality)return municipality;return '';}
 function render(){
  const q=$('q').value.trim().toLocaleLowerCase('es');
- const arr=records.filter(r=>hasHistoricalInterest(r)&&(activeKinds.size===0||activeKinds.has(category(r)))&&(!q||[r.n,r.m,r.d,r.r,r.t1,r.t2,r.historic,r.tourism].join(' ').toLocaleLowerCase('es').includes(q)));
+ const base=records.filter(r=>hasHistoricalInterest(r)&&(activeKinds.size===0||activeKinds.has(category(r))));
+ const searchable=r=>[r.n,r.m,r.d,r.r,r.t1,r.t2,r.historic,r.tourism,r.heritage].join(' ').toLocaleLowerCase('es').includes(q);
+ const arr=q?base.filter(searchable):[];
+ // En el mapa se muestran chinchetas, nunca un listado de fichas debajo del mapa.
  cluster.clearLayers();
- for(const r of arr){if(!Number.isFinite(+r.la)||!Number.isFinite(+r.lo))continue;
+ for(const r of base){
+  if(!Number.isFinite(+r.la)||!Number.isFinite(+r.lo))continue;
   const marker=L.marker([+r.la,+r.lo]);
   marker.bindPopup('<div style="min-width:220px"><b>'+safe(r.n)+'</b><p><b>Año de origen:</b> '+safe(r.year||'No documentado')+'<br><b>Época:</b> '+safe(r.era||'No documentada')+'<br><b>Estilo:</b> '+safe(r.style||'No documentado')+'</p><p><b>Disponibilidad:</b> <span class="status-dot" style="background:'+(r.visit==='libre'?'#24934b':r.visit==='no'?'#c92d32':'#e89a22')+'"></span>'+(r.visit==='libre'?'Entrada libre':r.visit==='no'?'No se puede visitar':r.visit==='entrada'?'Se necesita entrada':'Sin verificar')+'</p><button class="mini-action" onclick="savePlace(decodeURIComponent(\''+encodeURIComponent(r.n)+'\'),\'favoritos\')">♡ Favorito</button><button class="mini-action" onclick="savePlace(decodeURIComponent(\''+encodeURIComponent(r.n)+'\'),\'pendientes\')">▣ Pendiente</button><button class="mini-action" onclick="showPlus()">Historia y Curiosidades</button></div>');
   cluster.addLayer(marker);
  }
- $('status').textContent=arr.length.toLocaleString('es-ES')+' lugares patrimoniales encontrados · '+arr.filter(r=>Number.isFinite(+r.la)&&Number.isFinite(+r.lo)).length.toLocaleString('es-ES')+' con coordenadas visibles en el mapa. BIC: '+arr.filter(r=>r.source==='BIC').length.toLocaleString('es-ES')+' · Otros: '+arr.filter(r=>r.source!=='BIC').length.toLocaleString('es-ES')+'.';
- const onSearch=document.querySelector('.bottom-nav button.active')?.dataset.tab==='buscar';
- if(!onSearch||!q){$('results').innerHTML='';$('results').hidden=true;return;}
- $('results').hidden=false;
- $('results').innerHTML=arr.length?arr.slice(0,200).map((r,i)=>'<article class="item" data-index="'+i+'"><b>'+safe(r.n)+'</b><small>'+safe(locationLabel(r))+'</small><span class="tag '+(r.source==='BIC'?'bic':'')+'">'+category(r)+'</span></article>').join(''):'<p class="note">No se han encontrado resultados para esa búsqueda. Prueba con otro nombre, localidad o provincia.</p>';
- document.querySelectorAll('#results .item').forEach(el=>el.onclick=()=>{const r=arr[+el.dataset.index];openDetail(r);if(Number.isFinite(+r.la)&&Number.isFinite(+r.lo))map.setView([+r.la,+r.lo],16);});
+ $('status').textContent=base.length.toLocaleString('es-ES')+' bienes patrimoniales cargados · '+base.filter(r=>Number.isFinite(+r.la)&&Number.isFinite(+r.lo)).length.toLocaleString('es-ES')+' ubicaciones en el mapa. BIC: '+base.filter(r=>r.source==='BIC').length.toLocaleString('es-ES')+' · Otros: '+base.filter(r=>r.source!=='BIC').length.toLocaleString('es-ES')+'.';
+ const isSearch=document.querySelector('.bottom-nav button.active')?.dataset.tab==='buscar';
+ $('results').innerHTML=!q?'<p class="muted">Escribe el nombre de un patrimonio, museo, monumento o localidad para ver resultados.</p>':(arr.length?arr.slice(0,200).map((r,i)=>'<article class="item" data-index="'+i+'"><b>'+safe(r.n)+'</b><small>'+safe(locationLabel(r))+'</small><span class="tag '+(r.source==='BIC'?'bic':'')+'">'+category(r)+'</span></article>').join(''):'<p class="muted">No se han encontrado resultados para «'+safe($('q').value.trim())+'».</p>');
+ $('results').hidden=!isSearch;
+ if(isSearch){document.querySelectorAll('#results .item').forEach(el=>el.onclick=()=>{const r=arr[+el.dataset.index];openDetail(r);if(Number.isFinite(+r.la)&&Number.isFinite(+r.lo))map.setView([+r.la,+r.lo],16);});}
 }
 function dedupe(list){const seen=new Set();return list.filter(r=>{const key=(String(r.n||'').trim().toLowerCase()+'|'+(+r.la).toFixed(4)+'|'+(+r.lo).toFixed(4));if(seen.has(key))return false;seen.add(key);return true;});}
 async function loadBic(){
@@ -134,11 +138,13 @@ async function loadOsm(){
  const boxes=[
   '36.0,-9.6,40.5,-1.0','40.5,-9.6,43.9,-1.0',
   '36.0,-1.0,40.5,3.4','40.5,-1.0,43.9,3.4',
-  '38.6,1.0,40.2,4.6','27.5,-18.5,29.5,-13.3'
+  '38.6,1.0,40.2,4.6','27.5,-18.5,29.5,-13.3','35.7,-5.5,36.3,-4.8','35.1,-2.0,35.5,-1.5'
  ];
  const queryFor=b=>`[out:json][timeout:120];(
-  nwr[historic](${b});\n  nwr[heritage](${b});\n  nwr[site_type](${b});
+  nwr[historic](${b});
   nwr[heritage](${b});
+  nwr[building:architecture](${b});
+  nwr[memorial](${b});
   nwr[archaeological_site](${b});
   nwr[man_made~"^(watermill|windmill|lighthouse|bridge|pier|tower|obelisk|cross)$"](${b});
   nwr[building~"^(castle|palace|church|cathedral|chapel|monastery|convent|fort|fortress|tower|historic|ruins|civic|government|train_station|bridge)$"](${b});
@@ -147,8 +153,7 @@ async function loadOsm(){
   nwr[leisure~"^(park|garden)$"][historic](${b});
   nwr[site_type](${b});
  );out center tags;`;
- 
-const endpoints=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://overpass.nchc.org.tw/api/interpreter'];
+ const endpoints=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://overpass.nchc.org.tw/api/interpreter'];
  const chunks=await Promise.all(boxes.map(async b=>{
   let last;
   for(const endpoint of endpoints){
@@ -178,10 +183,10 @@ const curatedPlaces=[
  {n:'Jardines del Campo del Moro',m:'Madrid',d:'Madrid',t1:'garden',t2:'historic garden',historic:'garden',leisure:'garden',year:'1844',era:'Siglo XIX',style:'Jardín paisajista',visit:'libre',la:40.4197,lo:-3.7192,source:'Vivar'},
  {n:'Casa de Campo',m:'Madrid',d:'Madrid',t1:'park',t2:'historic park',historic:'park',leisure:'park',year:'1562',era:'Siglo XVI',style:'Parque histórico',visit:'libre',la:40.4300,lo:-3.7470,source:'Vivar'},
  {n:"Palacio Real de Madrid",m:"Madrid",d:"Madrid",t1:"palace",t2:"building",historic:"palace",year:"1738",era:"Siglo XVIII",style:"Barroco clasicista",visit:"entrada",la:40.4179,lo:-3.7143,source:'Vivar'},
- {n:"Museo del Prado",m:"Madrid",d:"Madrid",t1:"museum",t2:"museum",historic:"museum",year:"1819",era:"Siglo XIX",style:"Neoclásico",visit:"entrada",la:40.4138,lo:-3.6921,source:'Vivar'},
+ {n:"Museo del Prado",m:"Madrid",d:"Madrid",t1:"museum",t2:"museum",historic:"museum",kind:"Museos",year:"1819",era:"Siglo XIX",style:"Neoclásico",visit:"entrada",la:40.4138,lo:-3.6921,source:'Vivar'},
  {n:"Puerta de Alcalá",m:"Madrid",d:"Madrid",t1:"monument",t2:"monument",historic:"monument",year:"1778",era:"Siglo XVIII",style:"Neoclásico",visit:"libre",la:40.4199,lo:-3.6887,source:'Vivar'},
  {n:"Templo de Debod",m:"Madrid",d:"Madrid",t1:"monument",t2:"temple",historic:"monument",year:"Siglo II a. C.",era:"Antigüedad",style:"Egipcio",visit:"libre",la:40.424,lo:-3.7178,source:'Vivar'},
- {n:"Alhambra",m:"Granada",d:"Granada",t1:"castle",t2:"palace",historic:"castle",year:"Siglo XIII",era:"Edad Media",style:"Nazarí",visit:"entrada",la:37.1761,lo:-3.5881,source:'Vivar'},
+ {n:"Alhambra",m:"Granada",d:"Granada",t1:"castle",t2:"palace",historic:"castle",kind:"Conjuntos históricos",year:"Siglo XIII",era:"Edad Media",style:"Nazarí",visit:"entrada",la:37.1761,lo:-3.5881,source:'Vivar'},
  {n:"Catedral de Granada",m:"Granada",d:"Granada",t1:"cathedral",t2:"church",historic:"cathedral",year:"1561",era:"Siglo XVI",style:"Renacentista",visit:"entrada",la:37.1765,lo:-3.5986,source:'Vivar'},
  {n:"Mezquita-Catedral de Córdoba",m:"Córdoba",d:"Córdoba",t1:"monument",t2:"religious",historic:"monument",year:"Siglo VIII",era:"Edad Media",style:"Hispanomusulmán",visit:"entrada",la:37.8789,lo:-4.7794,source:'Vivar'},
  {n:"Alcázar de los Reyes Cristianos",m:"Córdoba",d:"Córdoba",t1:"castle",t2:"palace",historic:"castle",year:"1328",era:"Siglo XIV",style:"Mudéjar y gótico",visit:"entrada",la:37.8754,lo:-4.7831,source:'Vivar'},
@@ -293,32 +298,27 @@ function tab(t){
  document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));
  const isSaved=t==='favoritos'||t==='pendientes';
  $('savedView').hidden=!(isSaved||t==='perfil');
- $('results').hidden=true;
- $('results').innerHTML='';
+ $('results').hidden=t!=='buscar';
  $('map').style.display=(isSaved||t==='perfil'||t==='buscar')?'none':'block';
  $('filters').style.display=t==='mapa'?'flex':'none';
  $('searchBar').hidden=t!=='buscar';
  $('status').hidden=t!=='mapa';
  document.querySelector('.top').style.display=t==='mapa'?'flex':'none';
+ document.querySelector('main>h2').style.display=t==='mapa'?'':'none';
+ document.querySelector('main>.sub[style]').style.display=t==='mapa'?'':'none';
  document.querySelector('.note').style.display=t==='mapa'?'':'none';
  if(isSaved){
   $('savedTitle').textContent=t==='favoritos'?'Favoritos':'Pendientes';
   renderSaved(t);
  }
- if(t==='buscar'){
-  $('savedView').hidden=true;
-  $('results').hidden=true;
-  $('q').value='';
-  $('q').placeholder='Busca un patrimonio, museo, monumento o localidad…';
-  $('q').focus();
- }
+ if(t==='buscar'){$('savedView').hidden=true;render();$('q').focus();}
  if(t==='perfil'){
   $('savedTitle').textContent='Perfil';
   $('savedResults').innerHTML='<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="red" id="loginBtn" type="button">Iniciar sesión</button><button class="red" id="registerBtn" type="button">Registrarse</button></div>';
   $('loginBtn').onclick=openModal;
   $('registerBtn').onclick=openModal;
  }
- if(t==='mapa'){ $('q').value='';render();setTimeout(()=>map.invalidateSize(),100); }
+ if(t==='mapa')setTimeout(()=>map.invalidateSize(),100);
 }
 document.querySelectorAll('.bottom-nav button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
 $('homeLogo').onclick=()=>{tab('mapa');map.setView([40.2,-3.6],5.7);};
