@@ -33,7 +33,7 @@ main{max-width:1450px;margin:auto;padding:16px}h1{font-size:clamp(20px,3vw,28px)
 .form input{width:100%;padding:11px;border:1px solid #d5ded6;border-radius:9px;margin:6px 0 10px;font:inherit}.detail{display:grid;gap:10px}.stars{display:flex;gap:7px;min-height:40px;align-items:center}.stars button{font-size:29px;line-height:1;min-width:38px;min-height:38px;padding:2px 5px;background:#fff;color:#9a761d;border:1px solid #e5d7a8;border-radius:8px;display:grid;place-items:center}.stars button.chosen{color:#d49b20;background:#fff8df;border-color:#d49b20}.stars button{font-size:25px;padding:3px 6px;background:#f2f4f2;color:#8b928d}.stars button.chosen{color:#d49b20}.send-review-icon{display:grid;place-items:center;flex:0 0 46px;width:46px;height:46px;font-size:26px;line-height:1;padding:0;border-radius:50%;box-shadow:0 2px 5px #0002}.review-send-row{display:flex;align-items:center;gap:10px}.review-send-row p{flex:1}.detail textarea{width:100%;min-height:75px;border:1px solid #d5ded6;border-radius:9px;padding:10px;font:inherit}.muted{color:#657269;font-size:13px}
 @media(max-width:620px){.header-actions{gap:8px}#searchToggle{min-width:38px}.plans{grid-template-columns:1fr}#map{height:58vh}header{padding:7px 10px}.brand{font-size:20px}.brand img{height:45px;width:45px}}
 
-.place-card{max-width:560px}.place-rating-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:2px 0 14px}.place-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}.place-facts>div{background:#f3f6f3;border:1px solid #e0e8e1;border-radius:10px;padding:10px;display:grid;gap:4px}.place-facts small{color:#68746c;font-size:11px}.place-facts b{font-size:13px;color:#243b2b}.feature-button{width:100%;text-align:left;margin:2px 0 10px}.place-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.place-actions button{font-size:12px;padding:10px 5px}.review-area{border-top:1px solid #e1e7e1;margin-top:14px;padding-top:12px}.review-area textarea{margin-top:8px}.review-send-row{display:flex;align-items:center;justify-content:space-between;gap:12px}.send-review-icon{border-radius:50%;width:43px;height:43px;font-size:22px;flex:0 0 43px}.bottom-nav button[data-tab=buscar]{font-size:0}.bottom-nav button[data-tab=buscar] span{font-size:23px;width:46px;height:46px;display:grid;place-items:center;margin:0 auto 2px;background:#edf4ee;border-radius:50%}
+.place-card{max-width:560px}.place-rating-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:2px 0 14px}.place-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}.place-facts>div{background:#f3f6f3;border:1px solid #e0e8e1;border-radius:10px;padding:10px;display:grid;gap:4px}.place-facts small{color:#68746c;font-size:11px}.place-facts b{font-size:13px;color:#243b2b}.feature-button{width:100%;text-align:left;margin:2px 0 10px}.place-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.place-actions button{font-size:12px;padding:10px 5px}.review-area{border-top:1px solid #e1e7e1;margin-top:14px;padding-top:12px}.review-area textarea{margin-top:8px}.review-preview{display:flex;align-items:center;justify-content:space-between;gap:12px}.review-preview .stars{font-size:27px;color:#a8a8a0;letter-spacing:2px}.review-arrow{flex:0 0 42px;width:42px;height:42px;border-radius:50%;background:#edf3ed;color:var(--green);font-size:24px;padding:0;display:grid;place-items:center;border:1px solid #d5e0d6}.review-send-row{display:flex;align-items:center;justify-content:space-between;gap:12px}.send-review-icon{border-radius:50%;width:43px;height:43px;font-size:22px;flex:0 0 43px}.bottom-nav button[data-tab=buscar]{font-size:0}.bottom-nav button[data-tab=buscar] span{font-size:23px;width:46px;height:46px;display:grid;place-items:center;margin:0 auto 2px;background:#edf4ee;border-radius:50%}
 @media(max-width:420px){.place-actions{grid-template-columns:1fr 1fr}.place-actions #historyPlus{grid-column:1/-1}.place-facts{gap:7px}.place-facts>div{padding:8px}}
 
 .experience-menu{display:flex;gap:7px;flex-wrap:wrap;margin:-2px 0 11px;padding:10px;background:#eef3ee;border:1px solid #dce5dc;border-radius:12px}
@@ -50,22 +50,22 @@ main{max-width:1450px;margin:auto;padding:16px}h1{font-size:clamp(20px,3vw,28px)
 </style></head><body>
 <header><button class="brand" id="homeLogo" type="button" aria-label="Volver al mapa"><img src="vivar-logo.webp" alt="Logo Vivar"><span>Vivar</span></button><div class="header-actions"><button class="light" id="login">Iniciar sesión</button> <button class="red" id="register">Registrarse</button></div></header>
 <main><div class="top"><div><h1>Explora y descubre el patrimonio de España</h1></div><button class="red" id="locate">Mi ubicación</button></div>
-<div class="filters" id="filters"><button class="chip active" data-kind="Todo el patrimonio">Todo el patrimonio</button><button class="chip" data-kind="Conjuntos históricos">Conjuntos históricos</button><label class="filter-select-label" for="monumentType">Monumentos</label><select class="filter-select" id="monumentType" aria-label="Tipo de monumento"><option value="">Todos los monumentos</option><option value="Monumentos">Monumentos</option><option value="Monumentos cotidianos">Monumentos cotidianos</option></select><button class="chip" data-kind="Yacimientos">Yacimientos</button><button class="chip" data-kind="Patrimonio religioso">Patrimonio religioso</button><button class="chip" data-kind="Rutas" aria-label="Rutas de Vivar">Rutas</button><button class="chip" data-kind="Museos">Museos</button><button class="chip" data-kind="Otros">Otros</button><button class="chip" id="experienceToggle" type="button" aria-expanded="false">Experiencias ▾</button></div><div class="experience-menu" id="experienceMenu" hidden><button class="chip" id="routesOpen" type="button">🧭 Rutas culturales</button><button class="chip" id="hotelsOpen" type="button">🏨 Hoteles</button><button class="chip" id="foodOpen" type="button">🍽️ Restauración</button></div><div id="map"></div><div class="status" id="status">Preparando el mapa y descargando catálogos…</div>
+<div class="filters" id="filters"><button class="chip active" data-kind="Todo el patrimonio">Todo el patrimonio</button><button class="chip" data-kind="Conjuntos históricos">Conjuntos históricos</button><select class="filter-select" id="monumentType" aria-label="Monumentos"><option value="Monumentos">Monumentos</option><option value="Monumentos cotidianos">Monumentos cotidianos</option></select><button class="chip" data-kind="Yacimientos">Yacimientos</button><button class="chip" data-kind="Patrimonio religioso">Patrimonio religioso</button><button class="chip" data-kind="Rutas" aria-label="Rutas de Vivar">Rutas</button><button class="chip" data-kind="Museos">Museos</button><button class="chip" data-kind="Otros">Otros</button><button class="chip" id="experienceToggle" type="button" aria-expanded="false">Experiencias ▾</button></div><div class="experience-menu" id="experienceMenu" hidden><button class="chip" id="routesOpen" type="button">🧭 Rutas culturales</button><button class="chip" id="hotelsOpen" type="button">🏨 Hoteles</button><button class="chip" id="foodOpen" type="button">🍽️ Restauración</button></div><div id="map"></div><div class="status" id="status">Preparando el mapa y descargando catálogos…</div>
 <div class="search" id="searchBar" hidden><input id="q" placeholder="Buscar monumentos, municipios o provincias…" aria-label="Buscar patrimonio"><button class="red" id="search">Buscar</button></div>
 <div class="results" id="results" hidden></div>
-<section id="savedView" hidden><h2 style="color:var(--green)" id="savedTitle"></h2><div class="results" id="savedResults"></div></section><p class="note"><b>Sobre los datos:</b> Vivar combina el catálogo BIC de MonumentosES con consultas ampliadas a elementos históricos, arqueológicos, culturales y arquitectónicos cartografiados en OpenStreetMap. El catálogo se carga desde fuentes externas y su número puede variar; la cobertura depende de las fuentes y puede ampliarse con nuevas incorporaciones; no se presenta como un inventario exhaustivo. Los BIC se identifican por separado; los demás son lugares etiquetados por la comunidad y no implican protección legal. La cobertura, precisión, nombres y coordenadas pueden variar y puede haber duplicados u omisiones. Los elementos sin coordenadas no aparecen en el mapa. Comprueba siempre la ficha y el registro oficial antes de usar la información como dato administrativo.<br>
+<section id="savedView" hidden><h2 style="color:var(--green)" id="savedTitle"></h2><div class="results" id="savedResults"></div></section><p class="note"><b>Sobre los datos:</b> Vivar combina el catálogo BIC de MonumentosES con consultas ampliadas a elementos históricos, arqueológicos, culturales y arquitectónicos cartografiados en OpenStreetMap. El catálogo se carga desde fuentes externas y su número puede variar; la cobertura depende de las fuentes y puede ampliarse con nuevas incorporaciones; el catálogo se amplía con una cobertura territorial más extensa y una meta orientativa de 25.000 registros, pero la cifra real depende de los datos disponibles y no se garantiza. Los BIC se identifican por separado; los demás son lugares etiquetados por la comunidad y no implican protección legal. La cobertura, precisión, nombres y coordenadas pueden variar y puede haber duplicados u omisiones. Los elementos sin coordenadas no aparecen en el mapa. Comprueba siempre la ficha y el registro oficial antes de usar la información como dato administrativo.<br>
 Fuentes: <a href="https://monumentoses.xyzbim.eu/explorer/" target="_blank" rel="noopener">MonumentosES</a> · <a href="https://www.openstreetmap.org/" target="_blank" rel="noopener">OpenStreetMap</a> · <a href="https://wiki.openstreetmap.org/wiki/Key:historic" target="_blank" rel="noopener">etiquetado historic de OSM</a>. Datos OSM © colaboradores de OpenStreetMap, licencia ODbL.</p>
 <footer class="copyright">© Todos los derechos reservados. Sofía Orejana Sánchez, Sabina Gutiérrez Reviriego, Bárbara Pardos Alvarado y Sofía Pérez de Domingo. · 2026.</footer>
 </main>
 <div class="overlay" id="detailModal"><section class="modal place-card"><div class="mh"><h2 id="detailTitle">Ficha del lugar</h2><button class="x" id="detailClose" aria-label="Cerrar">×</button></div><div class="detail">
-<div class="place-rating-head"><div class="stars" id="ratingStars" aria-label="Valoración de una a cinco estrellas"></div><span class="muted" id="ratingSummary">Sin valoraciones todavía</span></div>
+
 <div class="place-facts"><div><small>Año de origen</small><b id="detailYear">No documentado</b></div><div><small>Época</small><b id="detailEra">No documentada</b></div><div><small>Estilo</small><b id="detailStyle">No documentado</b></div><div><small>Disponibilidad</small><b id="detailAvailability">Sin verificar</b></div></div>
 <button class="light feature-button" id="hoursPlus">Horario</button><p class="muted" id="hoursStatus">Consulta aquí los horarios disponibles del lugar.</p>
 <div class="place-actions"><button class="light" id="detailFavorite">♡ Favorito</button><button class="light" id="detailPending">▣ Pendiente</button><button class="light" id="historyPlus">Historia y Curiosidades</button></div>
-<div class="review-area"><b>Deja tu reseña</b><textarea id="reviewText" placeholder="Escribe una reseña…"></textarea><div class="review-send-row"><p class="muted" id="reviewStatus">Las reseñas se guardan en este dispositivo.</p><button class="red send-review-icon" id="sendReview" aria-label="Enviar reseña" title="Enviar reseña">➤</button></div></div>
+<div class="review-area review-preview"><div><b>Valoraciones de usuarios</b><div class="stars" id="ratingStars" aria-label="Cinco estrellas disponibles"><span>☆ ☆ ☆ ☆ ☆</span></div><p class="muted" id="ratingSummary">Todavía no hay reseñas publicadas.</p></div><button class="review-arrow" id="reviewArrow" type="button" aria-label="Añadir un comentario" title="Añadir un comentario">➜</button></div>
 </div></section></div>
 <div class="overlay" id="modal"><section class="modal"><div class="mh"><h2>Planes de Vivar</h2><button class="x" id="close">×</button></div><p>Elige el plan que quieres conocer:</p>
-<div class="plans"><button class="plan selected" data-plan="Gratis"><h3>Gratis</h3><div class="price">0 € / mes</div><p>Mapa, búsqueda e información básica.</p></button><button class="plan" data-plan="Plus"><h3>Vivar Plus</h3><div class="price">2,99 € / mes</div><p>Historias, contexto, curiosidades y acceso a las rutas culturales generales.</p></button><button class="plan" data-plan="Premium"><h3>Vivar Premium</h3><div class="price">4,99 € / mes</div><p>Grandes itinerarios emblemáticos: Caminos de Santiago, Vía de la Plata y rutas históricas destacadas.</p></button></div>
+<div class="plans"><button class="plan selected" data-plan="Gratis"><h3>Gratis</h3><div class="price">0 € / mes</div><p>Mapa, búsqueda e información básica.</p></button><button class="plan" data-plan="Plus"><h3>Vivar Plus</h3><div class="price">2,99 € / mes</div><p>Historias, contexto, curiosidades, rutas culturales generales, hoteles, alojamientos y restauración directamente en el mapa.</p></button><button class="plan" data-plan="Premium"><h3>Vivar Premium</h3><div class="price">4,99 € / mes</div><p>Grandes itinerarios emblemáticos, Caminos de Santiago, Vía de la Plata y rutas históricas destacadas. Incluye todas las ventajas de Plus —hoteles, alojamientos y restauración directamente en el mapa— además de las rutas emblemáticas.</p></button></div>
 <form id="demo"><label>Correo electrónico</label><input type="email" placeholder="tu@email.com" required><button class="red" id="continue">Continuar con Gratis</button></form><p class="note">Esta pantalla todavía no crea cuentas reales ni procesa pagos. No se solicitan datos bancarios. Para habilitar usuarios reales hay que conectar autenticación y base de datos.</p></section></div>
 <div class="overlay" id="routesModal"><section class="modal"><div class="mh"><h2>Rutas de Vivar</h2><button class="x" id="routesClose" aria-label="Cerrar">×</button></div><p class="muted">Las rutas culturales generales están incluidas en Plus. Los grandes itinerarios emblemáticos se reservan para Premium.</p><h3 style="color:var(--green)">Vivar Plus · Rutas culturales</h3><div class="route-list" id="plusRoutes"></div><h3 style="color:var(--green)">Vivar Premium · Grandes rutas emblemáticas</h3><div class="route-list" id="premiumRoutes"></div><p class="note">La selección de una ruta dibuja un trazado orientativo en el mapa. No sustituye la señalización oficial ni una guía de etapas actualizada.</p></section></div>
 <div class="overlay" id="guideModal"><section class="modal"><div class="mh"><h2>Guía Vivar</h2><button class="x" id="guideClose" aria-label="Cerrar">×</button></div><p>Hoteles y restauración están incluidos en Vivar Plus. Descubre alojamientos y lugares para comer cerca de la zona que estás explorando. Las reseñas y puntuaciones se consultan en el servicio externo para evitar mostrar valoraciones inventadas o desactualizadas.</p><div class="guide-actions"><button id="guideHotels" type="button"><b>🏨 Hoteles y alojamientos</b><br><small>Consultar opciones y reseñas cercanas</small></button><button id="guideFood" type="button"><b>🍽️ Restaurantes y gastronomía</b><br><small>Consultar reseñas y recomendaciones</small></button></div><p class="note">Las puntuaciones, reseñas y disponibilidad pertenecen a Google Maps y pueden cambiar. Vivar no las verifica ni las publica directamente en esta versión.</p></section></div>
@@ -76,12 +76,12 @@ Fuentes: <a href="https://monumentoses.xyzbim.eu/explorer/" target="_blank" rel=
  <button data-tab="favoritos" type="button"><span>♡</span>Favoritos</button>
  <button data-tab="pendientes" type="button"><span>▣</span>Pendientes</button>
 </nav>
-<div class="chat-panel" id="chatPanel" role="dialog" aria-label="Ayuda de Vivar">
- <div class="chat-head"><span>Asistente de Vivar</span><button class="light" id="chatClose" aria-label="Cerrar chat">×</button></div>
- <div class="chat-body" id="chatBody"><div class="chat-msg">¡Hola! Soy la ayuda de Vivar. Este chat todavía funciona con respuestas guiadas; la IA generativa necesita configurar un servidor.</div></div>
+<div class="chat-panel" id="chatPanel" role="dialog" aria-label="Babieca, asistente de Vivar">
+ <div class="chat-head"><span>Babieca · Asistente de Vivar</span><button class="light" id="chatClose" aria-label="Cerrar chat">×</button></div>
+ <div class="chat-body" id="chatBody"><div class="chat-msg">¡Hola! Soy Babieca, el asistente de Vivar. Estoy aquí para ayudarte a descubrir el patrimonio, resolver dudas y explorar Vivar.</div></div>
  <form class="chat-compose" id="chatForm"><input id="chatInput" placeholder="Escribe tu pregunta…" aria-label="Pregunta al asistente" autocomplete="off"><button class="red" type="submit">Enviar</button></form>
 </div>
-<button class="chat-launch" id="chatLaunch" aria-label="Abrir chat de ayuda" title="Ayuda de Vivar">✦</button>
+<button class="chat-launch" id="chatLaunch" aria-label="Abrir Babieca, asistente de Vivar" title="Babieca · Asistente de Vivar">✦</button>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 <script>
 const map=L.map('map').setView([40.2,-3.6],5.7);let routeLayer=L.layerGroup().addTo(map);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
@@ -97,6 +97,8 @@ function hasHistoricalInterest(r){
  const heritage=String(r.heritage||'').trim();
  const period=String(r.era||r.historic_period||'').trim();
  if(historic||heritage||period)return true;
+ const culturalTags=[r.tourism,r.amenity,r.leisure,r.building].filter(Boolean).join(' ').toLowerCase();
+ if(/museum|gallery|arts_centre|library|archive|planetarium|aquarium|theatre|cinema|cultural_centre/.test(culturalTags))return true;
  // Un establecimiento cotidiano solo entra si consta una fecha antigua verificable.
  const everyday=[r.amenity,r.tourism,r.building,r.craft].filter(Boolean).join(' ').toLowerCase();
  const isEveryday=/(pub|bar|restaurant|cafe|taberna|tavern|posada|inn|house|farm|barn|mill|winery|cellar|washhouse|lavadero)/.test(everyday+' '+String(r.n||'').toLowerCase());
@@ -115,7 +117,7 @@ function category(r){
  if(/archaeological|yacimient|necr[oó]polis|oppidum|castro|poblado|dolmen|menhir/.test(s))return'Yacimientos';
  if(/alhambra|conjunto hist[oó]rico|conjunto urbano|historic=complex/.test(s))return'Conjuntos históricos';
  if(/church|cathedral|chapel|monastery|convent|basilica|ermita|iglesia|catedral|monasterio|religious/.test(s))return'Patrimonio religioso';
- if(/museum|museo|prado/.test(s)||r.tourism==='museum')return'Museos';
+ if(/museum|museo|prado|gallery|arts_centre|planetarium|aquarium/.test(s)||r.tourism==='museum'||r.amenity==='museum')return'Museos';
  if(/park|garden|parque|jard[ií]n|botanical/.test(s)||r.leisure==='park'||r.leisure==='garden')return'Monumentos cotidianos';
  if(/castle|castillo|fortress|fortaleza|fortification|monument|memorial|statue|sculpture|obelisk|monumento|estatua|escultura|cruz|palace|palacio|tower|torre|aqueduct|acueducto|bridge|puente/.test(s))return'Monumentos';
  if(/historic/.test(s))return'Monumentos';
@@ -153,9 +155,12 @@ async function loadOsm(){
  // Cobertura ampliada: consultas regionales más pequeñas para reducir fallos por timeout.
  // OSM es colaborativo; no equivale a un inventario oficial exhaustivo.
  const boxes=[
-  '36.0,-9.6,40.5,-1.0','40.5,-9.6,43.9,-1.0',
-  '36.0,-1.0,40.5,3.4','40.5,-1.0,43.9,3.4',
-  '38.6,1.0,40.2,4.6','27.5,-18.5,29.5,-13.3','35.7,-5.5,36.3,-4.8','35.1,-2.0,35.5,-1.5'
+  // Malla de cobertura de la España peninsular para evitar huecos, incluido el nordeste.
+  '35.7,-9.6,39.0,-5.0','35.7,-5.0,39.0,-1.0','35.7,-1.0,39.0,3.4',
+  '39.0,-9.6,41.5,-5.0','39.0,-5.0,41.5,-1.0','39.0,-1.0,41.5,3.4',
+  '41.5,-9.6,43.9,-5.0','41.5,-5.0,43.9,-1.0','41.5,-1.0,43.9,3.4',
+  '38.6,1.0,40.2,4.6','27.5,-18.5,29.5,-13.3',
+  '35.7,-5.5,36.3,-4.8','35.1,-2.0,35.5,-1.5'
  ];
  const queryFor=b=>`[out:json][timeout:120];(
   nwr[historic](${b});
@@ -165,7 +170,11 @@ async function loadOsm(){
   nwr[archaeological_site](${b});
   nwr[man_made~"^(watermill|windmill|lighthouse|bridge|pier|tower|obelisk|cross)$"](${b});
   nwr[building~"^(castle|palace|church|cathedral|chapel|monastery|convent|fort|fortress|tower|historic|ruins|civic|government|train_station|bridge)$"](${b});
-  nwr[tourism~"^(museum|attraction)$"](${b});
+  nwr[tourism~"^(museum|attraction|gallery|artwork)$"](${b});
+  nwr[amenity~"^(museum|arts_centre|library|archive|planetarium|theatre|cinema|aquarium)$"](${b});
+  nwr[leisure~"^(museum|gallery)$"](${b});
+  nwr[historic~"^(building|archaeological_site|memorial|monument|castle|ruins|wayside_shrine|city_gate|citywalls|manor|farm|industrial|railway|battlefield|ship)$"](${b});
+  nwr[heritage](${b});
   nwr[amenity=place_of_worship](${b});
   nwr[leisure~"^(park|garden)$"][historic](${b});
   nwr[site_type](${b});
@@ -491,26 +500,14 @@ function openDetail(r){
  $('detailStyle').textContent=r.style||'No documentado';
  $('detailAvailability').textContent=r.visit==='libre'?'Entrada libre':r.visit==='entrada'?'Se necesita entrada':r.visit==='no'?'No se puede visitar':'Sin verificar';
  $('hoursStatus').textContent=r.opening_hours||'No hay un horario verificado disponible para este lugar.';
- $('ratingStars').innerHTML='';
- for(let i=1;i<=5;i++){const b=document.createElement('button');b.type='button';b.textContent='☆';b.setAttribute('aria-label',i+' estrellas');b.onclick=()=>{currentRating=i;[...$('ratingStars').children].forEach((x,j)=>{x.textContent=j<i?'★':'☆';x.classList.toggle('chosen',j<i)})};$('ratingStars').appendChild(b)}
- $('ratingSummary').textContent='Selecciona de 1 a 5 estrellas';
- $('reviewText').value='';$('reviewStatus').textContent='Las reseñas se guardan en este dispositivo.';
  $('detailFavorite').onclick=()=>savePlace(r.n,'favoritos');
  $('detailPending').onclick=()=>savePlace(r.n,'pendientes');
  $('detailModal').classList.add('open');
 }
 $('detailClose').onclick=()=>$('detailModal').classList.remove('open');
+$('reviewArrow').onclick=()=>alert('Inicia sesión para añadir una reseña.');
 $('detailModal').onclick=e=>{if(e.target===$('detailModal'))$('detailModal').classList.remove('open')};
 $('hoursPlus').onclick=()=>{const info=currentDetail?.opening_hours||'';$('hoursStatus').textContent=info?'Horario: '+info:'No hay un horario verificado disponible para este lugar.';};$('historyPlus').onclick=()=>showPlus();
-$('sendReview').onclick=()=>{
- if(!currentDetail)return;
- if(!currentRating){$('reviewStatus').textContent='Selecciona una valoración de una a cinco estrellas.';return;}
- const text=$('reviewText').value.trim();if(!text){$('reviewStatus').textContent='Escribe un comentario antes de enviar.';return;}
- const key='vivarReviewsLocalV1';let list=[];try{list=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}
- list.push({place:currentDetail.n,rating:currentRating,text,created:new Date().toISOString()});localStorage.setItem(key,JSON.stringify(list));
- $('reviewStatus').textContent='Reseña guardada en este dispositivo. Para publicarla para todos los usuarios hace falta una cuenta y un servidor.';
- $('reviewText').value='';
-};
 window.savePlace=savePlace;window.showPlus=showPlus;window.showLockedFeature=showLockedFeature;window.openPlace=n=>{const r=records.find(x=>x.n===n);if(r)openDetail(r)};
 function renderSaved(kind){
  const names=saved[kind]||[];

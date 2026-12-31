@@ -53,3 +53,34 @@ Sustituye los archivos del repositorio GitHub por los contenidos de esta carpeta
 y confirma los cambios. Si GitHub Pages ya está activo, espera a que termine
 el despliegue y recarga la web. En el móvil puede ser necesario cerrar la
 aplicación instalada y volver a abrirla para actualizar la caché.
+
+CAMBIOS DE ESTA ENTREGA
+5. Filtro de monumentos:
+   - Se ha eliminado el texto independiente «Monumentos» que aparecía antes
+     del desplegable. El propio desplegable contiene «Monumentos» y
+     «Monumentos cotidianos».
+6. Catálogo patrimonial:
+   - Se ha ampliado la consulta de OpenStreetMap con una malla territorial
+     que cubre la España peninsular, Baleares, Canarias, Ceuta y Melilla.
+   - Se incorporan consultas específicas de museos, galerías, centros de arte,
+     bibliotecas, archivos, teatros, cines, acuarios y otros espacios culturales,
+     además de elementos históricos y patrimoniales.
+   - Se establece como objetivo orientativo acercarse a 25.000 registros.
+     La cifra real no se puede garantizar: depende de la cobertura de OSM,
+     de los registros con nombre y coordenadas, y de la disponibilidad de
+     los servidores de consulta. No se han inventado registros para alcanzar
+     una cifra concreta.
+7. Favoritos y Pendientes:
+   - Se mantiene únicamente el contenido de cada lista y su estado vacío;
+     no se muestra una explicación de cómo buscar.
+8. Planes:
+   - Vivar Plus describe expresamente hoteles, alojamientos y restauración
+     como funciones incluidas.
+   - Vivar Premium indica que incluye las ventajas de Plus y añade las rutas
+     emblemáticas Premium.
+9. Reseñas:
+   - La ficha de cada patrimonio muestra cinco estrellas vacías y una flecha
+     en la esquina inferior derecha del área de valoraciones.
+   - Al pulsar la flecha aparece «Inicia sesión para añadir una reseña».
+   - Las estrellas todavía no se rellenan con reseñas de otras personas:
+     para ello hace falta conectar cuentas y una base de datos compartida.
