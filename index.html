@@ -35,13 +35,25 @@ main{max-width:1450px;margin:auto;padding:16px}h1{font-size:clamp(20px,3vw,28px)
 
 .place-card{max-width:560px}.place-rating-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:2px 0 14px}.place-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}.place-facts>div{background:#f3f6f3;border:1px solid #e0e8e1;border-radius:10px;padding:10px;display:grid;gap:4px}.place-facts small{color:#68746c;font-size:11px}.place-facts b{font-size:13px;color:#243b2b}.feature-button{width:100%;text-align:left;margin:2px 0 10px}.place-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.place-actions button{font-size:12px;padding:10px 5px}.review-area{border-top:1px solid #e1e7e1;margin-top:14px;padding-top:12px}.review-area textarea{margin-top:8px}.review-send-row{display:flex;align-items:center;justify-content:space-between;gap:12px}.send-review-icon{border-radius:50%;width:43px;height:43px;font-size:22px;flex:0 0 43px}.bottom-nav button[data-tab=buscar]{font-size:0}.bottom-nav button[data-tab=buscar] span{font-size:23px;width:46px;height:46px;display:grid;place-items:center;margin:0 auto 2px;background:#edf4ee;border-radius:50%}
 @media(max-width:420px){.place-actions{grid-template-columns:1fr 1fr}.place-actions #historyPlus{grid-column:1/-1}.place-facts{gap:7px}.place-facts>div{padding:8px}}
+
+.experience-menu{display:flex;gap:7px;flex-wrap:wrap;margin:-2px 0 11px;padding:10px;background:#eef3ee;border:1px solid #dce5dc;border-radius:12px}
+.experience-menu[hidden]{display:none}
+.experience-menu button{font-size:13px;padding:8px 11px}
+.route-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px;margin:12px 0}
+.route-option{background:#f7f8f5;border:1px solid #dce4dc;border-radius:11px;padding:12px;text-align:left;color:#1b281f}
+.route-option b{display:block;color:var(--green);margin-bottom:4px}
+.route-option small{display:block;color:#68746c;line-height:1.4}
+.route-tier{font-size:11px;font-weight:800;letter-spacing:.03em;color:#8a6712;text-transform:uppercase}
+.guide-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.guide-actions button{padding:16px 10px;text-align:left;background:#f1f5f1;color:var(--green);border:1px solid #dce4dc}
+@media(max-width:500px){.guide-actions{grid-template-columns:1fr}}
 </style></head><body>
 <header><button class="brand" id="homeLogo" type="button" aria-label="Volver al mapa"><img src="vivar-logo.webp" alt="Logo Vivar"><span>Vivar</span></button><div class="header-actions"><button class="light" id="login">Iniciar sesión</button> <button class="red" id="register">Registrarse</button></div></header>
 <main><div class="top"><div><h1>Explora y descubre el patrimonio de España</h1><p class="sub">Monumentos, lugares históricos y patrimonio cultural, estén o no declarados BIC.</p></div><button class="red" id="locate">Mi ubicación</button></div>
-<div class="filters" id="filters"><button class="chip active" data-kind="Todo el patrimonio">Todo el patrimonio</button><button class="chip" data-kind="Conjuntos históricos">Conjuntos históricos</button><button class="chip" data-kind="Monumentos">Monumentos</button><button class="chip" data-kind="Monumentos cotidianos">Monumentos cotidianos</button><button class="chip" data-kind="Yacimientos">Yacimientos</button><button class="chip" data-kind="Patrimonio religioso">Patrimonio religioso</button><button class="chip locked" data-kind="Rutas" aria-label="Rutas, función Plus">Rutas</button><button class="chip" data-kind="Museos">Museos</button><button class="chip" data-kind="Otros">Otros</button></div><p class="sub" style="font-size:12px">Puedes activar varias categorías a la vez. «Todo el patrimonio» desactiva las demás.</p><div id="map"></div><div class="status" id="status">Preparando el mapa y descargando catálogos…</div>
+<div class="filters" id="filters"><button class="chip active" data-kind="Todo el patrimonio">Todo el patrimonio</button><button class="chip" data-kind="Conjuntos históricos">Conjuntos históricos</button><button class="chip" data-kind="Monumentos">Monumentos</button><button class="chip" data-kind="Monumentos cotidianos">Monumentos cotidianos</button><button class="chip" data-kind="Yacimientos">Yacimientos</button><button class="chip" data-kind="Patrimonio religioso">Patrimonio religioso</button><button class="chip" data-kind="Rutas" aria-label="Rutas de Vivar">Rutas</button><button class="chip" data-kind="Museos">Museos</button><button class="chip" data-kind="Otros">Otros</button><button class="chip" id="experienceToggle" type="button" aria-expanded="false">Experiencias ▾</button></div><div class="experience-menu" id="experienceMenu" hidden><button class="chip" id="routesOpen" type="button">🧭 Rutas culturales</button><button class="chip" id="hotelsOpen" type="button">🏨 Hoteles</button><button class="chip" id="foodOpen" type="button">🍽️ Restauración</button></div><p class="sub" style="font-size:12px">Puedes activar varias categorías a la vez. «Todo el patrimonio» desactiva las demás.</p><div id="map"></div><div class="status" id="status">Preparando el mapa y descargando catálogos…</div>
 <div class="search" id="searchBar" hidden><input id="q" placeholder="Buscar monumentos, municipios o provincias…" aria-label="Buscar patrimonio"><button class="red" id="search">Buscar</button></div>
 <div class="results" id="results" hidden></div>
-<section id="savedView" hidden><h2 style="color:var(--green)" id="savedTitle"></h2><div class="results" id="savedResults"></div></section><p class="note"><b>Sobre los datos:</b> Vivar combina el catálogo BIC de MonumentosES con consultas ampliadas a elementos históricos, arqueológicos, culturales y arquitectónicos cartografiados en OpenStreetMap. El catálogo se carga desde fuentes externas y su número puede variar; no se garantiza una cifra fija de 35.000 ni que incluya absolutamente todos los bienes patrimoniales de España. Los BIC se identifican por separado; los demás son lugares etiquetados por la comunidad y no implican protección legal. La cobertura, precisión, nombres y coordenadas pueden variar y puede haber duplicados u omisiones. Los elementos sin coordenadas no aparecen en el mapa. Comprueba siempre la ficha y el registro oficial antes de usar la información como dato administrativo.<br>
+<section id="savedView" hidden><h2 style="color:var(--green)" id="savedTitle"></h2><div class="results" id="savedResults"></div></section><p class="note"><b>Sobre los datos:</b> Vivar combina el catálogo BIC de MonumentosES con consultas ampliadas a elementos históricos, arqueológicos, culturales y arquitectónicos cartografiados en OpenStreetMap. El catálogo se carga desde fuentes externas y su número puede variar; la cobertura depende de las fuentes y puede ampliarse con nuevas incorporaciones; no se presenta como un inventario exhaustivo. Los BIC se identifican por separado; los demás son lugares etiquetados por la comunidad y no implican protección legal. La cobertura, precisión, nombres y coordenadas pueden variar y puede haber duplicados u omisiones. Los elementos sin coordenadas no aparecen en el mapa. Comprueba siempre la ficha y el registro oficial antes de usar la información como dato administrativo.<br>
 Fuentes: <a href="https://monumentoses.xyzbim.eu/explorer/" target="_blank" rel="noopener">MonumentosES</a> · <a href="https://www.openstreetmap.org/" target="_blank" rel="noopener">OpenStreetMap</a> · <a href="https://wiki.openstreetmap.org/wiki/Key:historic" target="_blank" rel="noopener">etiquetado historic de OSM</a>. Datos OSM © colaboradores de OpenStreetMap, licencia ODbL.</p>
 <footer class="copyright">© Todos los derechos reservados. Sofía Orejana Sánchez, Sabina Gutiérrez Reviriego, Bárbara Pardos Alvarado y Sofía Pérez de Domingo. · 2026.</footer>
 </main>
@@ -53,8 +65,10 @@ Fuentes: <a href="https://monumentoses.xyzbim.eu/explorer/" target="_blank" rel=
 <div class="review-area"><b>Deja tu reseña</b><textarea id="reviewText" placeholder="Escribe una reseña…"></textarea><div class="review-send-row"><p class="muted" id="reviewStatus">Las reseñas se guardan en este dispositivo.</p><button class="red send-review-icon" id="sendReview" aria-label="Enviar reseña" title="Enviar reseña">➤</button></div></div>
 </div></section></div>
 <div class="overlay" id="modal"><section class="modal"><div class="mh"><h2>Planes de Vivar</h2><button class="x" id="close">×</button></div><p>Elige el plan que quieres conocer:</p>
-<div class="plans"><button class="plan selected" data-plan="Gratis"><h3>Gratis</h3><div class="price">0 € / mes</div><p>Mapa, búsqueda e información básica.</p></button><button class="plan" data-plan="Plus"><h3>Vivar Plus</h3><div class="price">2,99 € / mes</div><p>Historias, contexto y curiosidades.</p></button><button class="plan" data-plan="Premium"><h3>Vivar Premium</h3><div class="price">4,99 € / mes</div><p>Planificación de viajes y rutas con IA.</p></button></div>
+<div class="plans"><button class="plan selected" data-plan="Gratis"><h3>Gratis</h3><div class="price">0 € / mes</div><p>Mapa, búsqueda e información básica.</p></button><button class="plan" data-plan="Plus"><h3>Vivar Plus</h3><div class="price">2,99 € / mes</div><p>Historias, contexto, curiosidades y acceso a las rutas culturales generales.</p></button><button class="plan" data-plan="Premium"><h3>Vivar Premium</h3><div class="price">4,99 € / mes</div><p>Grandes itinerarios emblemáticos: Caminos de Santiago, Vía de la Plata y rutas históricas destacadas.</p></button></div>
 <form id="demo"><label>Correo electrónico</label><input type="email" placeholder="tu@email.com" required><button class="red" id="continue">Continuar con Gratis</button></form><p class="note">Esta pantalla todavía no crea cuentas reales ni procesa pagos. No se solicitan datos bancarios. Para habilitar usuarios reales hay que conectar autenticación y base de datos.</p></section></div>
+<div class="overlay" id="routesModal"><section class="modal"><div class="mh"><h2>Rutas de Vivar</h2><button class="x" id="routesClose" aria-label="Cerrar">×</button></div><p class="muted">Las rutas culturales generales están incluidas en Plus. Los grandes itinerarios emblemáticos se reservan para Premium.</p><h3 style="color:var(--green)">Vivar Plus · Rutas culturales</h3><div class="route-list" id="plusRoutes"></div><h3 style="color:var(--green)">Vivar Premium · Grandes rutas emblemáticas</h3><div class="route-list" id="premiumRoutes"></div><p class="note">La selección de una ruta dibuja un trazado orientativo en el mapa. No sustituye la señalización oficial ni una guía de etapas actualizada.</p></section></div>
+<div class="overlay" id="guideModal"><section class="modal"><div class="mh"><h2>Guía Vivar</h2><button class="x" id="guideClose" aria-label="Cerrar">×</button></div><p>Descubre alojamientos y lugares para comer cerca de la zona que estás explorando. Las reseñas y puntuaciones se consultan en el servicio externo para evitar mostrar valoraciones inventadas o desactualizadas.</p><div class="guide-actions"><button id="guideHotels" type="button"><b>🏨 Hoteles y alojamientos</b><br><small>Consultar opciones y reseñas cercanas</small></button><button id="guideFood" type="button"><b>🍽️ Restaurantes y gastronomía</b><br><small>Consultar reseñas y recomendaciones</small></button></div><p class="note">Las puntuaciones, reseñas y disponibilidad pertenecen a Google Maps y pueden cambiar. Vivar no las verifica ni las publica directamente en esta versión.</p></section></div>
 <nav class="bottom-nav" aria-label="Navegación principal">
  <button class="active" data-tab="mapa" type="button"><span>⌖</span>Mapa</button>
  <button data-tab="perfil" type="button"><span>♙</span>Perfil</button>
@@ -70,8 +84,10 @@ Fuentes: <a href="https://monumentoses.xyzbim.eu/explorer/" target="_blank" rel=
 <button class="chat-launch" id="chatLaunch" aria-label="Abrir chat de ayuda" title="Ayuda de Vivar">✦</button>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 <script>
-const map=L.map('map').setView([40.2,-3.6],5.7);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
+const map=L.map('map').setView([40.2,-3.6],5.7);let routeLayer=L.layerGroup().addTo(map);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
 const $=id=>document.getElementById(id);let records=[],cluster=L.markerClusterGroup({chunkedLoading:true}),selected='Gratis'; const activeKinds=new Set(); const saved=JSON.parse(localStorage.getItem('vivarSaved')||'{"favoritos":[],"pendientes":[]}');
+if(!localStorage.getItem('vivarSavedCleanV2')){saved.favoritos=[];saved.pendientes=[];localStorage.setItem('vivarSaved',JSON.stringify(saved));localStorage.setItem('vivarSavedCleanV2','1');}
+let activePlan=localStorage.getItem('vivarPlan')||'Gratis';selected=activePlan;
 map.addLayer(cluster);
 const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function hasHistoricalInterest(r){
@@ -97,9 +113,9 @@ function category(r){
  // La intrahistoria y los espacios de vida cotidiana se agrupan aquí.
  if(/casa|vivienda|cocina|bodega|taberna|posada|mes[oó]n|cantina|lavadero|fuente|molino|almazara|horno|lagar|celler|tavern|wine cellar|cellar|kitchen|farmhouse|farm building|house|mill|winery|pub|traditional/.test(s)||r.craft==='winery'||r.amenity==='pub')return'Monumentos cotidianos';
  if(/archaeological|yacimient|necr[oó]polis|oppidum|castro|poblado|dolmen|menhir/.test(s))return'Yacimientos';
- if(/conjunto hist[oó]rico|conjunto urbano|historic=complex/.test(s))return'Conjuntos históricos';
+ if(/alhambra|conjunto hist[oó]rico|conjunto urbano|historic=complex/.test(s))return'Conjuntos históricos';
  if(/church|cathedral|chapel|monastery|convent|basilica|ermita|iglesia|catedral|monasterio|religious/.test(s))return'Patrimonio religioso';
- if(/museum|museo/.test(s)||r.tourism==='museum')return'Museos';
+ if(/museum|museo|prado/.test(s)||r.tourism==='museum')return'Museos';
  if(/park|garden|parque|jard[ií]n|botanical/.test(s)||r.leisure==='park'||r.leisure==='garden')return'Monumentos cotidianos';
  if(/castle|castillo|fortress|fortaleza|fortification|monument|memorial|statue|sculpture|obelisk|monumento|estatua|escultura|cruz|palace|palacio|tower|torre|aqueduct|acueducto|bridge|puente/.test(s))return'Monumentos';
  if(/historic/.test(s))return'Monumentos';
@@ -220,6 +236,101 @@ const curatedPlaces=[
  {n:"Parque de la Ciudadela",m:"Barcelona",d:"Barcelona",t1:"park",t2:"park",historic:"park",year:"1888",era:"Siglo XIX",style:"Jardín histórico",visit:"libre",la:41.388,lo:2.187,source:'Vivar'}
 ];
 
+
+// Ampliación editorial de lugares patrimoniales reconocidos en distintas comunidades.
+const additionalPlaces = [
+ {n:"Teatro romano de Mérida",m:"Mérida",d:"Badajoz",t1:"archaeological",t2:"theatre",historic:"archaeological",year:"Siglo I a. C.",era:"Roma",style:"Romano",visit:"entrada",la:38.9161,lo:-6.3389,source:"Vivar"},
+ {n:"Anfiteatro romano de Mérida",m:"Mérida",d:"Badajoz",t1:"archaeological",t2:"amphitheatre",historic:"archaeological",year:"Siglo I a. C.",era:"Roma",style:"Romano",visit:"entrada",la:38.9154,lo:-6.3383,source:"Vivar"},
+ {n:"Museo Nacional de Arte Romano",m:"Mérida",d:"Badajoz",t1:"museum",t2:"museum",tourism:"museum",kind:"Museos",year:"1986",era:"Contemporánea",style:"Arquitectura contemporánea",visit:"entrada",la:38.9168,lo:-6.3368,source:"Vivar"},
+ {n:"Monasterio de Guadalupe",m:"Guadalupe",d:"Cáceres",t1:"monastery",t2:"monastery",historic:"monastery",year:"Siglo XIV",era:"Edad Media",style:"Gótico y mudéjar",visit:"entrada",la:39.4528,lo:-5.3268,source:"Vivar"},
+ {n:"Cáceres: Ciudad Monumental",m:"Cáceres",d:"Cáceres",t1:"historic",t2:"historic centre",historic:"city",kind:"Conjuntos históricos",year:"Edad Media",era:"Medieval y Moderna",style:"Gótico y renacentista",visit:"libre",la:39.4753,lo:-6.3712,source:"Vivar"},
+ {n:"Plaza Mayor de Salamanca",m:"Salamanca",d:"Salamanca",t1:"monument",t2:"square",historic:"monument",year:"1755",era:"Siglo XVIII",style:"Barroco",visit:"libre",la:40.9651,lo:-5.6640,source:"Vivar"},
+ {n:"Universidad de Salamanca",m:"Salamanca",d:"Salamanca",t1:"monument",t2:"university",historic:"building",year:"1218",era:"Edad Media",style:"Plateresco",visit:"entrada",la:40.9606,lo:-5.6659,source:"Vivar"},
+ {n:"Catedral Vieja de Salamanca",m:"Salamanca",d:"Salamanca",t1:"cathedral",t2:"church",historic:"cathedral",year:"Siglo XII",era:"Edad Media",style:"Románico y gótico",visit:"entrada",la:40.9617,lo:-5.6671,source:"Vivar"},
+ {n:"Catedral Nueva de Salamanca",m:"Salamanca",d:"Salamanca",t1:"cathedral",t2:"church",historic:"cathedral",year:"1733",era:"Edad Moderna",style:"Gótico tardío y barroco",visit:"entrada",la:40.9615,lo:-5.6670,source:"Vivar"},
+ {n:"Acueducto de los Milagros",m:"Mérida",d:"Badajoz",t1:"monument",t2:"aqueduct",historic:"monument",year:"Siglo I",era:"Roma",style:"Romano",visit:"libre",la:38.9238,lo:-6.3432,source:"Vivar"},
+ {n:"Alcazaba de Almería",m:"Almería",d:"Almería",t1:"castle",t2:"fortress",historic:"castle",year:"955",era:"Al-Ándalus",style:"Andalusí",visit:"libre",la:36.8402,lo:-2.4680,source:"Vivar"},
+ {n:"Alcazaba de Málaga",m:"Málaga",d:"Málaga",t1:"castle",t2:"fortress",historic:"castle",year:"Siglo XI",era:"Al-Ándalus",style:"Andalusí",visit:"entrada",la:36.7213,lo:-4.4156,source:"Vivar"},
+ {n:"Castillo de Gibralfaro",m:"Málaga",d:"Málaga",t1:"castle",t2:"castle",historic:"castle",year:"Siglo XIV",era:"Edad Media",style:"Nazarí",visit:"entrada",la:36.7238,lo:-4.4102,source:"Vivar"},
+ {n:"Medina Azahara",m:"Córdoba",d:"Córdoba",t1:"archaeological",t2:"archaeological site",historic:"archaeological",year:"936",era:"Califato de Córdoba",style:"Andalusí",visit:"entrada",la:37.8882,lo:-4.8675,source:"Vivar"},
+ {n:"Baños árabes de Jaén",m:"Jaén",d:"Jaén",t1:"monument",t2:"historic baths",historic:"building",year:"Siglo XI",era:"Al-Ándalus",style:"Andalusí",visit:"entrada",la:37.7651,lo:-3.7903,source:"Vivar"},
+ {n:"Catedral de Jaén",m:"Jaén",d:"Jaén",t1:"cathedral",t2:"church",historic:"cathedral",year:"Siglo XVIII",era:"Edad Moderna",style:"Renacentista",visit:"entrada",la:37.7650,lo:-3.7900,source:"Vivar"},
+ {n:"Castillo de Santa Catalina",m:"Jaén",d:"Jaén",t1:"castle",t2:"castle",historic:"castle",year:"Siglo XIII",era:"Edad Media",style:"Fortificación medieval",visit:"entrada",la:37.7744,lo:-3.7884,source:"Vivar"},
+ {n:"Catedral de Toledo",m:"Toledo",d:"Toledo",t1:"cathedral",t2:"church",historic:"cathedral",year:"1493",era:"Edad Media",style:"Gótico",visit:"entrada",la:39.8579,lo:-4.0230,source:"Vivar"},
+ {n:"Alcázar de Toledo",m:"Toledo",d:"Toledo",t1:"castle",t2:"fortress",historic:"castle",year:"Siglo XVI",era:"Edad Moderna",style:"Renacentista",visit:"entrada",la:39.8581,lo:-4.0203,source:"Vivar"},
+ {n:"Sinagoga del Tránsito",m:"Toledo",d:"Toledo",t1:"monument",t2:"synagogue",historic:"building",year:"1357",era:"Edad Media",style:"Mudéjar",visit:"entrada",la:39.8567,lo:-4.0280,source:"Vivar"},
+ {n:"Sinagoga de Santa María la Blanca",m:"Toledo",d:"Toledo",t1:"monument",t2:"synagogue",historic:"building",year:"Siglo XII",era:"Edad Media",style:"Mudéjar",visit:"entrada",la:39.8571,lo:-4.0295,source:"Vivar"},
+ {n:"Monasterio de San Juan de los Reyes",m:"Toledo",d:"Toledo",t1:"monastery",t2:"monastery",historic:"monastery",year:"1504",era:"Edad Media",style:"Gótico isabelino",visit:"entrada",la:39.8573,lo:-4.0314,source:"Vivar"},
+ {n:"Catedral de Zaragoza (La Seo)",m:"Zaragoza",d:"Zaragoza",t1:"cathedral",t2:"church",historic:"cathedral",year:"Siglo XII",era:"Edad Media",style:"Románico, mudéjar y barroco",visit:"entrada",la:41.6545,lo:-0.8752,source:"Vivar"},
+ {n:"Palacio de la Aljafería",m:"Zaragoza",d:"Zaragoza",t1:"palace",t2:"palace",historic:"palace",year:"Siglo XI",era:"Taifa",style:"Taifa y mudéjar",visit:"entrada",la:41.6562,lo:-0.8967,source:"Vivar"},
+ {n:"Monasterio de San Juan de la Peña",m:"Jaca",d:"Huesca",t1:"monastery",t2:"monastery",historic:"monastery",year:"Siglo X",era:"Edad Media",style:"Románico",visit:"entrada",la:42.5086,lo:-0.6664,source:"Vivar"},
+ {n:"Catedral de Jaca",m:"Jaca",d:"Huesca",t1:"cathedral",t2:"church",historic:"cathedral",year:"Siglo XI",era:"Edad Media",style:"Románico",visit:"entrada",la:42.5701,lo:-0.5494,source:"Vivar"},
+ {n:"Iglesias románicas del Valle de Boí",m:"La Vall de Boí",d:"Lleida",t1:"church",t2:"romanesque churches",historic:"church",kind:"Patrimonio religioso",year:"Siglos XI-XII",era:"Edad Media",style:"Románico lombardo",visit:"entrada",la:42.5222,lo:0.8344,source:"Vivar"},
+ {n:"Monasterio de Santa María de Ripoll",m:"Ripoll",d:"Girona",t1:"monastery",t2:"monastery",historic:"monastery",year:"Siglo IX",era:"Edad Media",style:"Románico",visit:"entrada",la:42.2007,lo:2.1906,source:"Vivar"},
+ {n:"Catedral de Girona",m:"Girona",d:"Girona",t1:"cathedral",t2:"church",historic:"cathedral",year:"Siglo XI",era:"Edad Media",style:"Románico y gótico",visit:"entrada",la:41.9870,lo:2.8260,source:"Vivar"},
+ {n:"Teatro-Museo Dalí",m:"Figueres",d:"Girona",t1:"museum",t2:"museum",tourism:"museum",kind:"Museos",year:"1974",era:"Siglo XX",style:"Surrealismo",visit:"entrada",la:42.2682,lo:2.9598,source:"Vivar"},
+ {n:"Monasterio de Sant Cugat",m:"Sant Cugat del Vallès",d:"Barcelona",t1:"monastery",t2:"monastery",historic:"monastery",year:"Siglo IX",era:"Edad Media",style:"Románico",visit:"entrada",la:41.4736,lo:2.0852,source:"Vivar"},
+ {n:"Basílica de Santa María del Mar",m:"Barcelona",d:"Barcelona",t1:"church",t2:"basilica",historic:"church",year:"1383",era:"Edad Media",style:"Gótico catalán",visit:"entrada",la:41.3839,lo:2.1822,source:"Vivar"},
+ {n:"Palau de la Música Catalana",m:"Barcelona",d:"Barcelona",t1:"monument",t2:"concert hall",historic:"building",year:"1908",era:"Siglo XX",style:"Modernismo",visit:"entrada",la:41.3876,lo:2.1753,source:"Vivar"},
+ {n:"Hospital de Sant Pau",m:"Barcelona",d:"Barcelona",t1:"monument",t2:"hospital",historic:"building",year:"1930",era:"Siglo XX",style:"Modernismo",visit:"entrada",la:41.4132,lo:2.1744,source:"Vivar"},
+ {n:"Castillo de Bellver",m:"Palma",d:"Illes Balears",t1:"castle",t2:"castle",historic:"castle",year:"Siglo XIV",era:"Edad Media",style:"Gótico",visit:"entrada",la:39.5631,lo:2.6193,source:"Vivar"},
+ {n:"Dólmenes de Antequera",m:"Antequera",d:"Málaga",t1:"archaeological",t2:"dolmen",historic:"archaeological",year:"IV-III milenio a. C.",era:"Prehistoria",style:"Megalítico",visit:"libre",la:37.0275,lo:-4.5450,source:"Vivar"},
+ {n:"Ronda: Puente Nuevo",m:"Ronda",d:"Málaga",t1:"monument",t2:"bridge",historic:"bridge",year:"1793",era:"Siglo XVIII",style:"Neoclásico",visit:"libre",la:36.7397,lo:-5.1673,source:"Vivar"},
+ {n:"Catedral de Murcia",m:"Murcia",d:"Murcia",t1:"cathedral",t2:"church",historic:"cathedral",year:"1467",era:"Edad Media y Moderna",style:"Gótico y barroco",visit:"entrada",la:37.9838,lo:-1.1299,source:"Vivar"},
+ {n:"Cartagena: Muralla Púnica",m:"Cartagena",d:"Murcia",t1:"archaeological",t2:"wall",historic:"archaeological",year:"Siglo III a. C.",era:"Cartaginesa",style:"Púnico",visit:"entrada",la:37.6021,lo:-0.9854,source:"Vivar"},
+ {n:"Castillo de Peñíscola",m:"Peñíscola",d:"Castellón",t1:"castle",t2:"castle",historic:"castle",year:"Siglo XIII",era:"Edad Media",style:"Templario y gótico",visit:"entrada",la:40.3573,lo:0.4066,source:"Vivar"},
+ {n:"Catedral de Cuenca",m:"Cuenca",d:"Cuenca",t1:"cathedral",t2:"church",historic:"cathedral",year:"Siglo XIII",era:"Edad Media",style:"Gótico",visit:"entrada",la:40.0774,lo:-2.1300,source:"Vivar"},
+ {n:"Casas Colgadas de Cuenca",m:"Cuenca",d:"Cuenca",t1:"monument",t2:"historic houses",historic:"building",year:"Siglo XV",era:"Edad Media",style:"Arquitectura popular",visit:"libre",la:40.0780,lo:-2.1306,source:"Vivar"},
+ {n:"Castillo de Belmonte",m:"Belmonte",d:"Cuenca",t1:"castle",t2:"castle",historic:"castle",year:"Siglo XV",era:"Edad Media",style:"Gótico-mudéjar",visit:"entrada",la:39.5580,lo:-2.7042,source:"Vivar"},
+ {n:"Catedral de Ávila",m:"Ávila",d:"Ávila",t1:"cathedral",t2:"church",historic:"cathedral",year:"Siglo XII",era:"Edad Media",style:"Románico y gótico",visit:"entrada",la:40.6565,lo:-4.6971,source:"Vivar"},
+ {n:"Muralla de Ávila",m:"Ávila",d:"Ávila",t1:"monument",t2:"fortification",historic:"monument",year:"Siglos XI-XIV",era:"Edad Media",style:"Románico",visit:"entrada",la:40.6566,lo:-4.7003,source:"Vivar"},
+ {n:"Castillo de Manzanares el Real",m:"Manzanares el Real",d:"Madrid",t1:"castle",t2:"castle",historic:"castle",year:"1475",era:"Siglo XV",style:"Gótico isabelino",visit:"entrada",la:40.7270,lo:-3.8627,source:"Vivar"},
+ {n:"Palacio Real de Aranjuez",m:"Aranjuez",d:"Madrid",t1:"palace",t2:"palace",historic:"palace",year:"Siglo XVI",era:"Edad Moderna",style:"Barroco",visit:"entrada",la:40.0365,lo:-3.6085,source:"Vivar"},
+ {n:"Monasterio de Santa María la Real de Las Huelgas",m:"Burgos",d:"Burgos",t1:"monastery",t2:"monastery",historic:"monastery",year:"1187",era:"Edad Media",style:"Cisterciense",visit:"entrada",la:42.3368,lo:-3.7049,source:"Vivar"},
+ {n:"Cartuja de Miraflores",m:"Burgos",d:"Burgos",t1:"monastery",t2:"monastery",historic:"monastery",year:"Siglo XV",era:"Edad Media",style:"Gótico",visit:"libre",la:42.3301,lo:-3.6608,source:"Vivar"},
+ {n:"Catedral de Zamora",m:"Zamora",d:"Zamora",t1:"cathedral",t2:"church",historic:"cathedral",year:"1174",era:"Edad Media",style:"Románico",visit:"entrada",la:41.4990,lo:-5.7545,source:"Vivar"},
+ {n:"Castillo de Cardona",m:"Cardona",d:"Barcelona",t1:"castle",t2:"castle",historic:"castle",year:"Siglo IX",era:"Edad Media",style:"Románico y gótico",visit:"entrada",la:41.9137,lo:1.6821,source:"Vivar"},
+ {n:"Catedral de Tarragona",m:"Tarragona",d:"Tarragona",t1:"cathedral",t2:"church",historic:"cathedral",year:"1331",era:"Edad Media",style:"Románico y gótico",visit:"entrada",la:41.1189,lo:1.2581,source:"Vivar"},
+ {n:"Conjunto arqueológico de Tarraco",m:"Tarragona",d:"Tarragona",t1:"archaeological",t2:"roman site",historic:"archaeological",year:"Siglo III a. C.",era:"Roma",style:"Romano",visit:"entrada",la:41.1167,lo:1.2560,source:"Vivar"},
+ {n:"Catedral de San Salvador de Oviedo",m:"Oviedo",d:"Asturias",t1:"cathedral",t2:"church",historic:"cathedral",year:"Siglo XIV",era:"Edad Media",style:"Gótico",visit:"entrada",la:43.3626,lo:-5.8437,source:"Vivar"},
+ {n:"Santa María del Naranco",m:"Oviedo",d:"Asturias",t1:"monument",t2:"pre-romanesque",historic:"building",year:"842",era:"Reino de Asturias",style:"Prerrománico asturiano",visit:"entrada",la:43.3780,lo:-5.8680,source:"Vivar"},
+ {n:"San Miguel de Lillo",m:"Oviedo",d:"Asturias",t1:"church",t2:"pre-romanesque",historic:"church",year:"Siglo IX",era:"Reino de Asturias",style:"Prerrománico asturiano",visit:"entrada",la:43.3790,lo:-5.8690,source:"Vivar"},
+ {n:"Cueva de Altamira",m:"Santillana del Mar",d:"Cantabria",t1:"archaeological",t2:"cave",historic:"archaeological",year:"Paleolítico",era:"Prehistoria",style:"Arte rupestre",visit:"entrada",la:43.3770,lo:-4.1220,source:"Vivar"},
+ {n:"Colegiata de Santillana del Mar",m:"Santillana del Mar",d:"Cantabria",t1:"church",t2:"collegiate church",historic:"church",year:"Siglo XII",era:"Edad Media",style:"Románico",visit:"entrada",la:43.3908,lo:-4.1070,source:"Vivar"},
+ {n:"Catedral de Santander",m:"Santander",d:"Cantabria",t1:"cathedral",t2:"church",historic:"cathedral",year:"Siglo XIV",era:"Edad Media",style:"Gótico",visit:"libre",la:43.4609,lo:-3.8099,source:"Vivar"},
+ {n:"Monasterio de Suso",m:"San Millán de la Cogolla",d:"La Rioja",t1:"monastery",t2:"monastery",historic:"monastery",year:"Siglo VI",era:"Alta Edad Media",style:"Visigodo y mozárabe",visit:"entrada",la:42.3268,lo:-2.8625,source:"Vivar"},
+ {n:"Monasterio de Yuso",m:"San Millán de la Cogolla",d:"La Rioja",t1:"monastery",t2:"monastery",historic:"monastery",year:"Siglo XI",era:"Edad Media",style:"Renacentista",visit:"entrada",la:42.3255,lo:-2.8632,source:"Vivar"},
+ {n:"Catedral de Logroño (La Redonda)",m:"Logroño",d:"La Rioja",t1:"cathedral",t2:"church",historic:"cathedral",year:"Siglo XV",era:"Edad Media",style:"Gótico y barroco",visit:"libre",la:42.4667,lo:-2.4450,source:"Vivar"},
+ {n:"Castillo de Javier",m:"Javier",d:"Navarra",t1:"castle",t2:"castle",historic:"castle",year:"Siglo X",era:"Edad Media",style:"Fortificación medieval",visit:"entrada",la:42.5914,lo:-1.2135,source:"Vivar"},
+ {n:"Catedral de Pamplona",m:"Pamplona",d:"Navarra",t1:"cathedral",t2:"church",historic:"cathedral",year:"1501",era:"Edad Media",style:"Gótico",visit:"entrada",la:42.8198,lo:-1.6430,source:"Vivar"},
+ {n:"Castillo de Olite",m:"Olite",d:"Navarra",t1:"castle",t2:"palace",historic:"castle",year:"Siglo XV",era:"Edad Media",style:"Gótico",visit:"entrada",la:42.4805,lo:-1.6508,source:"Vivar"},
+ {n:"Catedral de Vitoria",m:"Vitoria-Gasteiz",d:"Araba/Álava",t1:"cathedral",t2:"church",historic:"cathedral",year:"Siglo XIV",era:"Edad Media",style:"Gótico",visit:"entrada",la:42.8508,lo:-2.6727,source:"Vivar"},
+ {n:"Santuario de Arantzazu",m:"Oñati",d:"Gipuzkoa",t1:"church",t2:"sanctuary",historic:"church",year:"1955",era:"Siglo XX",style:"Arquitectura contemporánea",visit:"libre",la:42.9792,lo:-2.4028,source:"Vivar"},
+ {n:"Puente de Vizcaya",m:"Getxo",d:"Bizkaia",t1:"monument",t2:"bridge",historic:"bridge",year:"1893",era:"Siglo XIX",style:"Arquitectura del hierro",visit:"entrada",la:43.3231,lo:-3.0168,source:"Vivar"},
+ {n:"Museo Guggenheim Bilbao",m:"Bilbao",d:"Bizkaia",t1:"museum",t2:"museum",tourism:"museum",kind:"Museos",year:"1997",era:"Siglo XX",style:"Deconstructivismo",visit:"entrada",la:43.2687,lo:-2.9340,source:"Vivar"},
+ {n:"Catedral de Santa María de Vitoria",m:"Vitoria-Gasteiz",d:"Araba/Álava",t1:"cathedral",t2:"church",historic:"cathedral",year:"Siglo XIV",era:"Edad Media",style:"Gótico",visit:"entrada",la:42.8508,lo:-2.6727,source:"Vivar"},
+ {n:"Catedral de San Sebastián del Puerto",m:"Donostia-San Sebastián",d:"Gipuzkoa",t1:"church",t2:"cathedral",historic:"church",year:"1897",era:"Siglo XIX",style:"Neogótico",visit:"libre",la:43.3172,lo:-1.9817,source:"Vivar"},
+ {n:"Catedral de Ourense",m:"Ourense",d:"Ourense",t1:"cathedral",t2:"church",historic:"cathedral",year:"Siglo XIII",era:"Edad Media",style:"Románico y gótico",visit:"entrada",la:42.3366,lo:-7.8639,source:"Vivar"},
+ {n:"Murallas de Lugo: Puerta de Santiago",m:"Lugo",d:"Lugo",t1:"monument",t2:"fortification",historic:"monument",year:"Siglo III",era:"Roma",style:"Romano",visit:"libre",la:43.0084,lo:-7.5577,source:"Vivar"},
+ {n:"Monasterio de Santa María de Oseira",m:"San Cristovo de Cea",d:"Ourense",t1:"monastery",t2:"monastery",historic:"monastery",year:"1137",era:"Edad Media",style:"Cisterciense",visit:"entrada",la:42.5038,lo:-7.9500,source:"Vivar"},
+ {n:"Torre de Belém española: Torre de San Sadurniño",m:"Cambados",d:"Pontevedra",t1:"monument",t2:"tower",historic:"tower",year:"Edad Media",era:"Edad Media",style:"Defensivo",visit:"libre",la:42.5120,lo:-8.8130,source:"Vivar"},
+ {n:"Castillo de la Mota",m:"Medina del Campo",d:"Valladolid",t1:"castle",t2:"castle",historic:"castle",year:"Siglo XV",era:"Edad Media",style:"Mudéjar",visit:"entrada",la:41.3073,lo:-4.9148,source:"Vivar"},
+ {n:"Catedral de Valladolid",m:"Valladolid",d:"Valladolid",t1:"cathedral",t2:"church",historic:"cathedral",year:"Siglo XVII",era:"Edad Moderna",style:"Herreriano",visit:"entrada",la:41.6520,lo:-4.7245,source:"Vivar"},
+ {n:"Basílica de San Isidoro",m:"León",d:"León",t1:"church",t2:"basilica",historic:"church",year:"Siglo XII",era:"Edad Media",style:"Románico",visit:"entrada",la:42.5992,lo:-5.5700,source:"Vivar"},
+ {n:"Catedral de Palencia",m:"Palencia",d:"Palencia",t1:"cathedral",t2:"church",historic:"cathedral",year:"Siglo XIV",era:"Edad Media",style:"Gótico",visit:"entrada",la:42.0096,lo:-4.5348,source:"Vivar"},
+ {n:"Catedral de Segovia",m:"Segovia",d:"Segovia",t1:"cathedral",t2:"church",historic:"cathedral",year:"1768",era:"Edad Moderna",style:"Gótico tardío",visit:"entrada",la:40.9506,lo:-4.1240,source:"Vivar"},
+ {n:"Real Monasterio de Santa Clara de Tordesillas",m:"Tordesillas",d:"Valladolid",t1:"monastery",t2:"monastery",historic:"monastery",year:"Siglo XIV",era:"Edad Media",style:"Mudéjar",visit:"entrada",la:41.5016,lo:-5.0014,source:"Vivar"},
+ {n:"Catedral de Huesca",m:"Huesca",d:"Huesca",t1:"cathedral",t2:"church",historic:"cathedral",year:"Siglo XVI",era:"Edad Media y Moderna",style:"Gótico",visit:"entrada",la:42.1401,lo:-0.4087,source:"Vivar"},
+ {n:"Castillo de Calatrava la Nueva",m:"Aldea del Rey",d:"Ciudad Real",t1:"castle",t2:"castle",historic:"castle",year:"Siglo XIII",era:"Edad Media",style:"Militar medieval",visit:"entrada",la:38.7388,lo:-3.8250,source:"Vivar"},
+ {n:"Parque Arqueológico de Segóbriga",m:"Saelices",d:"Cuenca",t1:"archaeological",t2:"roman site",historic:"archaeological",year:"Siglo I",era:"Roma",style:"Romano",visit:"entrada",la:39.8920,lo:-2.8110,source:"Vivar"},
+ {n:"Yacimiento de Atapuerca",m:"Atapuerca",d:"Burgos",t1:"archaeological",t2:"prehistoric site",historic:"archaeological",year:"Prehistoria",era:"Paleolítico",style:"Yacimiento arqueológico",visit:"entrada",la:42.3520,lo:-3.5070,source:"Vivar"},
+ {n:"Catedral de Baeza",m:"Baeza",d:"Jaén",t1:"cathedral",t2:"church",historic:"cathedral",year:"Siglo XVI",era:"Edad Moderna",style:"Renacentista",visit:"entrada",la:37.9930,lo:-3.4690,source:"Vivar"},
+ {n:"Plaza Vázquez de Molina",m:"Úbeda",d:"Jaén",t1:"historic",t2:"historic square",historic:"square",kind:"Conjuntos históricos",year:"Siglo XVI",era:"Renacimiento",style:"Renacentista",visit:"libre",la:38.0114,lo:-3.3715,source:"Vivar"},
+ {n:"Catedral de Badajoz",m:"Badajoz",d:"Badajoz",t1:"cathedral",t2:"church",historic:"cathedral",year:"Siglo XVI",era:"Edad Moderna",style:"Gótico y renacentista",visit:"entrada",la:38.8794,lo:-6.9707,source:"Vivar"},
+ {n:"Castillo de Trujillo",m:"Trujillo",d:"Cáceres",t1:"castle",t2:"castle",historic:"castle",year:"Siglo IX",era:"Al-Ándalus",style:"Fortificación andalusí",visit:"entrada",la:39.4607,lo:-5.8820,source:"Vivar"}
+];
+curatedPlaces.push(...additionalPlaces);
+
 async function load(){
  const cacheKey='vivarCatalogCacheV3';
  try{records=dedupe([...curatedPlaces,...JSON.parse(localStorage.getItem(cacheKey)||'[]').filter(hasHistoricalInterest)]);}catch(e){records=dedupe(curatedPlaces);}
@@ -235,11 +346,79 @@ async function load(){
  if(!records.length)$('results').innerHTML='<article class="item"><b>No se han podido cargar los catálogos</b><small>Comprueba la conexión e inténtalo de nuevo más tarde.</small></article>';
 }
 $('search').onclick=()=>render();$('q').addEventListener('input',()=>render());$('q').addEventListener('keydown',e=>{if(e.key==='Enter')render()});
-document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const k=b.dataset.kind;if(k==='Rutas'){showLockedFeature();return;}if(k==='Todo el patrimonio')activeKinds.clear();else activeKinds.has(k)?activeKinds.delete(k):activeKinds.add(k);document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('active',x.dataset.kind==='Todo el patrimonio'?activeKinds.size===0:activeKinds.has(x.dataset.kind)));render()});
+document.querySelectorAll('.chip[data-kind]').forEach(b=>b.onclick=()=>{const k=b.dataset.kind;if(k==='Rutas'){showRouteModal();return;}if(k==='Todo el patrimonio')activeKinds.clear();else activeKinds.has(k)?activeKinds.delete(k):activeKinds.add(k);document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('active',x.dataset.kind==='Todo el patrimonio'?activeKinds.size===0:activeKinds.has(x.dataset.kind)));render()});
 $('locate').onclick=()=>navigator.geolocation?.getCurrentPosition(p=>{const ll=[p.coords.latitude,p.coords.longitude];map.setView(ll,13);L.marker(ll).addTo(map).bindPopup('Tu ubicación').openPopup()},()=>{$('status').textContent='No se pudo obtener la ubicación. Revisa los permisos del navegador.'});
 function openModal(){$('modal').classList.add('open')}$('register').onclick=openModal;$('login').onclick=openModal;$('close').onclick=()=>$('modal').classList.remove('open');$('modal').onclick=e=>{if(e.target===$('modal'))$('modal').classList.remove('open')};
 document.querySelectorAll('.plan').forEach(b=>b.onclick=()=>{document.querySelectorAll('.plan').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');selected=b.dataset.plan;$('continue').textContent='Continuar con '+selected});
-$('demo').onsubmit=e=>{e.preventDefault();$('continue').textContent='Plan '+selected+' seleccionado (prototipo)'};load();setTimeout(()=>map.invalidateSize(),250);window.addEventListener('load',()=>setTimeout(()=>map.invalidateSize(),250));
+$('demo').onsubmit=e=>{e.preventDefault();activePlan=selected;localStorage.setItem('vivarPlan',activePlan);$('continue').textContent='Plan '+selected+' seleccionado (prototipo)';$('modal').classList.remove('open');};load();setTimeout(()=>map.invalidateSize(),250);window.addEventListener('load',()=>setTimeout(()=>map.invalidateSize(),250));
+
+
+const culturalRoutes = [
+ {name:"Ruta del Císter",desc:"Monasterios y arquitectura cisterciense de Cataluña.",tier:"Plus",points:[[41.3796,1.0828],[41.9137,1.6821],[42.2007,2.1906]]},
+ {name:"Ruta del Califato",desc:"Itinerario histórico entre Córdoba y Granada.",tier:"Plus",points:[[37.8789,-4.7794],[37.8882,-4.8675],[37.1761,-3.5881]]},
+ {name:"Ruta de los Nazaríes",desc:"Fortalezas y ciudades vinculadas al legado nazarí.",tier:"Plus",points:[[37.7744,-3.7884],[37.7651,-3.7903],[37.1761,-3.5881]]},
+ {name:"Ruta del Románico",desc:"Conjunto de hitos románicos del norte peninsular.",tier:"Plus",points:[[42.5701,-0.5494],[42.5086,-0.6664],[42.3409,-3.7043],[42.8806,-8.5446]]},
+ {name:"Ruta de los Castillos",desc:"Castillos y fortalezas de la meseta y Aragón.",tier:"Plus",points:[[40.9526,-4.1326],[39.5580,-2.7042],[41.3073,-4.9148],[42.326,-0.666]]},
+ {name:"Ruta del Mudéjar",desc:"Arquitectura mudéjar en Aragón y Castilla.",tier:"Plus",points:[[41.6562,-0.8967],[41.6545,-0.8752],[39.8573,-4.0314],[40.9651,-5.6640]]},
+ {name:"Ruta de los Sitios Reales",desc:"Palacios, jardines y residencias históricas.",tier:"Plus",points:[[40.4179,-3.7143],[40.0365,-3.6085],[40.5894,-4.1477]]},
+ {name:"Ruta de los Íberos",desc:"Yacimientos y cultura íbera en el este y sur peninsular.",tier:"Plus",points:[[37.6008,-0.9842],[37.0275,-4.5450],[37.9930,-3.4690]]},
+ {name:"Ruta de Carlos V",desc:"Lugares ligados al viaje final del emperador.",tier:"Plus",points:[[40.4168,-3.7038],[39.4528,-5.3268],[40.2745,-5.5230]]},
+ {name:"Ruta de las Ciudades Patrimonio",desc:"Ciudades históricas y conjuntos monumentales.",tier:"Plus",points:[[40.9651,-5.6640],[40.6566,-4.7003],[39.4753,-6.3712],[39.8579,-4.0230]]},
+ {name:"Camino de Santiago Francés",desc:"El gran itinerario jacobeo desde los Pirineos hasta Santiago.",tier:"Premium",points:[[42.6660,-1.6460],[42.1400,-1.5200],[42.3409,-3.7043],[42.5999,-5.5671],[42.8806,-8.5446]]},
+ {name:"Camino de Santiago del Norte",desc:"Ruta jacobea por la cornisa cantábrica.",tier:"Premium",points:[[43.3231,-3.0168],[43.4609,-3.8099],[43.3626,-5.8437],[43.0097,-7.5567],[42.8806,-8.5446]]},
+ {name:"Camino Primitivo",desc:"Itinerario histórico desde Oviedo hacia Santiago.",tier:"Premium",points:[[43.3626,-5.8437],[43.0097,-7.5567],[42.8806,-8.5446]]},
+ {name:"Vía de la Plata",desc:"Eje histórico desde el suroeste hasta el noroeste.",tier:"Premium",points:[[36.5297,-6.2946],[37.8789,-4.7794],[38.9161,-6.3389],[40.9651,-5.6640],[42.8806,-8.5446]]},
+ {name:"Camino Portugués",desc:"Ruta jacobea desde la frontera portuguesa hasta Santiago.",tier:"Premium",points:[[42.0470,-8.6440],[42.2406,-8.7207],[42.4333,-8.6480],[42.8806,-8.5446]]},
+ {name:"Ruta de Isabel la Católica",desc:"Lugares relacionados con la vida y el reinado de Isabel I.",tier:"Premium",points:[[40.9651,-5.6640],[41.3073,-4.9148],[41.5016,-5.0014],[40.4179,-3.7143],[37.1761,-3.5881]]}
+];
+function showRouteModal(){
+ $('plusRoutes').innerHTML='';$('premiumRoutes').innerHTML='';
+ culturalRoutes.forEach(route=>{
+  const card=document.createElement('button');card.type='button';card.className='route-option';
+  const tier=document.createElement('span');tier.className='route-tier';tier.textContent=route.tier==='Plus'?'Incluida en Plus':'Exclusiva Premium';
+  const name=document.createElement('b');name.textContent=route.name;
+  const desc=document.createElement('small');desc.textContent=route.desc;
+  card.append(tier,name,desc);card.onclick=()=>useRoute(route);
+  (route.tier==='Plus'?$('plusRoutes'):$('premiumRoutes')).appendChild(card);
+ });
+ $('routesModal').classList.add('open');
+}
+function useRoute(route){
+ const rank={Gratis:0,Plus:1,Premium:2};
+ if((rank[activePlan]||0)<(route.tier==='Plus'?1:2)){
+  $('routesModal').classList.remove('open');openModal();
+  const target=route.tier==='Plus'?'Plus':'Premium';
+  document.querySelector('[data-plan="'+target+'"]').click();
+  $('continue').textContent='Continuar con '+target;
+  return;
+ }
+ routeLayer.clearLayers();
+ const line=L.polyline(route.points,{color:'#c92d32',weight:5,opacity:.85}).addTo(routeLayer);
+ map.fitBounds(line.getBounds(),{padding:[25,25]});
+ $('routesModal').classList.remove('open');
+ tab('mapa');
+ $('status').textContent='Ruta seleccionada: '+route.name+'. Trazado orientativo; consulta la información oficial antes de viajar.';
+}
+$('routesClose').onclick=()=>$('routesModal').classList.remove('open');
+$('routesModal').onclick=e=>{if(e.target===$('routesModal'))$('routesModal').classList.remove('open')};
+$('experienceToggle').onclick=()=>{
+ const panel=$('experienceMenu');panel.hidden=!panel.hidden;
+ $('experienceToggle').setAttribute('aria-expanded',String(!panel.hidden));
+ $('experienceToggle').classList.toggle('active',!panel.hidden);
+};
+$('routesOpen').onclick=showRouteModal;
+$('hotelsOpen').onclick=()=>{$('experienceMenu').hidden=true;$('guideModal').classList.add('open');};
+$('foodOpen').onclick=()=>{$('experienceMenu').hidden=true;$('guideModal').classList.add('open');};
+$('guideClose').onclick=()=>$('guideModal').classList.remove('open');
+$('guideModal').onclick=e=>{if(e.target===$('guideModal'))$('guideModal').classList.remove('open')};
+function openExternalGuide(kind){
+ const c=map.getCenter();
+ const query=(kind==='hotel'?'hoteles y alojamientos mejor valorados':'restaurantes y gastronomía mejor valorados')+' cerca de '+c.lat.toFixed(4)+','+c.lng.toFixed(4);
+ window.open('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(query),'_blank','noopener');
+ $('guideModal').classList.remove('open');
+}
+$('guideHotels').onclick=()=>openExternalGuide('hotel');
+$('guideFood').onclick=()=>openExternalGuide('food');
 
 function savePlace(n,t){if(!saved[t].includes(n))saved[t].push(n);localStorage.setItem('vivarSaved',JSON.stringify(saved));if(document.querySelector('.bottom-nav button.active')?.dataset.tab===t)renderSaved(t);alert('Guardado en '+t)}
 function showPlus(){openModal();document.querySelector('[data-plan="Plus"]').click()}
@@ -248,7 +427,7 @@ let currentDetail=null,currentRating=0;
 function openDetail(r){
  currentDetail=r;currentRating=0;
  $('detailTitle').textContent=r.n;
- $('detailMeta').textContent=[locationLabel(r),category(r)].filter(Boolean).join(' · ');
+
  $('detailYear').textContent=r.year||'No documentado';
  $('detailEra').textContent=r.era||'No documentada';
  $('detailStyle').textContent=r.style||'No documentado';
@@ -304,8 +483,8 @@ function tab(t){
  $('searchBar').hidden=t!=='buscar';
  $('status').hidden=t!=='mapa';
  document.querySelector('.top').style.display=t==='mapa'?'flex':'none';
- document.querySelector('main>h2').style.display=t==='mapa'?'':'none';
- document.querySelector('main>.sub[style]').style.display=t==='mapa'?'':'none';
+
+
  document.querySelector('.note').style.display=t==='mapa'?'':'none';
  if(isSaved){
   $('savedTitle').textContent=t==='favoritos'?'Favoritos':'Pendientes';
