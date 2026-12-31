@@ -84,3 +84,25 @@ CAMBIOS DE ESTA ENTREGA
    - Al pulsar la flecha aparece «Inicia sesión para añadir una reseña».
    - Las estrellas todavía no se rellenan con reseñas de otras personas:
      para ello hace falta conectar cuentas y una base de datos compartida.
+
+
+CAMBIOS SOLICITADOS EN ESTA ENTREGA
+10. Cobertura patrimonial:
+   - Se refuerzan las consultas de museos, galerías, centros culturales y
+     elementos históricos de OpenStreetMap en la malla territorial existente.
+   - El objetivo de 25.000 registros es orientativo: el total depende de la
+     cobertura colaborativa, los nombres/coordenadas disponibles y los
+     servidores externos; no se fabrican fichas para alcanzar esa cifra.
+11. Fichas y reseñas:
+   - Cada ficha muestra cinco estrellas vacías y un acceso con flecha.
+   - La flecha informa: «Inicia sesión para añadir una reseña».
+   - La descripción breve se adapta a la categoría patrimonial. Las estrellas
+     aún no pueden reflejar reseñas compartidas sin cuentas y base de datos.
+12. Planes:
+   - Plus se limita a historias, curiosidades y rutas culturales.
+   - Hoteles, alojamientos y restauración quedan exclusivamente en Premium.
+13. Rendimiento:
+   - Se muestran primero los registros guardados en el dispositivo y después
+     se actualizan los catálogos externos en segundo plano.
+   - Si el navegador no permite guardar la caché completa, la aplicación
+     continúa funcionando con los datos ya cargados.

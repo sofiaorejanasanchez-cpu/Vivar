@@ -65,10 +65,10 @@ La identificación UNESCO se refiere a los bienes y conjuntos incluidos en la Li
 
 </div></section></div>
 <div class="overlay" id="modal"><section class="modal"><div class="mh"><h2>Planes de Vivar</h2><button class="x" id="close">×</button></div><p>Elige el plan que quieres conocer:</p>
-<div class="plans"><button class="plan selected" data-plan="Gratis"><h3>Gratis</h3><div class="price">0 € / mes</div><p>Mapa, búsqueda e información básica.</p></button><button class="plan" data-plan="Plus"><h3>Vivar Plus</h3><div class="price">2,99 € / mes</div><p>Historias, contexto, curiosidades y rutas culturales generales.</p></button><button class="plan" data-plan="Premium"><h3>Vivar Premium</h3><div class="price">4,99 € / mes</div><p>Incluye todas las ventajas de Plus y añade grandes itinerarios emblemáticos, Caminos de Santiago, Vía de la Plata, rutas históricas, hoteles, alojamientos y restauración con marcadores directamente en el mapa.</p></button></div>
+<div class="plans"><button class="plan selected" data-plan="Gratis"><h3>Gratis</h3><div class="price">0 € / mes</div><p>Mapa, búsqueda e información básica.</p></button><button class="plan" data-plan="Plus"><h3>Vivar Plus</h3><div class="price">2,99 € / mes</div><p>Historias, curiosidades y rutas culturales.</p></button><button class="plan" data-plan="Premium"><h3>Vivar Premium</h3><div class="price">4,99 € / mes</div><p>Incluye Plus y añade grandes rutas emblemáticas, alojamientos y restauración en el mapa.</p></button></div>
 <form id="demo"><label>Correo electrónico</label><input type="email" placeholder="tu@email.com" required><button class="red" id="continue">Continuar con Gratis</button></form><p class="note">Esta pantalla todavía no crea cuentas reales ni procesa pagos. No se solicitan datos bancarios. Para habilitar usuarios reales hay que conectar autenticación y base de datos.</p></section></div>
 <div class="overlay" id="routesModal"><section class="modal"><div class="mh"><h2>Rutas de Vivar</h2><button class="x" id="routesClose" aria-label="Cerrar">×</button></div><p class="muted">Las rutas culturales generales están incluidas en Plus. Los grandes itinerarios emblemáticos se reservan para Premium.</p><h3 style="color:var(--green)">Vivar Plus · Rutas culturales</h3><div class="route-list" id="plusRoutes"></div><h3 style="color:var(--green)">Vivar Premium · Grandes rutas emblemáticas</h3><div class="route-list" id="premiumRoutes"></div><p class="note">La selección de una ruta dibuja un trazado orientativo en el mapa. No sustituye la señalización oficial ni una guía de etapas actualizada.</p></section></div>
-<div class="overlay" id="guideModal"><section class="modal"><div class="mh"><h2>Guía Vivar</h2><button class="x" id="guideClose" aria-label="Cerrar">×</button></div><p>Hoteles y restauración están incluidos en Vivar Plus. Descubre alojamientos y lugares para comer cerca de la zona que estás explorando. Las reseñas y puntuaciones se consultan en el servicio externo para evitar mostrar valoraciones inventadas o desactualizadas.</p><div class="guide-actions"><button id="guideHotels" type="button"><b>🏨 Hoteles y alojamientos</b><br><small>Consultar opciones y reseñas cercanas</small></button><button id="guideFood" type="button"><b>🍽️ Restaurantes y gastronomía</b><br><small>Consultar reseñas y recomendaciones</small></button></div><p class="note">Las puntuaciones, reseñas y disponibilidad pertenecen a Google Maps y pueden cambiar. Vivar no las verifica ni las publica directamente en esta versión.</p></section></div>
+<div class="overlay" id="guideModal"><section class="modal"><div class="mh"><h2>Guía Vivar</h2><button class="x" id="guideClose" aria-label="Cerrar">×</button></div><p>Las experiencias de hoteles, alojamientos y restauración están disponibles en Vivar Premium. Explora opciones en la zona que estás visitando.</p><div class="guide-actions"><button id="guideHotels" type="button"><b>🏨 Hoteles y alojamientos</b><br><small>Consultar opciones y reseñas cercanas</small></button><button id="guideFood" type="button"><b>🍽️ Restaurantes y gastronomía</b><br><small>Consultar reseñas y recomendaciones</small></button></div><p class="note">Las puntuaciones, reseñas y disponibilidad pertenecen a Google Maps y pueden cambiar. Vivar no las verifica ni las publica directamente en esta versión.</p></section></div>
 <nav class="bottom-nav" aria-label="Navegación principal">
  <button class="active" data-tab="mapa" type="button"><span>⌖</span>Mapa</button>
  <button data-tab="perfil" type="button"><span>♙</span>Perfil</button>
@@ -117,7 +117,7 @@ function category(r){
  if(/archaeological|yacimient|necr[oó]polis|oppidum|castro|poblado|dolmen|menhir/.test(s))return'Yacimientos';
  if(/alhambra|conjunto hist[oó]rico|conjunto urbano|historic=complex/.test(s))return'Conjuntos históricos';
  if(/church|cathedral|chapel|monastery|convent|basilica|ermita|iglesia|catedral|monasterio|religious/.test(s))return'Patrimonio religioso';
- if(/museum|museo|prado|gallery|arts_centre|planetarium|aquarium/.test(s)||r.tourism==='museum'||r.amenity==='museum')return'Museos';
+ if(/museum|museo|prado|gallery|arts_centre|planetarium|aquarium|library|archive|cultural_centre/.test(s)||r.tourism==='museum'||r.amenity==='museum'||r.amenity==='arts_centre')return'Museos';
  if(/park|garden|parque|jard[ií]n|botanical/.test(s)||r.leisure==='park'||r.leisure==='garden')return'Monumentos cotidianos';
  if(/castle|castillo|fortress|fortaleza|fortification|monument|memorial|statue|sculpture|obelisk|monumento|estatua|escultura|cruz|palace|palacio|tower|torre|aqueduct|acueducto|bridge|puente/.test(s))return'Monumentos';
  if(/historic/.test(s))return'Monumentos';
@@ -171,7 +171,9 @@ async function loadOsm(){
   nwr[man_made~"^(watermill|windmill|lighthouse|bridge|pier|tower|obelisk|cross)$"](${b});
   nwr[building~"^(castle|palace|church|cathedral|chapel|monastery|convent|fort|fortress|tower|historic|ruins|civic|government|train_station|bridge)$"](${b});
   nwr[tourism~"^(museum|attraction|gallery|artwork)$"](${b});
-  nwr[amenity~"^(museum|arts_centre|library|archive|planetarium|theatre|cinema|aquarium)$"](${b});
+  nwr[amenity~"^(museum|arts_centre|library|archive|planetarium|theatre|cinema|aquarium|public_bookcase)$"](${b});
+  nwr[tourism~"^(museum|gallery|attraction|artwork)$"](${b});
+  nwr[historic~"^(monument|memorial|castle|ruins|archaeological_site|manor|city_gate|citywalls|fort|palace|church|monastery|synagogue|mosque|wayside_shrine|battlefield|industrial|railway)$"](${b});
   nwr[leisure~"^(museum|gallery)$"](${b});
   nwr[historic~"^(building|archaeological_site|memorial|monument|castle|ruins|wayside_shrine|city_gate|citywalls|manor|farm|industrial|railway|battlefield|ship)$"](${b});
   nwr[heritage](${b});
@@ -409,12 +411,12 @@ async function load(){
  render();
  $('status').textContent='Mostrando lugares guardados y espacios públicos destacados mientras se actualizan los catálogos…';
  const jobs=[
-  loadBic().then(data=>{records=dedupe([...curatedPlaces,...data,...records.filter(r=>r.source==='OSM')]);render();localStorage.setItem(cacheKey,JSON.stringify(records));}),
-  loadOsm().then(data=>{records=dedupe([...curatedPlaces,...records.filter(r=>r.source==='BIC'),...data]);render();localStorage.setItem(cacheKey,JSON.stringify(records));})
+  loadBic().then(data=>{records=dedupe([...curatedPlaces,...data,...records.filter(r=>r.source==='OSM')]);render();try{localStorage.setItem(cacheKey,JSON.stringify(records));}catch(e){/* La app sigue funcionando aunque el navegador limite la caché. */}}),
+  loadOsm().then(data=>{records=dedupe([...curatedPlaces,...records.filter(r=>r.source==='BIC'),...data]);render();try{localStorage.setItem(cacheKey,JSON.stringify(records));}catch(e){/* La app sigue funcionando aunque el navegador limite la caché. */}})
  ];
  const settled=await Promise.allSettled(jobs);
  const failed=settled.filter(x=>x.status==='rejected').length;
- $('status').textContent=records.length.toLocaleString('es-ES')+' lugares disponibles. Los resultados guardados aparecen al abrir y se actualizan en segundo plano.'+(failed?' Una fuente externa no ha respondido; se conservan los datos disponibles.':'');
+ $('status').textContent=records.length.toLocaleString('es-ES')+' lugares disponibles. Los resultados guardados aparecen al abrir y se actualizan en segundo plano. La cobertura se amplía con museos y patrimonio de distintas ciudades; 25.000 es una meta orientativa, no una cifra garantizada.'+(failed?' Una fuente externa no ha respondido; se conservan los datos disponibles.':'');
  if(!records.length)$('results').innerHTML='<article class="item"><b>No se han podido cargar los catálogos</b><small>Comprueba la conexión e inténtalo de nuevo más tarde.</small></article>';
 }
 $('search').onclick=()=>render();$('q').addEventListener('input',()=>render());$('q').addEventListener('keydown',e=>{if(e.key==='Enter')render()});
@@ -487,20 +489,20 @@ $('experienceToggle').onclick=()=>{
 };
 $('routesOpen').onclick=showRouteModal;
 let experienceLayer=L.layerGroup();
-function requirePlus(){
+function requirePremium(){
  const rank={Gratis:0,Plus:1,Premium:2};
- if((rank[activePlan]||0)>=1)return true;
+ if((rank[activePlan]||0)>=2)return true;
  openModal();
- const plus=document.querySelector('[data-plan="Plus"]');
- if(plus)plus.click();
- $('continue').textContent='Continuar con Plus';
+ const premium=document.querySelector('[data-plan="Premium"]');
+ if(premium)premium.click();
+ $('continue').textContent='Continuar con Premium';
  return false;
 }
 async function showExperiencePlaces(kind){
  $('experienceMenu').hidden=true;
  $('experienceToggle').setAttribute('aria-expanded','false');
  $('experienceToggle').classList.remove('active');
- if(!requirePlus())return;
+ if(!requirePremium())return;
  tab('mapa');
  map.addLayer(experienceLayer);
  experienceLayer.clearLayers();
@@ -548,7 +550,19 @@ let currentDetail=null,currentRating=0;
 function openDetail(r){
  currentDetail=r;currentRating=0;
  $('detailTitle').textContent=r.n;
-
+ const kind=category(r), town=locationLabel(r);
+ const descriptions={
+  'Museos':'Espacio cultural dedicado a conservar, estudiar y acercar al público colecciones y testimonios de interés histórico, artístico o científico.',
+  'Yacimientos':'Lugar de interés arqueológico que permite conocer huellas materiales de sociedades y actividades del pasado.',
+  'Conjuntos históricos':'Conjunto urbano o territorial cuyo valor reside en la conservación de sus espacios, edificios y evolución histórica.',
+  'Patrimonio religioso':'Edificio o espacio vinculado a la tradición religiosa y a la historia artística y social de su comunidad.',
+  'Monumentos':'Elemento arquitectónico o conmemorativo destacado por su interés histórico, artístico o cultural.',
+  'Monumentos cotidianos':'Elemento de la vida cotidiana tradicional que ayuda a comprender los oficios, usos y formas de vida del lugar.',
+  'Otros':'Lugar identificado en los catálogos patrimoniales y culturales consultados por Vivar.'
+ };
+ $('detailDescription').textContent=(descriptions[kind]||descriptions['Otros'])+(town?' Ubicación: '+town+'.':'');
+ $('ratingStars').textContent='☆☆☆☆☆';
+ $('ratingSummary').textContent='Todavía no hay reseñas publicadas.';
  $('detailYear').textContent=r.year||'No documentado';
  $('detailEra').textContent=r.era||'No documentada';
  $('detailStyle').textContent=r.style||'No documentado';
@@ -617,5 +631,5 @@ $('homeLogo').onclick=()=>{tab('mapa');map.setView([40.2,-3.6],5.7);};
 $('chatLaunch').onclick=()=>$('chatPanel').classList.toggle('open');$('chatClose').onclick=()=>$('chatPanel').classList.remove('open');
 $('chatForm').onsubmit=e=>{e.preventDefault();let q=$('chatInput').value.trim();if(!q)return;chatMsg(q,true);$('chatInput').value='';setTimeout(()=>chatMsg(help(q),false),200)};
 function chatMsg(t,u){let d=document.createElement('div');d.className='chat-msg'+(u?' user':'');d.textContent=t;$('chatBody').appendChild(d);$('chatBody').scrollTop=$('chatBody').scrollHeight}
-function help(q){let x=q.toLowerCase();if(/favorit|pendient|guardar/.test(x))return'Pulsa una chincheta y elige Favorito o Pendiente. Después lo verás en la barra inferior.';if(/filtro|categor/.test(x))return'Activa varias categorías para combinarlas. «Todo el patrimonio» limpia la selección.';if(/mapa|buscar|monumento/.test(x))return'Usa el buscador y pulsa una chincheta para abrir la ficha del lugar.';if(/plus|premium|pago|cuenta|registro|reseñ/.test(x))return'El registro, la IA generativa y las reseñas compartidas necesitan conectar un backend. En esta versión, los favoritos y reseñas se guardan solo en este dispositivo.';return'Puedo ayudarte con el mapa, búsqueda, filtros, favoritos y pendientes.'}
+function help(q){let x=q.toLowerCase();if(/favorit|pendient|guardar/.test(x))return'Pulsa una chincheta y elige Favorito o Pendiente. Después lo verás en la barra inferior.';if(/filtro|categor/.test(x))return'Activa varias categorías para combinarlas. «Todo el patrimonio» limpia la selección.';if(/mapa|buscar|monumento/.test(x))return'Usa el buscador y pulsa una chincheta para abrir la ficha del lugar.';if(/plus|premium|pago|cuenta|registro|reseñ/.test(x))return'El registro y las reseñas compartidas necesitan conectar un backend. En esta versión, los favoritos y reseñas se guardan solo en este dispositivo.';return'Puedo ayudarte con el mapa, búsqueda, filtros, favoritos y pendientes.'}
 </script></body></html>
