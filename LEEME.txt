@@ -1,55 +1,21 @@
-VIVAR — AMPLIACIÓN DE RUTAS, GUÍA Y PATRIMONIO
+VIVAR — ACTUALIZACIÓN DEL CATÁLOGO Y EXPERIENCIAS
 
-Archivos:
-- index.html: aplicación y cambios funcionales.
-- manifest.webmanifest e iconos: conservados de la versión original.
+Incluye:
+- Fichas UNESCO con etiqueta azul independiente y datos de origen/época/estilo patrimonial, no el año de inscripción como estilo.
+- El Paisaje de la Luz (Paseo del Prado y Buen Retiro) no se clasifica como museo.
+- Rutas y Experiencias conservan su funcionamiento y muestran estilo gris con candado.
+- Se elimina la subpestaña «Rutas culturales» de Experiencias; las rutas se consultan desde Rutas.
+- El texto de ayuda de búsqueda aparece únicamente en Buscar.
+- Se añaden 35 museos seleccionados, incluyendo centros de Baleares y Canarias.
+- Las consultas de OpenStreetMap cubren España peninsular, Baleares, Canarias, Ceuta y Melilla; también se consultan museos y espacios culturales.
+- El catálogo cargado se conserva en caché local para acelerar aperturas posteriores.
+- El mapa usa chinchetas de color distinto para hoteles y restauración.
+- El correo con dominio @alumnas.orvalle.es activa localmente el nivel Premium, que incluye Plus y Premium sin pago.
 
-CAMBIOS INCLUIDOS
-1. Rutas:
-   - El filtro «Rutas» abre el catálogo de rutas.
-   - Vivar Plus incluye rutas culturales generales.
-   - Vivar Premium incluye grandes itinerarios emblemáticos: Camino Francés,
-     Camino del Norte, Camino Primitivo, Camino Portugués, Vía de la Plata
-     y Ruta de Isabel la Católica.
-   - Al seleccionar una ruta con el plan correspondiente se dibuja un trazado
-     orientativo sobre el mapa.
-
-2. Guía Vivar:
-   - Se ha añadido el filtro compacto «Experiencias».
-   - Al activarlo aparecen las opciones Rutas culturales, Hoteles y Restauración.
-   - Hoteles y Restauración abren una búsqueda de lugares bien valorados en
-     Google Maps alrededor del centro actual del mapa. Las reseñas y puntuaciones
-     son externas y no se inventan ni se almacenan en Vivar.
-
-3. Favoritos y pendientes:
-   - Se eliminan los elementos antiguos que pudieran aparecer precargados
-     en este dispositivo durante la primera apertura de esta versión.
-   - Si no se añade nada, se muestran únicamente los mensajes:
-     «Aún no tienes ningún patrimonio favorito.»
-     «Aún no tienes ningún patrimonio pendiente.»
-
-4. Patrimonio:
-   - Se han añadido más de 80 lugares históricos y culturales seleccionados
-     en diferentes comunidades autónomas, además de las consultas existentes
-     al catálogo BIC y OpenStreetMap.
-   - Se mantienen las etiquetas de categoría; por ejemplo, Alhambra como
-     Conjunto histórico y Museo del Prado como Museo.
-   - La carga de los catálogos externos depende de la conexión y de la
-     disponibilidad de sus servidores.
-
-NOTAS IMPORTANTES
-- Los trazados de rutas son orientativos, no navegación giro a giro ni
-  instrucciones oficiales de etapas.
-- La selección del plan en esta versión es una demostración local. No procesa
-  pagos ni crea una suscripción real.
-- Las reseñas y valoraciones de hoteles y restaurantes se consultan en Google
-  Maps, fuera de Vivar.
-- El catálogo ampliado no puede garantizar que incluya absolutamente todos
-  los bienes históricos de España. Para verificar la protección legal de un
-  lugar, consulta el registro oficial correspondiente.
-
-PUBLICACIÓN
-Sustituye los archivos del repositorio GitHub por los contenidos de esta carpeta
-y confirma los cambios. Si GitHub Pages ya está activo, espera a que termine
-el despliegue y recarga la web. En el móvil puede ser necesario cerrar la
-aplicación instalada y volver a abrirla para actualizar la caché.
+IMPORTANTE:
+- El catálogo externo depende de OpenStreetMap, el servicio BIC y la conectividad. No es posible garantizar «todos» los museos o patrimonios de España ni un número fijo; la base se amplía con los registros disponibles y los 35 museos añadidos manualmente.
+- El acceso escolar es una habilitación local del prototipo, no una autenticación segura. No valida que el correo exista ni pertenece a un sistema real de cuentas. Cualquier persona que escriba ese dominio en este prototipo puede activar las funciones; para controlar el acceso real hace falta autenticación en servidor.
+- La caché depende del almacenamiento disponible en el navegador. Si se borra el almacenamiento del sitio o el navegador limita su cuota, habrá que volver a descargar los catálogos.
+- Las rutas y valoraciones siguen siendo demostraciones locales; no se procesan pagos ni se crean suscripciones reales.
+PUBLICACIÓN:
+Sustituye los archivos del repositorio GitHub por los de esta carpeta y espera a que termine el despliegue de GitHub Pages. Cierra y vuelve a abrir la PWA para cargar la versión actualizada.
